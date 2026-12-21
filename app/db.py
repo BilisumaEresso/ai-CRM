@@ -20,6 +20,7 @@ def start_event(gmail_message_id: str) -> dict | None:
             on conflict (gmail_message_id) do update
               set attempts = events.attempts + 1, status = 'processing', error = null
               where events.status = 'failed'
+                 or (events.status = 'processing' and events.created_at < now() - interval '5 minutes')
             returning id, attempts
             """,
             (gmail_message_id,),

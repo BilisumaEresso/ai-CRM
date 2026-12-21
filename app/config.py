@@ -10,11 +10,15 @@ class Settings(BaseSettings):
     google_client_secret: str
     google_refresh_token: str
     database_url: str
-    classifier_model: str = "google:gemini-3.5-flash-lite"
-    agent_model: str = "google:gemini-3.6-flash"
+    classifier_model: str = "google:gemini-3.5-flash-lite,google:gemini-3.1-flash-lite"
+    agent_model: str = "google:gemini-3.6-flash,google:gemini-3.8-flash,google:gemini-3.5-flash-lite"
     poll_interval_seconds: int = 60
     dashboard_username: str = "admin"
     dashboard_password: str = ""
+    resend_api_key: str = ""
+    resend_from_email: str = "Harbor & Pine Alerts <onboarding@resend.dev>"
+    alert_email: str = ""
+    cron_secret: str = ""
 
 
 settings = Settings()  # type: ignore[call-arg]
