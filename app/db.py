@@ -117,35 +117,70 @@ def get_overview(days: int = 7) -> dict:
         ).fetchone()
         counts["failed"] = failed_row["failed"] if failed_row else 0
 
-        volume = conn.execute(
-            """
-            with days as (
-              select generate_series(
-                current_date - (%s - 1) * interval '1 day',
-                current_date,
-                interval '1 day'
-              )::date as day
-            )
-            select
-              to_char(days.day, 'Mon DD') as label,
-              count(m.id) filter (where m.direction = 'in') as incoming,
-              count(m.id) filter (where m.direction = 'out') as handled
-            from days
-            left join messages m on m.created_at::date = days.day
-            group by days.day
-            order by days.day
-            """,
-            (days,),
-        ).fetchall()
+        if days == 1:
+            volume = conn.execute(
+                """
+                with buckets as (
+                  select generate_series(
+                    date_trunc('hour', now()) - interval '20 hours',
+                    date_trunc('hour', now()),
+                    interval '4 hours'
+                  ) as bucket
+                )
+                select
+                  to_char(buckets.bucket, 'HH24:MI') as label,
+                  count(m.id) filter (where m.direction = 'in') as incoming,
+                  count(m.id) filter (where m.direction = 'out') as handled
+                from buckets
+                left join messages m
+                  on m.created_at >= buckets.bucket
+                 and m.created_at < buckets.bucket + interval '4 hours'
+                group by buckets.bucket
+                order by buckets.bucket
+                """
+            ).fetchall()
+        else:
+            volume = conn.execute(
+                """
+                with days as (
+                  select generate_series(
+                    current_date - (%s - 1) * interval '1 day',
+                    current_date,
+                    interval '1 day'
+                  )::date as day
+                )
+                select
+                  to_char(days.day, 'Mon DD') as label,
+                  count(m.id) filter (where m.direction = 'in') as incoming,
+                  count(m.id) filter (where m.direction = 'out') as handled
+                from days
+                left join messages m on m.created_at::date = days.day
+                group by days.day
+                order by days.day
+                """,
+                (days,),
+            ).fetchall()
 
-        categories = conn.execute(
+        raw_categories = conn.execute(
             """
             select coalesce(category, 'other') as category, count(*) as count
             from tickets
             group by coalesce(category, 'other')
-            order by count desc
             """
         ).fetchall()
+        cat_counts = {row["category"]: int(row["count"]) for row in raw_categories}
+        all_cats = [
+            "paddle-boards",
+            "shelving",
+            "returns-and-warranty",
+            "shipping",
+            "other",
+        ]
+        categories = sorted(
+            [{"category": c, "count": cat_counts.get(c, 0)} for c in all_cats],
+            key=lambda item: item["count"],
+            reverse=True,
+        )
 
         recent_events = conn.execute(
             """

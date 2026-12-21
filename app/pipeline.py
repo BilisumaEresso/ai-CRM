@@ -47,7 +47,6 @@ def _escalate_on_failure(gmail: Gmail, message_id: str, error: Exception) -> Non
     send_alert(
         subject=f"[Support Error] Escalated: {subject or '(no subject)'}",
         body=f"Ticket #{ticket_id} from {sender} failed after {MAX_ATTEMPTS} attempts:\n{error}",
-        to_email=gmail.address,
     )
 
 
@@ -103,7 +102,6 @@ def process(gmail: Gmail, message_id: str) -> tuple[str, dict]:
                 f"Proposed action: {decision.proposed_action}\n"
                 f"Reason: {decision.reason}"
             ),
-            to_email=gmail.address,
         )
     else:
         db.update_ticket(ticket_id, "answered", decision.section)

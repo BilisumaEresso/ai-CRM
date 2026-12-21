@@ -158,7 +158,7 @@ export function Shell({
         </div>
       </aside>
 
-      <main className="px-5 py-5 lg:px-7 lg:pb-10 max-w-[1440px] w-full mx-auto">
+      <main className="min-w-0 px-5 py-5 lg:px-7 lg:pb-9 max-w-[1440px] w-full mx-auto">
         <header className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div className="text-[13px] text-slate-500">
             Harbor &amp; Pine &nbsp;/&nbsp;{" "}
