@@ -99,3 +99,194 @@ def get_section(section: str) -> list[DictRow]:
             "select title, content from knowledge_base where section = %s order by id",
             (section,),
         ).fetchall()
+
+
+def get_overview(days: int = 7) -> dict:
+    with connect() as conn:
+        counts = conn.execute(
+            """
+            select
+              count(*) filter (where status = 'open') as open,
+              count(*) filter (where status = 'escalated') as escalated,
+              count(*) filter (where status = 'answered') as answered
+            from tickets
+            """
+        ).fetchone() or {"open": 0, "escalated": 0, "answered": 0}
+        failed_row = conn.execute(
+            "select count(*) as failed from events where status = 'failed'"
+        ).fetchone()
+        counts["failed"] = failed_row["failed"] if failed_row else 0
+
+        volume = conn.execute(
+            """
+            with days as (
+              select generate_series(
+                current_date - (%s - 1) * interval '1 day',
+                current_date,
+                interval '1 day'
+              )::date as day
+            )
+            select
+              to_char(days.day, 'Mon DD') as label,
+              count(m.id) filter (where m.direction = 'in') as incoming,
+              count(m.id) filter (where m.direction = 'out') as handled
+            from days
+            left join messages m on m.created_at::date = days.day
+            group by days.day
+            order by days.day
+            """,
+            (days,),
+        ).fetchall()
+
+        categories = conn.execute(
+            """
+            select coalesce(category, 'other') as category, count(*) as count
+            from tickets
+            group by coalesce(category, 'other')
+            order by count desc
+            """
+        ).fetchall()
+
+        recent_events = conn.execute(
+            """
+            select id, gmail_message_id, status, attempts, error, result, created_at, processed_at
+            from events
+            order by created_at desc
+            limit 5
+            """
+        ).fetchall()
+
+        escalation_queue = conn.execute(
+            """
+            select id, customer_email, subject, category, status, proposed_action, updated_at
+            from tickets
+            where status = 'escalated'
+            order by updated_at desc
+            limit 5
+            """
+        ).fetchall()
+
+        recent_tickets = conn.execute(
+            """
+            select id, customer_email, subject, category, status, updated_at
+            from tickets
+            order by updated_at desc
+            limit 5
+            """
+        ).fetchall()
+
+        return {
+            "counts": counts,
+            "volume": volume,
+            "categories": categories,
+            "recent_events": recent_events,
+            "escalation_queue": escalation_queue,
+            "recent_tickets": recent_tickets,
+        }
+
+
+def list_tickets(
+    status: str | None = None, category: str | None = None, search: str | None = None
+) -> list[DictRow]:
+    clauses = []
+    params: list = []
+    if status and status != "all":
+        clauses.append("t.status = %s")
+        params.append(status)
+    if category and category != "all":
+        clauses.append("t.category = %s")
+        params.append(category)
+    if search:
+        clauses.append("(t.customer_email ilike %s or t.subject ilike %s)")
+        like = f"%{search}%"
+        params.extend([like, like])
+    where = f"where {' and '.join(clauses)}" if clauses else ""
+    with connect() as conn:
+        return conn.execute(
+            f"""
+            select
+              t.*,
+              latest.body as latest_message,
+              latest.direction as latest_direction
+            from tickets t
+            left join lateral (
+              select body, direction
+              from messages m
+              where m.ticket_id = t.id
+              order by m.created_at desc
+              limit 1
+            ) latest on true
+            {where}
+            order by t.updated_at desc
+            limit 100
+            """,
+            params,
+        ).fetchall()
+
+
+def get_ticket_detail(ticket_id: int) -> dict | None:
+    with connect() as conn:
+        ticket = conn.execute("select * from tickets where id = %s", (ticket_id,)).fetchone()
+        if not ticket:
+            return None
+        messages = conn.execute(
+            "select * from messages where ticket_id = %s order by created_at asc",
+            (ticket_id,),
+        ).fetchall()
+        return {"ticket": ticket, "messages": messages}
+
+
+def list_events(status: str | None = None, limit: int = 60) -> list[DictRow]:
+    with connect() as conn:
+        if status and status != "all":
+            return conn.execute(
+                "select * from events where status = %s order by created_at desc limit %s",
+                (status, limit),
+            ).fetchall()
+        return conn.execute(
+            "select * from events order by created_at desc limit %s", (limit,)
+        ).fetchall()
+
+
+def reset_event_for_retry(event_id: int) -> DictRow | None:
+    with connect() as conn:
+        return conn.execute(
+            "update events set status = 'failed', error = 'Manual retry requested' where id = %s returning *",
+            (event_id,),
+        ).fetchone()
+
+
+def list_knowledge_base() -> list[DictRow]:
+    with connect() as conn:
+        return conn.execute(
+            "select id, section, title, content, updated_at from knowledge_base order by section, id"
+        ).fetchall()
+
+
+def update_knowledge_base_entry(entry_id: int, title: str, content: str) -> DictRow | None:
+    with connect() as conn:
+        return conn.execute(
+            """
+            update knowledge_base
+            set title = %s, content = %s, updated_at = now()
+            where id = %s
+            returning id, section, title, content, updated_at
+            """,
+            (title, content, entry_id),
+        ).fetchone()
+
+
+def create_knowledge_base_entry(section: str, title: str, content: str) -> DictRow:
+    with connect() as conn:
+        row = conn.execute(
+            """
+            insert into knowledge_base (section, title, content)
+            values (%s, %s, %s)
+            on conflict (section, title) do update
+              set content = excluded.content, updated_at = now()
+            returning id, section, title, content, updated_at
+            """,
+            (section, title, content),
+        ).fetchone()
+        assert row is not None
+        return row
