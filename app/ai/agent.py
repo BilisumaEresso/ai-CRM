@@ -1,7 +1,7 @@
 import logging
 import re
 
-from pydantic_ai import Agent, ModelRetry, RunContext
+from pydantic_ai import Agent, ModelRetry
 
 from app import db
 from app.ai.models import build_model
@@ -53,15 +53,21 @@ def get_section(section: str) -> str:
     logger.info("Tool call: get_section(%r)", section)
     entries = db.get_section(section)
     if not entries:
-        raise ModelRetry(f"There is no section '{section}'. Call list_sections to see the options.")
+        raise ModelRetry(
+            f"There is no section '{section}'. Call list_sections to see the options."
+        )
     return "\n\n".join(f"## {entry['title']}\n{entry['content']}" for entry in entries)
 
 
 @support_agent.output_validator
-def check_reply(ctx: RunContext[None], output: AgentReply) -> AgentReply:
+def check_reply(output: AgentReply) -> AgentReply:
     if output.action == "reply" and not output.reply.strip():
-        raise ModelRetry("The reply is empty. Write the email, or set action to escalate.")
-    if re.search(r"\b(AI|artificial intelligence|knowledge base)\b", output.reply, re.IGNORECASE):
+        raise ModelRetry(
+            "The reply is empty. Write the email, or set action to escalate."
+        )
+    if re.search(
+        r"\b(AI|artificial intelligence|knowledge base)\b", output.reply, re.IGNORECASE
+    ):
         raise ModelRetry("Do not mention AI or the knowledge base in the reply.")
     return output
 
