@@ -59,6 +59,9 @@ export function Shell({
   const [pollNote, setPollNote] = useState<string | null>(null);
   const [escCount, setEscCount] = useState<number | undefined>(escalationCount);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [role, setRole] = useState<"demo" | "admin" | null>(null);
+
+  const isAdmin = role === "admin";
 
   const trail: Crumb[] = breadcrumbs ?? [
     { label: "Bitify", href: "/overview" },
@@ -72,6 +75,13 @@ export function Shell({
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    api
+      .me()
+      .then((d) => setRole(d.role))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (escalationCount !== undefined) return;
@@ -95,6 +105,11 @@ export function Shell({
   }, []);
 
   async function handlePoll() {
+    if (!isAdmin) {
+      setPollNote("Demo mode: poll simulated");
+      setTimeout(() => setPollNote(null), 3500);
+      return;
+    }
     setPolling(true);
     setPollNote(null);
     try {
@@ -182,14 +197,24 @@ export function Shell({
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-[10px] border border-slate-400/15 bg-white/[0.02]">
-          <div className="w-8 h-8 rounded-full bg-slate-800 text-slate-200 grid place-items-center text-xs font-semibold">
-            BE
+        <div className="flex items-center justify-between px-2.5 py-2 rounded-[10px] border border-slate-400/15 bg-white/[0.02]">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-full bg-slate-800 text-slate-200 grid place-items-center text-xs font-semibold">
+              BE
+            </div>
+            <div>
+              <div className="text-[13px] font-semibold leading-tight">Bilisuma Eresso</div>
+              <div className="text-[11.5px] text-slate-400">
+                {isAdmin ? "Admin session" : "Demo viewer"}
+              </div>
+            </div>
           </div>
-          <div>
-            <div className="text-[13px] font-semibold leading-tight">Bilisuma Eresso</div>
-            <div className="text-[11.5px] text-slate-400">Support Operator</div>
-          </div>
+          <Link
+            href="/admin"
+            className="text-[11px] font-medium text-blue-400 hover:underline"
+          >
+            {isAdmin ? "Admin" : "Login"}
+          </Link>
         </div>
       </div>
     </>
@@ -236,13 +261,12 @@ export function Shell({
             </Link>
           </div>
           <button
-            type="button"
-            disabled
-            title="Disabled in demo"
-            className="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-not-allowed shrink-0"
+            onClick={handlePoll}
+            disabled={polling}
+            className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white text-xs font-semibold px-3 py-1.5 rounded-lg cursor-pointer shrink-0"
           >
-            <RefreshCw className="w-3.5 h-3.5 opacity-60" />
-            Disabled in demo
+            <RefreshCw className={`w-3.5 h-3.5 ${polling ? "animate-spin" : ""}`} />
+            {polling ? "Polling..." : isAdmin ? "Poll" : "Simulate poll"}
           </button>
         </div>
 
@@ -286,13 +310,12 @@ export function Shell({
             )}
             {rightSlot}
             <button
-              type="button"
-              disabled
-              title="Disabled in demo"
-              className="hidden lg:inline-flex items-center gap-1.5 bg-slate-800 border border-slate-400/15 text-slate-400 text-[12.5px] font-semibold px-3.5 py-1.5 rounded-[9px] cursor-not-allowed shrink-0"
+              onClick={handlePoll}
+              disabled={polling}
+              className="hidden lg:inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white text-[12.5px] font-semibold px-3.5 py-1.5 rounded-[9px] transition cursor-pointer shrink-0"
             >
-              <RefreshCw className="w-3.5 h-3.5 opacity-60" />
-              Disabled in demo
+              <RefreshCw className={`w-3.5 h-3.5 ${polling ? "animate-spin" : ""}`} />
+              {polling ? "Polling..." : isAdmin ? "Run poll now" : "Simulate poll"}
             </button>
           </div>
         </header>

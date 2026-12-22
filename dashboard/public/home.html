@@ -104,28 +104,9 @@ header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1p
 header.stuck{border-color:var(--line);box-shadow:0 6px 18px #0b142614}
 .links a[aria-current]{color:var(--blue);text-decoration:underline 2px;text-underline-offset:8px}
 .links a.btn[aria-current]{color:#fff;text-decoration:none}
-.story{display:grid;grid-template-columns:1fr 1.1fr;gap:56px}
 .seg{display:inline-flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px;margin-top:22px;flex-wrap:wrap}
 .seg button{border:0;background:none;border-radius:7px;padding:9px 14px;font-weight:600}
 .seg [aria-pressed=true]{background:var(--ink);color:#fff}
-.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}
-.step.on{opacity:1}
-.step p{color:var(--mute);margin-top:12px;font-size:1.08rem;max-width:440px}
-.stage{position:sticky;top:90px;align-self:start;height:min(560px,calc(100vh - 110px));background:var(--night);color:#fff;border-radius:18px;padding:24px;display:grid;grid-template-columns:150px 1fr;gap:20px;overflow:hidden}
-.rail{position:relative;display:flex;flex-direction:column;justify-content:space-between;list-style:none;border:0}
-.rail:before,.rail i{content:"";position:absolute;left:8px;top:10px;width:2px;height:calc(100% - 20px);background:var(--nline)}
-.rail i{background:#6f9bff;height:0;transition:height .6s}
-.rail li{display:flex;justify-content:flex-start;align-items:center;gap:10px;padding:0;border:0;color:var(--nmute);font-size:.85rem;position:relative;z-index:1}
-.rail li:before{content:"";width:18px;height:18px;flex:none;border-radius:50%;background:var(--night);border:2px solid var(--nline);transition:.3s}
-.rail li.done{color:#fff}.rail li.done:before{background:#6f9bff;border-color:#6f9bff}
-.rail li.now:before{animation:ping 1.4s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 #6f9bffaa}100%{box-shadow:0 0 0 11px #6f9bff00}}
-.scene{align-self:center;min-width:0}
-.scene>*{background:var(--panel);border:1px solid var(--nline);border-radius:10px;padding:13px 15px;margin-bottom:10px;animation:in .5s both}
-.scene>:nth-child(2){animation-delay:.2s}.scene>:nth-child(3){animation-delay:.4s}.scene>:nth-child(4){animation-delay:.6s}
-.scene small{display:block;color:var(--nmute)}
-.scene .good{border-color:#5ee0b0;color:#8ff0cb}.scene .warn{border-color:#ffc457;color:#ffd58a}
-@keyframes in{from{opacity:0;transform:translateY(16px)}}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-radius:14px;overflow:hidden}
 .three>div{padding:28px}
 .three p{margin-top:10px}
@@ -151,11 +132,6 @@ footer{background:var(--night);color:#eef2f9;display:block;padding:0}
 .foot h3{font-size:1rem;margin-bottom:10px}
 .base{border-top:1px solid var(--nline);padding-block:20px;color:var(--nmute)}
 @media(max-width:860px){
-.story{display:block}
-.stage{top:72px;z-index:5;height:370px;padding:14px;grid-template-columns:22px 1fr;gap:12px;font-size:.85rem}
-.rail li{font-size:0;gap:0}
-.scene>*{padding:8px 11px;margin-bottom:7px}
-.step{min-height:70vh;justify-content:flex-end;padding-bottom:8vh}
 .three,.feat{grid-template-columns:1fr;gap:20px}
 .feat:nth-of-type(even) .mock{order:0}
 .foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}
@@ -166,7 +142,7 @@ footer{background:var(--night);color:#eef2f9;display:block;padding:0}
 body{overflow-x:clip}
 section{padding-block:clamp(72px,9vw,128px)}
 .hero{padding-block:clamp(48px,7vw,96px) 0}
-#how{padding-bottom:40px}
+#how{padding-top:clamp(24px,3.5vw,44px);padding-bottom:40px}
 #outcomes{padding-top:40px}
 .head{margin-bottom:clamp(32px,4vw,52px)}
 .band{background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
@@ -236,6 +212,64 @@ blockquote{background:#f1f4fa;border-radius:4px 16px 16px 16px;padding:16px 18px
 .flow div,.flow div+div{padding:22px 18px}
 }
 @media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none}}
+
+/* the desk */
+#how{padding-top:clamp(24px,3.5vw,44px);padding-bottom:40px}
+header.from{position:static;background:none;backdrop-filter:none;border:0}
+.run{height:400vh}
+.pin{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);min-height:540px;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-block:12px}
+.pin .seg{margin:0;align-self:flex-start}
+.table{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:40px;flex:1;min-height:0;max-height:620px}
+.steps{border:0;align-self:center}
+.steps li{display:block;border:0;border-left:3px solid var(--line);padding:11px 0 11px 20px;font-size:1rem;transition:border-color .3s}
+.steps button{background:none;border:0;padding:0;text-align:left;font:700 1.2rem "Bricolage Grotesque",sans-serif;color:var(--mute);transition:color .3s}
+.steps p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s;color:var(--mute);font-size:.95rem}
+.steps p span{overflow:hidden;min-height:0}
+.steps li.on{border-color:var(--blue)}.steps li.on button{color:var(--ink)}.steps li.on p{grid-template-rows:1fr}
+.desk{display:grid;place-items:center;border-radius:24px;background:radial-gradient(#b8c4da 1px,transparent 1.5px) 0 0/18px 18px,#e2e8f3;padding:20px;min-height:0}
+.sheet{position:relative;width:min(100%,520px);background:#fff;border-radius:6px;padding:22px 26px;box-shadow:0 2px 3px #0b142614,0 28px 50px -26px #0b142673;transform:rotate(-.6deg);animation:drop .6s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-5deg)}}
+.from{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.from span{color:var(--mute);text-align:right}
+.msg{font-size:1.08rem;padding:12px 0}
+.msg mark{color:inherit;background:linear-gradient(#ffe58a,#ffe58a) left 85%/0 55% no-repeat;transition:background-size .7s .15s}
+.sheet:not([data-s="0"]) .msg mark{background-size:100% 55%}
+.l{opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s}
+[data-s="1"] .l1,[data-s="2"] .l1,[data-s="2"] .l2,[data-s="3"] .l1,[data-s="3"] .l2,[data-s="3"] .l3,[data-s="4"] .l{opacity:1;transform:none}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:.82rem;font-weight:600;padding:2px 10px;border-radius:99px;background:#e6edfd;color:var(--blue)}
+.tags .hot{background:var(--amberbg);color:var(--amber)}
+.clip{margin:12px 0;background:#fdf8e6;padding:10px 14px;border-radius:4px;rotate:.8deg;box-shadow:0 8px 16px -12px #0b1426aa;font-size:.92rem}
+.clip b{display:block}
+.ticks{list-style:none}
+.ticks li,.sheet ul li{display:flex;justify-content:flex-start;gap:9px;padding:2px 0;border:0;font-size:.9rem}
+.ticks li:before{content:"✓";color:var(--teal);font-weight:700}
+.ticks li.no{color:var(--amber);font-weight:600}.ticks li.no:before{content:"✕";color:var(--amber)}
+.result{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--tealbg);font-size:.92rem;min-height:66px}
+.held .result{background:var(--amberbg)}
+.stamp{position:absolute;right:14px;top:66px;font:700 1.5rem "Bricolage Grotesque",sans-serif;color:var(--teal);border:3px double;border-radius:10px;padding:4px 16px;background:#ffffffd9;opacity:0;transform:rotate(-9deg) scale(2.2);transition:opacity .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.held .stamp{color:var(--amber)}
+[data-s="4"] .stamp{opacity:1;transform:rotate(-9deg) scale(1);transition-delay:.25s}
+@media(max-width:860px){
+.run{height:360vh}
+.pin{min-height:500px;gap:8px;padding-block:8px}
+.pin .seg{align-self:stretch;flex-wrap:nowrap}.pin .seg button{flex:1;padding:6px 4px;font-size:.8rem}
+.table{display:flex;flex-direction:column-reverse;gap:8px;max-height:none}
+.desk{flex:1;padding:8px;border-radius:16px}
+.sheet{padding:12px 14px;font-size:.82rem}
+.msg{font-size:.9rem;padding:7px 0}
+.clip{margin:6px 0;padding:6px 10px;font-size:.78rem}
+.ticks li,.sheet ul li{font-size:.77rem;padding:0}
+.tags span{font-size:.72rem}
+.result{margin-top:6px;padding:6px 10px;font-size:.78rem;min-height:0}
+.stamp{top:38px;font-size:1.05rem}
+.steps{display:block;align-self:stretch}
+.steps li{display:none;padding:2px 0 2px 12px}.steps li.on{display:block}
+.steps button{font-size:1rem}.steps p{font-size:.83rem;line-height:1.4}
+}
+.steps li p span{white-space:normal;font-weight:400}
+.sheet .stamp{top:-20px;right:-8px}
+@media(max-width:860px){.sheet .from{padding-top:8px}.sheet .stamp{top:-16px;right:0}}
 </style>
 </head>
 <body>
@@ -268,12 +302,24 @@ blockquote{background:#f1f4fa;border-radius:4px 16px 16px 16px;padding:16px 18px
 </div>
 
 <section class="wrap" id="how">
-  <div class="head"><h2>Follow one email from inbox to answer</h2><p>Pick a kind of email, then scroll. You will see what AVEN does with it at every step.</p>
-  <div class="seg" role="group" aria-label="Example email"><button data-p="0" aria-pressed="true">A routine question</button><button data-p="1" aria-pressed="false">A refund demand</button></div></div>
-  <div class="story">
-    <div class="stage" aria-live="polite"><ol class="rail" id="rail"><i></i></ol><div class="scene" id="scene"></div></div>
-    <div id="steps"></div>
-  </div>
+  <div class="head"><h2>Watch AVEN handle one email</h2><p>Scroll, and AVEN marks up the same letter the way a careful assistant would. Try all three to see where it stops.</p></div>
+  <div class="run" id="run"><div class="pin">
+    <div class="seg" role="group" aria-label="Example email"><button type="button" data-p="0" aria-pressed="true">Return question</button><button type="button" data-p="1" aria-pressed="false">Refund demand</button><button type="button" data-p="2" aria-pressed="false">Missing screws</button></div>
+    <div class="table">
+      <ol class="steps" id="steps"></ol>
+      <div class="desk">
+        <article class="sheet" id="sheet" data-s="0">
+          <header class="from"><b id="who"></b><span id="topic"></span></header>
+          <p class="msg" id="letter"></p>
+          <div class="l l1 tags" id="tags"></div>
+          <div class="l l2 clip" id="clip"></div>
+          <ul class="l l3 ticks" id="ticks"></ul>
+          <div class="l l4 result" id="result"></div>
+          <div class="stamp" id="stamp" aria-live="polite"></div>
+        </article>
+      </div>
+    </div>
+  </div></div>
 </section>
 
 <section class="wrap" id="outcomes">
@@ -354,7 +400,7 @@ blockquote{background:#f1f4fa;border-radius:4px 16px 16px 16px;padding:16px 18px
 <footer><div class="wrap foot">
   <div><a class="logo" href="#" style="color:#fff">AVEN Desk</a><p>Customer support email, answered with context and reviewed by people when it matters.</p></div>
   <div><h3>Product</h3><a href="#how">How it works</a><a href="#try">Try it</a><a href="#product">Dashboard</a><a href="#tools">Team tools</a></div>
-  <div><h3>Demo</h3><a href="#access">Enter demo code</a><a href="#faq">Questions</a></div>
+  <div><h3>Demo</h3><a href="#access">Enter demo code</a><a href="/admin">Admin login</a><a href="#faq">Questions</a></div>
   <div><h3>Builder</h3><a href="https://github.com/BilisumaEresso">Bilisuma Eresso on GitHub</a><a href="https://github.com/BilisumaEresso/ai-CRM">Source code</a></div>
 </div><div class="wrap base">Bitify is an example store. All messages shown are sample data.</div></footer>
 
@@ -364,62 +410,70 @@ const gateForm = document.getElementById("gate");
 const codeInput = document.getElementById("code");
 const codeLabel = document.querySelector('label[for="code"]');
 const msgEl = document.getElementById("msg");
-let demoUnlocked = false;
-
+const demoLinks = document.querySelectorAll(".demo-link");
+const setStatus = text => { msgEl.textContent = text; };
 const unlockButtons = () => {
-  demoUnlocked = true;
-  if (codeLabel) codeLabel.style.display = "none";
-  if (codeInput) { codeInput.required = false; codeInput.style.display = "none"; }
-  msgEl.textContent = "Demo access unlocked. Click any button to open the dashboard.";
-  document.querySelectorAll(".demo-link").forEach(a => {
-    a.setAttribute("href", "/overview");
-    a.onclick = e => { e.preventDefault(); location.href = "/overview"; };
+  demoLinks.forEach(a => {
+    a.onclick = e => {
+      e.preventDefault();
+      location.href = "/overview";
+    };
   });
 };
-
-const verifyDemoCode = async (code, redirectOnSuccess) => {
-  if (!code) {
-    msgEl.textContent = "Please enter a demo code.";
-    return;
+const verifyDemoCode = async (code, { fromUrl = false } = {}) => {
+  const trimmed = (code || "").trim();
+  if (!trimmed) {
+    setStatus("Enter your demo code to open the Bitify support desk.");
+    return false;
   }
-  msgEl.textContent = redirectOnSuccess ? "Checking code..." : "";
+  const btn = gateForm.querySelector("button");
+  if (btn) btn.disabled = true;
+  if (!fromUrl) setStatus("Checking code...");
   try {
     const res = await fetch("/api/demo/session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code }),
+      body: JSON.stringify({ code: trimmed })
     });
     if (res.ok) {
-      if (redirectOnSuccess) {
-        location.href = "/overview";
-      } else {
+      if (fromUrl) {
+        codeInput.hidden = true;
+        codeInput.required = false;
+        if (codeLabel) codeLabel.hidden = true;
+        setStatus("Demo access unlocked. Click any Explore button to open the Bitify desk.");
+        gateForm.onsubmit = e => { e.preventDefault(); location.href = "/overview"; };
         unlockButtons();
+      } else {
+        location.href = "/overview";
       }
-      return;
+      return true;
     }
+    const data = await res.json().catch(() => ({}));
     if (res.status === 429) {
-      msgEl.textContent = "Too many attempts. Please wait a minute and try again.";
-      return;
+      setStatus(data.error || "Too many attempts. Please wait a minute and try again.");
+    } else if (res.status === 503) {
+      setStatus(data.error || "Demo access is not configured yet.");
+    } else {
+      setStatus(data.error || "That demo code is not valid. Check the code and try again.");
     }
-    if (res.status === 503) {
-      msgEl.textContent = "Demo access is not configured yet.";
-      return;
-    }
-    msgEl.textContent = "Invalid demo code. Please check your code and try again.";
+    codeInput.hidden = false;
+    codeInput.required = true;
+    if (codeLabel) codeLabel.hidden = false;
+    return false;
   } catch {
-    msgEl.textContent = "Unable to verify demo code right now. Please try again.";
+    setStatus("Could not verify the demo code right now. Please try again.");
+    return false;
+  } finally {
+    if (btn) btn.disabled = false;
   }
 };
-
 gateForm.onsubmit = e => {
   e.preventDefault();
-  if (demoUnlocked) { location.href = "/overview"; return; }
-  verifyDemoCode(codeInput.value.trim(), true);
+  verifyDemoCode(codeInput.value);
 };
-
 if (urlCode) {
   codeInput.value = urlCode;
-  verifyDemoCode(urlCode.trim(), false);
+  verifyDemoCode(urlCode, { fromUrl: true });
 }
 const $ = id => document.getElementById(id);
 const CHECKS = ["No attachments","No risk or refund demand","Knowledge base covers it","No team action needed","Reply promises nothing"];
@@ -484,35 +538,53 @@ Object.keys(VIEWS).forEach(n => {
 });
 open("Overview");
 
-const card=(label,text,c="")=>`<div class="${c}"><small>${label}</small>${text}</div>`;
-const NAMES=["Arrives","Screened","Understood","Researched","Checked","Result"];
-const TITLES=["The email arrives","Noise is filtered out","AVEN works out what it is about","It looks up your policies","Rules check the draft",""];
-const PATHS=[
- {text:["A customer writes to your support address. AVEN checks Gmail on a schedule and picks it up.","Newsletters, out of office replies and your own messages are skipped, so no robot talks to a robot.","The first AI agent reads the message: the topic, the language, and whether anything about it is risky.","A second AI agent reads the matching pages of your knowledge base and drafts a reply from them.","Before sending, plain rules ask: is the answer really there? Does the reply promise anything?","The draft passed, so the customer gets an answer. The ticket is marked answered."],
-  scenes:[[["From Sara M.","How long do I have to return a shelf?"]],[["Automated mail?","No","good"],["Bulk or list mail?","No","good"],["Sent by us?","No","good"]],[["Topic","Returns and warranty"],["Language","English"],["Needs a person?","No","good"]],[["Policy found","Returns start in Amazon within 30 days of delivery."],["Draft","Start the return in Your Orders within 30 days."]],[["Answer is in the knowledge base","Yes","good"],["Promises a refund or shipment?","No","good"]],[["Sent to the customer","Start the return in Your Orders within 30 days.","good"],["Ticket status","answered"]]]},
- {text:["A frustrated customer writes in. It is picked up the same way as any other email.","It is a real message from a real person, so it continues.","The first agent spots a refund demand and a review threat. This needs a human.","No draft is written. AVEN does not try to argue with an upset customer.","Holding the case is a rule, and the reply step is skipped.","The customer hears that a colleague will reply within one business day, and your team gets an alert."],
-  scenes:[[["From Lena R.","Refund me today or I leave a bad review.","warn"]],[["Automated mail?","No","good"],["Bulk or list mail?","No","good"]],[["Topic","Returns and warranty"],["Refund demand","Yes","warn"],["Review threat","Yes","warn"]],[["Drafting","Skipped for this case"]],[["Decision","Hold for a person","warn"]],[["Sent to the customer","A colleague replies within one business day."],["Team alert","[Needs Human] I want my money back","warn"],["Ticket status","escalated","warn"]]]}
-];
 const byId=id=>document.getElementById(id);
+const TITLES=["It arrives","It reads","It looks up your policy","It checks itself","It decides"];
+const PATHS=[
+ {who:"Sara M.",topic:"How do returns work?",msg:"I bought a shelf unit last week. <mark>How long do I have to return it</mark>, and how do I start?",
+  tags:[["Returns"],["English"],["Calm"]],clip:["Returns and warranty","Start a return in Amazon within 30 days of delivery."],
+  ticks:["The policy answers the question","No refund or shipment promised","Nothing for the team to do"],result:"<b>Reply to Sara</b><br>Start the return in Your Orders within 30 days of delivery.",
+  text:["The email lands in your support inbox. Automated and bulk mail is set aside.","AVEN notes the topic, the language and anything risky.","It opens the matching page of your knowledge base and drafts from it.","Fixed rules test the draft before it can leave.","Everything passed, so Sara gets her answer."]},
+ {who:"Lena R.",topic:"I want my money back",msg:"This is the second problem. <mark>Refund me today</mark> or I am <mark>leaving a bad review</mark>.",
+  tags:[["Refund demand",1],["Review threat",1],["English"]],clip:["No draft written","A case like this belongs to a person."],
+  ticks:["!Refund demand found","!Review threat found"],result:"<b>Note to Lena:</b> a colleague will reply within one business day.<br><b>Team alert sent.</b>",held:1,
+  text:["A frustrated customer writes in.","AVEN spots the refund demand and the threat straight away.","It does not try to talk her round. No reply is drafted.","The risk alone is enough to stop.","Your team takes over, and Lena knows someone is coming."]},
+ {who:"Musa T.",topic:"Missing screws",msg:"Order 114-552. <mark>The hardware bag</mark> for my bookcase <mark>was not in the box</mark>.",
+  tags:[["Missing part"],["English"],["Order 114-552"]],clip:["Shelving guide","Missing hardware needs a replacement kit."],
+  ticks:["The policy covers it","!Someone must ship a part","!AVEN cannot do that itself"],result:"<b>Suggested action:</b> ship a hardware kit.<br>Musa is told a colleague will reply.",held:1,
+  text:["A customer reports a missing part.","AVEN picks out the order number and the problem.","The guide says what fixes it.","The fix needs a real person to ship something.","Held, with the next step already suggested to your team."]}
+];
 let path=0, step=0;
 function paint(){
-  [...byId("rail").querySelectorAll("li")].forEach((l,i)=>l.className=(i<=step?"done":"")+(i===step?" now":""));
-  byId("rail").querySelector("i").style.height=`calc((100% - 20px) * ${step/5})`;
-  byId("scene").innerHTML=PATHS[path].scenes[step].map(c=>card(...c)).join("");
-  [...byId("steps").children].forEach((d,i)=>d.classList.toggle("on",i===step));
+  byId("sheet").dataset.s=step;
+  [...byId("steps").children].forEach((l,i)=>{l.classList.toggle("on",i===step);l.querySelector("button").setAttribute("aria-current",i===step)});
 }
 function build(){
-  byId("steps").innerHTML=PATHS[path].text.map((t,i)=>`<div class="step" data-i="${i}"><h3>${TITLES[i]||(path?"A person takes over":"The reply goes out")}</h3><p>${t}</p></div>`).join("");
+  const d=PATHS[path];
+  byId("who").textContent=d.who; byId("topic").textContent=d.topic; byId("letter").innerHTML=d.msg;
+  byId("tags").innerHTML=d.tags.map(([t,h])=>`<span class="${h?"hot":""}">${t}</span>`).join("");
+  byId("clip").innerHTML=`<b>${d.clip[0]}</b>${d.clip[1]}`;
+  byId("ticks").innerHTML=d.ticks.map(t=>t[0]==="!"?`<li class="no">${t.slice(1)}</li>`:`<li>${t}</li>`).join("");
+  byId("result").innerHTML=d.result;
+  byId("stamp").textContent=d.held?"Held for a person":"Sent";
+  byId("sheet").classList.toggle("held",!!d.held);
+  [...byId("steps").children].forEach((l,i)=>l.querySelector("p span").textContent=d.text[i]);
   paint();
 }
-NAMES.forEach(n=>{const l=document.createElement("li");l.textContent=n;byId("rail").append(l)});
-document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{path=+b.dataset.p;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));build();});
+const travel=()=>byId("run").offsetHeight-byId("run").firstElementChild.offsetHeight;
+TITLES.forEach((t,i)=>{
+  const l=document.createElement("li");
+  l.innerHTML=`<button type="button">${t}</button><p><span></span></p>`;
+  l.querySelector("button").onclick=()=>scrollTo({top:scrollY+byId("run").getBoundingClientRect().top-72+travel()*(i+.5)/5});
+  byId("steps").append(l);
+});
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{path=+b.dataset.p;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));build()});
 build();
 const links=[...document.querySelectorAll(".links a:not(.btn)")];
 function onScroll(){
-  document.querySelector("header").classList.toggle("stuck",scrollY>8);
-  const mid=innerHeight*(innerWidth<=860?.75:.5);
-  let n=0;[...byId("steps").children].forEach((d,i)=>{if(d.getBoundingClientRect().top<mid)n=i});
+  document.querySelector("body>header").classList.toggle("stuck",scrollY>8);
+  const done=(72-byId("run").getBoundingClientRect().top)/travel();
+  const n=Math.max(0,Math.min(4,Math.floor(done*5)));
   if(n!==step){step=n;paint()}
   let cur;links.forEach(a=>{if(document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.4)cur=a});
   links.forEach(a=>a===cur?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));

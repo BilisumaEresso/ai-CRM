@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, Send } from "lucide-react";
+import { ArrowLeft, EyeOff, Send, Trash2 } from "lucide-react";
 import { Shell, StatusPill } from "@/components/Shell";
 import { AiDecision, api, formatCategory, Message, Ticket, timeAgo } from "@/lib/api";
 
@@ -14,6 +14,8 @@ function cleanSubject(subject: string | null | undefined): string {
 
 export default function TicketDetailPage() {
   const { id } = useParams<{ id: string }>();
+  const router = useRouter();
+  const [role, setRole] = useState<"demo" | "admin" | null>(null);
   const [ticket, setTicket] = useState<Ticket | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
   const [aiDecision, setAiDecision] = useState<AiDecision | null>(null);
@@ -22,9 +24,12 @@ export default function TicketDetailPage() {
   const [updating, setUpdating] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
+  const isAdmin = role === "admin";
+
   const load = useCallback(async () => {
     if (!id) return;
-    const res = await api.ticketDetail(id);
+    const [meRes, res] = await Promise.all([api.me(), api.ticketDetail(id)]);
+    setRole(meRes.role);
     setTicket(res.ticket);
     setMessages(res.messages);
     setAiDecision(res.ai_decision ?? null);
@@ -37,10 +42,30 @@ export default function TicketDetailPage() {
   async function handleSendReply(e: React.FormEvent) {
     e.preventDefault();
     if (!ticket || !replyText.trim()) return;
+    const body = replyText.trim();
+    if (!isAdmin) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now(),
+          ticket_id: ticket.id,
+          gmail_message_id: `demo-${Date.now()}`,
+          direction: "out",
+          from_address: "Bitify support",
+          body,
+          created_at: new Date().toISOString(),
+        },
+      ]);
+      setTicket((prev) => (prev ? { ...prev, status: "answered" } : prev));
+      setReplyText("");
+      setNotice("Demo preview: reply shown locally (not sent or saved).");
+      return;
+    }
+
     setSending(true);
     setNotice(null);
     try {
-      const res = await api.replyToTicket(ticket.id, replyText.trim());
+      const res = await api.replyToTicket(ticket.id, body);
       setTicket(res.ticket);
       setMessages(res.messages);
       setReplyText("");
@@ -54,6 +79,15 @@ export default function TicketDetailPage() {
 
   async function setStatus(status: "answered" | "escalated" | "open") {
     if (!ticket) return;
+    if (!isAdmin) {
+      setTicket({
+        ...ticket,
+        status,
+        proposed_action: status === "answered" ? null : ticket.proposed_action,
+      });
+      setNotice(`Demo preview: marked ${status} locally (not saved).`);
+      return;
+    }
     setUpdating(true);
     try {
       const res = await api.updateTicket(ticket.id, {
@@ -62,9 +96,23 @@ export default function TicketDetailPage() {
         proposed_action: status === "answered" ? null : ticket.proposed_action,
       });
       setTicket(res.ticket);
+      setNotice(`Ticket marked ${status}.`);
     } finally {
       setUpdating(false);
     }
+  }
+
+  async function handleDelete() {
+    if (!ticket || !isAdmin) return;
+    if (!confirm(`Delete ticket #${ticket.id} and its messages permanently?`)) return;
+    await api.deleteTicket(ticket.id);
+    router.push("/inbox");
+  }
+
+  async function handleHideSender() {
+    if (!ticket || !isAdmin) return;
+    await api.addDemoFilter(ticket.customer_email);
+    setNotice(`Hidden ${ticket.customer_email} from demo visitors.`);
   }
 
   function insertSnippet(text: string) {
@@ -103,7 +151,6 @@ export default function TicketDetailPage() {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-[1.65fr_1fr] gap-4 items-start">
-        {/* Thread + Composer */}
         <div className="min-w-0 flex flex-col gap-3">
           {messages.map((m) => {
             const isOut = m.direction === "out";
@@ -117,7 +164,7 @@ export default function TicketDetailPage() {
                     : "bg-[#111827] border-slate-400/15"
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 text-xs mb-2.5">
+                <div className="flex items-center justify-between gap-2 text-xs mb-2.5 flex-wrap">
                   <div className="flex items-center gap-2 font-semibold text-slate-200 min-w-0">
                     <span
                       className={`w-6 h-6 rounded-full text-[11px] font-bold grid place-items-center shrink-0 ${
@@ -147,22 +194,26 @@ export default function TicketDetailPage() {
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
               <span className="text-xs font-semibold text-slate-300">
-                Reply to customer (sends via Gmail)
+                {isAdmin
+                  ? "Reply to customer (sends via Gmail)"
+                  : "Try replying (demo preview only, not saved)"}
               </span>
               <div className="flex gap-1.5 flex-wrap">
                 <button
                   type="button"
-                  disabled
-                  title="Disabled in demo"
-                  className="bg-white/[0.02] border border-slate-400/10 text-slate-500 text-[11px] px-2 py-0.5 rounded-md cursor-not-allowed"
+                  onClick={() =>
+                    insertSnippet(
+                      "Could you please reply with your Amazon order number so our team can check this for you?"
+                    )
+                  }
+                  className="bg-white/[0.04] hover:bg-white/[0.08] border border-slate-400/15 text-slate-300 text-[11px] px-2 py-0.5 rounded-md cursor-pointer"
                 >
                   + Ask order #
                 </button>
                 <button
                   type="button"
-                  disabled
-                  title="Disabled in demo"
-                  className="bg-white/[0.02] border border-slate-400/10 text-slate-500 text-[11px] px-2 py-0.5 rounded-md cursor-not-allowed"
+                  onClick={() => insertSnippet("\n\nBitify support")}
+                  className="bg-white/[0.04] hover:bg-white/[0.08] border border-slate-400/15 text-slate-300 text-[11px] px-2 py-0.5 rounded-md cursor-pointer"
                 >
                   + Sign-off
                 </button>
@@ -171,28 +222,29 @@ export default function TicketDetailPage() {
             <textarea
               rows={5}
               value={replyText}
-              disabled
-              placeholder="Disabled in demo (read-only session)."
-              className="w-full bg-[#0b101b] border border-slate-400/15 rounded-lg p-3 text-[13.5px] text-slate-400 placeholder:text-slate-500 outline-none resize-none cursor-not-allowed"
+              onChange={(e) => setReplyText(e.target.value)}
+              placeholder="Write a plain-text reply..."
+              className="w-full bg-[#0b101b] border border-slate-400/15 focus:border-blue-500 rounded-lg p-3 text-[13.5px] text-slate-100 placeholder:text-slate-500 outline-none resize-y"
             />
-            <div className="flex items-center justify-between mt-3">
-              <span className="text-xs text-slate-500">
-                {notice || "Sending replies is disabled in demo."}
+            <div className="flex flex-wrap items-center justify-between gap-2 mt-3">
+              <span className="text-xs text-slate-400">
+                {notice ||
+                  (isAdmin
+                    ? "Nothing is sent until you click Send reply."
+                    : "Preview only. Nothing is sent or stored in the database.")}
               </span>
               <button
                 type="submit"
-                disabled
-                title="Disabled in demo"
-                className="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold px-4 py-2 rounded-lg cursor-not-allowed"
+                disabled={sending || !replyText.trim()}
+                className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-semibold px-4 py-2 rounded-lg cursor-pointer"
               >
-                <Send className="w-3.5 h-3.5 opacity-60" />
-                Disabled in demo
+                <Send className="w-3.5 h-3.5" />
+                {sending ? "Sending..." : isAdmin ? "Send reply" : "Preview reply"}
               </button>
             </div>
           </form>
         </div>
 
-        {/* Context Sidebar */}
         <aside className="min-w-0 flex flex-col gap-3.5 xl:sticky xl:top-5">
           <div className="bg-[#111827] border border-slate-400/15 rounded-[12px] p-5">
             <div className="text-[15px] font-semibold mb-4">Ticket context</div>
@@ -208,9 +260,7 @@ export default function TicketDetailPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Proposed action</span>
-                  <span className="mono text-amber-400">
-                    {ticket.proposed_action || "--"}
-                  </span>
+                  <span className="mono text-amber-400">{ticket.proposed_action || "--"}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-400">Messages</span>
@@ -223,21 +273,38 @@ export default function TicketDetailPage() {
 
                 <div className="border-t border-slate-400/15 pt-4 mt-1 flex flex-col gap-2">
                   <button
-                    type="button"
-                    disabled
-                    title="Disabled in demo"
-                    className="w-full py-2 rounded-lg bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold cursor-not-allowed"
+                    onClick={() => setStatus("answered")}
+                    disabled={updating}
+                    className="w-full py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-xs font-semibold cursor-pointer"
                   >
-                    Mark answered (Disabled in demo)
+                    Mark answered
                   </button>
                   <button
-                    type="button"
-                    disabled
-                    title="Disabled in demo"
-                    className="w-full py-2 rounded-lg bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold cursor-not-allowed"
+                    onClick={() => setStatus("escalated")}
+                    disabled={updating}
+                    className="w-full py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-semibold cursor-pointer"
                   >
-                    Escalate to human (Disabled in demo)
+                    Escalate to human
                   </button>
+
+                  {isAdmin && (
+                    <>
+                      <button
+                        onClick={handleHideSender}
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-slate-400/15 text-slate-300 text-xs font-semibold cursor-pointer"
+                      >
+                        <EyeOff className="w-3.5 h-3.5" />
+                        Hide sender from demo
+                      </button>
+                      <button
+                        onClick={handleDelete}
+                        className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        Delete ticket
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
             )}

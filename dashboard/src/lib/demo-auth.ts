@@ -1,8 +1,10 @@
 export const DEMO_COOKIE_NAME = "aven_demo_session";
-export const DEMO_SESSION_TTL_SECONDS = 60 * 60 * 24; // 24 hours
+export const SESSION_TTL_SECONDS = 60 * 60 * 24; // server token validity cap
+
+export type SessionRole = "demo" | "admin";
 
 type SessionPayload = {
-  role: "demo";
+  role: SessionRole;
   iat: number;
   exp: number;
 };
@@ -40,7 +42,7 @@ async function importHmacKey(secret: string): Promise<CryptoKey> {
   );
 }
 
-function timingSafeEqualString(a: string, b: string): boolean {
+export function timingSafeEqualString(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;
   for (let i = 0; i < a.length; i++) {
@@ -70,16 +72,22 @@ export function isValidDemoCode(input: string): boolean {
   return matched;
 }
 
-export async function createDemoSessionToken(): Promise<string> {
+export function isValidAdminPassword(input: string): boolean {
+  const expected = (process.env.ADMIN_PASSWORD || "").trim();
+  if (!expected) return false;
+  return timingSafeEqualString(input.trim(), expected);
+}
+
+export async function createSessionToken(role: SessionRole = "demo"): Promise<string> {
   const secret = process.env.DEMO_SESSION_SECRET || "";
   if (!secret) {
     throw new Error("DEMO_SESSION_SECRET is not configured");
   }
   const now = Math.floor(Date.now() / 1000);
   const payload: SessionPayload = {
-    role: "demo",
+    role,
     iat: now,
-    exp: now + DEMO_SESSION_TTL_SECONDS,
+    exp: now + SESSION_TTL_SECONDS,
   };
   const encodedPayload = toBase64Url(
     new TextEncoder().encode(JSON.stringify(payload))
@@ -91,21 +99,21 @@ export async function createDemoSessionToken(): Promise<string> {
   return `${encodedPayload}.${toBase64Url(sig)}`;
 }
 
-export async function verifyDemoSessionToken(
+export async function getSessionPayload(
   token: string | undefined | null
-): Promise<boolean> {
-  if (!token) return false;
+): Promise<SessionPayload | null> {
+  if (!token) return null;
   const secret = process.env.DEMO_SESSION_SECRET || "";
-  if (!secret) return false;
+  if (!secret) return null;
 
   const parts = token.split(".");
-  if (parts.length !== 2) return false;
+  if (parts.length !== 2) return null;
   const [encodedPayload, encodedSig] = parts;
-  if (!encodedPayload || !encodedSig) return false;
+  if (!encodedPayload || !encodedSig) return null;
 
   const sigBytes = fromBase64Url(encodedSig);
   const payloadBytes = fromBase64Url(encodedPayload);
-  if (!sigBytes || !payloadBytes) return false;
+  if (!sigBytes || !payloadBytes) return null;
 
   try {
     const key = await importHmacKey(secret);
@@ -119,18 +127,28 @@ export async function verifyDemoSessionToken(
       sigBuffer,
       new TextEncoder().encode(encodedPayload)
     );
-    if (!ok) return false;
+    if (!ok) return null;
 
     const payload = JSON.parse(
       new TextDecoder().decode(payloadBytes)
     ) as Partial<SessionPayload>;
     const now = Math.floor(Date.now() / 1000);
-    return (
-      payload.role === "demo" &&
+    if (
+      (payload.role === "demo" || payload.role === "admin") &&
       typeof payload.exp === "number" &&
-      payload.exp > now
-    );
+      payload.exp > now &&
+      typeof payload.iat === "number"
+    ) {
+      return { role: payload.role, iat: payload.iat, exp: payload.exp };
+    }
+    return null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+export async function verifyDemoSessionToken(
+  token: string | undefined | null
+): Promise<boolean> {
+  return (await getSessionPayload(token)) !== null;
 }

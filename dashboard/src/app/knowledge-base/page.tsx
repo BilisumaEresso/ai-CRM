@@ -26,8 +26,12 @@ export default function KnowledgeBasePage() {
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
 
+  const [role, setRole] = useState<"demo" | "admin" | null>(null);
+  const isAdmin = role === "admin";
+
   const load = useCallback(async () => {
-    const rows = await api.knowledgeBase();
+    const [meRes, rows] = await Promise.all([api.me(), api.knowledgeBase()]);
+    setRole(meRes.role);
     setEntries(rows);
     if (rows.length > 0) {
       setSection((prev) => prev || rows[0].section);
@@ -92,6 +96,32 @@ export default function KnowledgeBasePage() {
 
   async function handleSave() {
     if (!title.trim() || !content.trim()) return;
+    if (!isAdmin) {
+      if (creating) {
+        const fake: KnowledgeEntry = {
+          id: Date.now(),
+          section: newSection,
+          title: title.trim(),
+          content: content.trim(),
+          updated_at: new Date().toISOString(),
+        };
+        setEntries((prev) => [...prev, fake]);
+        setCreating(false);
+        setSection(fake.section);
+        setSelectedId(fake.id);
+      } else if (selected) {
+        setEntries((prev) =>
+          prev.map((e) =>
+            e.id === selected.id
+              ? { ...e, title: title.trim(), content: content.trim(), updated_at: new Date().toISOString() }
+              : e
+          )
+        );
+      }
+      setSavedMsg("Demo preview (resets on refresh)");
+      setTimeout(() => setSavedMsg(null), 3500);
+      return;
+    }
     setSaving(true);
     setSavedMsg(null);
     try {
@@ -136,12 +166,16 @@ export default function KnowledgeBasePage() {
           </p>
         </div>
         <button
-          type="button"
-          disabled
-          title="Disabled in demo"
-          className="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold px-3.5 py-2 rounded-lg cursor-not-allowed"
+          onClick={() => {
+            setCreating(true);
+            setNewSection(section || "paddle-boards");
+            setTitle("");
+            setContent("");
+            setSavedMsg(null);
+          }}
+          className="inline-flex items-center gap-1.5 bg-[#111827] hover:bg-[#182238] border border-slate-400/20 text-slate-100 text-xs font-semibold px-3.5 py-2 rounded-lg cursor-pointer"
         >
-          <Plus className="w-3.5 h-3.5 opacity-60" /> Disabled in demo
+          <Plus className="w-3.5 h-3.5" /> New article
         </button>
       </div>
 
@@ -250,33 +284,45 @@ export default function KnowledgeBasePage() {
           <input
             type="text"
             value={title}
-            disabled
+            onChange={(e) => setTitle(e.target.value)}
             placeholder="Article title"
-            className="bg-[#0b101b] border border-slate-400/15 rounded-lg px-3.5 py-2 text-[15px] font-semibold text-slate-300 outline-none cursor-not-allowed"
+            className="bg-[#0b101b] border border-slate-400/15 focus:border-blue-500 rounded-lg px-3.5 py-2 text-[15px] font-semibold text-slate-100 outline-none"
           />
 
           <textarea
             rows={12}
             value={content}
-            disabled
+            onChange={(e) => setContent(e.target.value)}
             placeholder="Article content..."
-            className="bg-[#0b101b] border border-slate-400/15 rounded-lg p-3.5 text-[13.5px] text-slate-300 leading-relaxed outline-none resize-none cursor-not-allowed"
+            className="bg-[#0b101b] border border-slate-400/15 focus:border-blue-500 rounded-lg p-3.5 text-[13.5px] text-slate-200 leading-relaxed outline-none resize-y"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <span className="text-xs text-slate-500">
-              {wordCount} words · {content.length} chars · read live via{" "}
-              <span className="mono">get_section()</span>
+              {wordCount} words · {content.length} chars ·{" "}
+              {isAdmin ? "saved to Supabase" : "demo edits reset on refresh"}
             </span>
             <div className="flex items-center gap-2">
+              {!creating && isDirty && (
+                <button
+                  onClick={handleRevert}
+                  className="inline-flex items-center gap-1 bg-white/[0.04] hover:bg-white/[0.08] border border-slate-400/20 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  Revert
+                </button>
+              )}
               <button
-                type="button"
-                disabled
-                title="Disabled in demo"
-                className="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold px-4 py-2 rounded-lg cursor-not-allowed"
+                onClick={handleSave}
+                disabled={saving || !title.trim() || !content.trim() || (!creating && !isDirty)}
+                className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-45 text-white text-xs font-semibold px-4 py-2 rounded-lg cursor-pointer"
               >
-                <Save className="w-3.5 h-3.5 opacity-60" />
-                Disabled in demo
+                <Save className="w-3.5 h-3.5" />
+                {saving
+                  ? "Saving..."
+                  : creating
+                    ? isAdmin ? "Create article" : "Preview article"
+                    : isAdmin ? "Save changes" : "Preview save"}
               </button>
             </div>
           </div>

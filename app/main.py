@@ -49,6 +49,10 @@ class KnowledgeEntryCreate(BaseModel):
     content: str
 
 
+class DemoFilterCreate(BaseModel):
+    sender_email: str
+
+
 def _verify_cron_secret(authorization: str | None, x_cron_secret: str | None) -> None:
     if not settings.cron_secret:
         raise HTTPException(status_code=503, detail="CRON_SECRET is not configured")
@@ -182,3 +186,31 @@ def api_kb_update(entry_id: int, payload: KnowledgeEntryUpdate) -> dict:
 @app.post("/api/knowledge-base", dependencies=[Depends(_verify_backend_secret)])
 def api_kb_create(payload: KnowledgeEntryCreate) -> dict:
     return db.create_knowledge_base_entry(payload.section, payload.title, payload.content)
+
+
+@app.delete("/api/tickets/{ticket_id}", dependencies=[Depends(_verify_backend_secret)])
+def api_ticket_delete(ticket_id: int) -> dict:
+    deleted = db.delete_ticket(ticket_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Ticket not found")
+    return {"ok": True, "id": ticket_id}
+
+
+@app.get("/api/demo-filters", dependencies=[Depends(_verify_backend_secret)])
+def api_demo_filters_list() -> list[dict]:
+    return db.list_demo_filters()
+
+
+@app.post("/api/demo-filters", dependencies=[Depends(_verify_backend_secret)])
+def api_demo_filters_add(payload: DemoFilterCreate) -> dict:
+    if not payload.sender_email.strip():
+        raise HTTPException(status_code=400, detail="sender_email is required")
+    return db.add_demo_filter(payload.sender_email)
+
+
+@app.delete("/api/demo-filters/{filter_id}", dependencies=[Depends(_verify_backend_secret)])
+def api_demo_filters_delete(filter_id: int) -> dict:
+    deleted = db.delete_demo_filter(filter_id)
+    if not deleted:
+        raise HTTPException(status_code=404, detail="Filter not found")
+    return {"ok": True, "id": filter_id}

@@ -348,3 +348,58 @@ def create_knowledge_base_entry(section: str, title: str, content: str) -> DictR
         ).fetchone()
         assert row is not None
         return row
+
+
+def delete_ticket(ticket_id: int) -> bool:
+    with connect() as conn:
+        row = conn.execute(
+            "delete from tickets where id = %s returning id", (ticket_id,)
+        ).fetchone()
+        return row is not None
+
+
+def _ensure_demo_filters_table(conn: psycopg.Connection[DictRow]) -> None:
+    conn.execute(
+        """
+        create table if not exists demo_hidden_senders (
+          id bigint generated always as identity primary key,
+          sender_email text not null unique,
+          created_at timestamptz not null default now()
+        );
+        alter table demo_hidden_senders enable row level security;
+        """
+    )
+
+
+def list_demo_filters() -> list[DictRow]:
+    with connect() as conn:
+        _ensure_demo_filters_table(conn)
+        return conn.execute(
+            "select id, sender_email, created_at from demo_hidden_senders order by sender_email"
+        ).fetchall()
+
+
+def add_demo_filter(sender_email: str) -> DictRow:
+    clean = sender_email.strip().lower()
+    with connect() as conn:
+        _ensure_demo_filters_table(conn)
+        row = conn.execute(
+            """
+            insert into demo_hidden_senders (sender_email)
+            values (%s)
+            on conflict (sender_email) do update set sender_email = excluded.sender_email
+            returning id, sender_email, created_at
+            """,
+            (clean,),
+        ).fetchone()
+        assert row is not None
+        return row
+
+
+def delete_demo_filter(filter_id: int) -> bool:
+    with connect() as conn:
+        _ensure_demo_filters_table(conn)
+        row = conn.execute(
+            "delete from demo_hidden_senders where id = %s returning id", (filter_id,)
+        ).fetchone()
+        return row is not None

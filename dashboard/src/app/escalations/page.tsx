@@ -26,10 +26,18 @@ export default function EscalationsPage() {
   const [loading, setLoading] = useState(true);
   const [resolving, setResolving] = useState(false);
 
+  const [role, setRole] = useState<"demo" | "admin" | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const isAdmin = role === "admin";
+
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const rows = await api.tickets({ status: "escalated" });
+      const [meRes, rows] = await Promise.all([
+        api.me(),
+        api.tickets({ status: "escalated" }),
+      ]);
+      setRole(meRes.role);
       setAllEscalated(rows);
     } finally {
       setLoading(false);
@@ -59,6 +67,12 @@ export default function EscalationsPage() {
   );
 
   async function resolve(ticket: Ticket) {
+    if (!isAdmin) {
+      setAllEscalated((prev) => prev.filter((t) => t.id !== ticket.id));
+      setNotice("Demo preview: resolved locally (not saved).");
+      setTimeout(() => setNotice(null), 3500);
+      return;
+    }
     setResolving(true);
     try {
       await api.updateTicket(ticket.id, {
@@ -230,11 +244,11 @@ export default function EscalationsPage() {
               <div className="flex gap-2 pt-1">
                 <button
                   type="button"
-                  disabled
-                  title="Disabled in demo"
-                  className="flex-1 py-2 rounded-lg bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold cursor-not-allowed"
+                  onClick={() => resolve(selected)}
+                  disabled={resolving}
+                  className="flex-1 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-xs font-semibold cursor-pointer disabled:opacity-50"
                 >
-                  Disabled in demo
+                  {resolving ? "Saving..." : "Mark answered"}
                 </button>
                 <Link
                   href={`/inbox/${selected.id}`}
@@ -243,6 +257,7 @@ export default function EscalationsPage() {
                   Open thread
                 </Link>
               </div>
+              {notice && <div className="text-xs text-amber-300">{notice}</div>}
             </div>
           ) : (
             <div className="text-sm text-slate-500 py-8 text-center">

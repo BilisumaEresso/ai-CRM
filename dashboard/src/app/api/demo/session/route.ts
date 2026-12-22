@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  createDemoSessionToken,
+  createSessionToken,
   DEMO_COOKIE_NAME,
-  DEMO_SESSION_TTL_SECONDS,
   getAllowedDemoCodes,
   isValidDemoCode,
 } from "@/lib/demo-auth";
@@ -57,14 +56,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ detail: "Invalid demo code." }, { status: 401 });
   }
 
-  const token = await createDemoSessionToken();
-  const res = NextResponse.json({ ok: true });
+  const token = await createSessionToken("demo");
+  const res = NextResponse.json({ ok: true, role: "demo" });
+  // Browser session cookie (no maxAge/expires): cleared when browser closes.
   res.cookies.set(DEMO_COOKIE_NAME, token, {
     httpOnly: true,
     secure: true,
     sameSite: "lax",
     path: "/",
-    maxAge: DEMO_SESSION_TTL_SECONDS,
   });
   return res;
 }

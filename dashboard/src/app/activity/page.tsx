@@ -27,10 +27,14 @@ export default function ActivityPage() {
   const [copied, setCopied] = useState(false);
   const [loading, setLoading] = useState(true);
 
+  const [role, setRole] = useState<"demo" | "admin" | null>(null);
+  const isAdmin = role === "admin";
+
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const rows = await api.events("all", 100);
+      const [meRes, rows] = await Promise.all([api.me(), api.events("all", 100)]);
+      setRole(meRes.role);
       setAllEvents(rows);
     } finally {
       setLoading(false);
@@ -80,6 +84,17 @@ export default function ActivityPage() {
 
   async function handleRetry(ev: SupportEvent) {
     setRetrying(true);
+    if (!isAdmin) {
+      setTimeout(() => {
+        setAllEvents((prev) =>
+          prev.map((row) =>
+            row.id === ev.id ? { ...row, status: "processed", error: null } : row
+          )
+        );
+        setRetrying(false);
+      }, 600);
+      return;
+    }
     try {
       await api.retryEvent(ev.id);
       await load();
@@ -289,12 +304,12 @@ export default function ActivityPage() {
 
               <button
                 type="button"
-                disabled
-                title="Disabled in demo"
-                className="inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-slate-800 border border-slate-400/15 text-slate-400 font-semibold cursor-not-allowed"
+                onClick={() => handleRetry(selected)}
+                disabled={retrying}
+                className="inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold cursor-pointer"
               >
-                <RotateCw className="w-3.5 h-3.5 opacity-60" />
-                Disabled in demo
+                <RotateCw className={`w-3.5 h-3.5 ${retrying ? "animate-spin" : ""}`} />
+                {retrying ? "Retrying..." : isAdmin ? "Retry event" : "Simulate retry"}
               </button>
             </div>
           ) : (

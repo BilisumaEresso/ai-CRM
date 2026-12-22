@@ -89,7 +89,18 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
+export type DemoFilter = {
+  id: number;
+  sender_email: string;
+  created_at: string;
+};
+
 export const api = {
+  me: async (): Promise<{ role: "demo" | "admin" | null }> => {
+    const res = await fetch("/api/auth/me", { cache: "no-store" });
+    if (!res.ok) return { role: null };
+    return res.json() as Promise<{ role: "demo" | "admin" }>;
+  },
   health: () => request<{ status: string }>("/health"),
   pollNow: () => request<{ status: string; handled?: number }>("/api/poll", { method: "POST" }),
   overview: (range: "24h" | "7d" | "30d" = "7d") =>
@@ -134,6 +145,18 @@ export const api = {
     request<KnowledgeEntry>("/api/knowledge-base", {
       method: "POST",
       body: JSON.stringify(payload),
+    }),
+  deleteTicket: (id: number) =>
+    request<{ ok: boolean; id: number }>(`/api/tickets/${id}`, { method: "DELETE" }),
+  demoFilters: () => request<DemoFilter[]>("/api/demo-filters"),
+  addDemoFilter: (sender_email: string) =>
+    request<DemoFilter>("/api/demo-filters", {
+      method: "POST",
+      body: JSON.stringify({ sender_email }),
+    }),
+  deleteDemoFilter: (id: number) =>
+    request<{ ok: boolean; id: number }>(`/api/demo-filters/${id}`, {
+      method: "DELETE",
     }),
 };
 
