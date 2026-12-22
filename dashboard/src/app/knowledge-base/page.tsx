@@ -136,16 +136,12 @@ export default function KnowledgeBasePage() {
           </p>
         </div>
         <button
-          onClick={() => {
-            setCreating(true);
-            setNewSection(section || "paddle-boards");
-            setTitle("");
-            setContent("");
-            setSavedMsg(null);
-          }}
-          className="inline-flex items-center gap-1.5 bg-[#111827] hover:bg-[#182238] border border-slate-400/20 text-slate-100 text-xs font-semibold px-3.5 py-2 rounded-lg cursor-pointer"
+          type="button"
+          disabled
+          title="Disabled in demo"
+          className="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold px-3.5 py-2 rounded-lg cursor-not-allowed"
         >
-          <Plus className="w-3.5 h-3.5" /> New article
+          <Plus className="w-3.5 h-3.5 opacity-60" /> Disabled in demo
         </button>
       </div>
 
@@ -153,7 +149,7 @@ export default function KnowledgeBasePage() {
         {/* Column 1: Sections */}
         <div className="min-w-0 bg-[#111827] border border-slate-400/15 rounded-[12px] p-3">
           <div className="text-[11.5px] font-semibold text-slate-500 px-2 pb-2.5">Sections</div>
-          <div className="flex flex-col gap-1">
+          <div className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0">
             {sections.map(([sec, count]) => (
               <button
                 key={sec}
@@ -164,7 +160,7 @@ export default function KnowledgeBasePage() {
                   const first = entries.find((e) => e.section === sec);
                   if (first) setSelectedId(first.id);
                 }}
-                className={`text-left px-3 py-2.5 rounded-lg border transition cursor-pointer ${
+                className={`shrink-0 lg:shrink text-left px-3 py-2 lg:py-2.5 rounded-lg border transition cursor-pointer ${
                   section === sec && !search && !creating
                     ? "bg-blue-500/15 border-blue-500/30 text-white"
                     : "border-transparent text-slate-300 hover:bg-white/[0.04]"
@@ -254,17 +250,17 @@ export default function KnowledgeBasePage() {
           <input
             type="text"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            disabled
             placeholder="Article title"
-            className="bg-[#0b101b] border border-slate-400/15 focus:border-blue-500 rounded-lg px-3.5 py-2 text-[15px] font-semibold text-slate-100 outline-none"
+            className="bg-[#0b101b] border border-slate-400/15 rounded-lg px-3.5 py-2 text-[15px] font-semibold text-slate-300 outline-none cursor-not-allowed"
           />
 
           <textarea
             rows={12}
             value={content}
-            onChange={(e) => setContent(e.target.value)}
+            disabled
             placeholder="Article content..."
-            className="bg-[#0b101b] border border-slate-400/15 focus:border-blue-500 rounded-lg p-3.5 text-[13.5px] text-slate-200 leading-relaxed outline-none resize-y"
+            className="bg-[#0b101b] border border-slate-400/15 rounded-lg p-3.5 text-[13.5px] text-slate-300 leading-relaxed outline-none resize-none cursor-not-allowed"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -273,22 +269,14 @@ export default function KnowledgeBasePage() {
               <span className="mono">get_section()</span>
             </span>
             <div className="flex items-center gap-2">
-              {!creating && isDirty && (
-                <button
-                  onClick={handleRevert}
-                  className="inline-flex items-center gap-1 bg-white/[0.04] hover:bg-white/[0.08] border border-slate-400/20 text-slate-200 text-xs font-semibold px-3 py-2 rounded-lg cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  Revert
-                </button>
-              )}
               <button
-                onClick={handleSave}
-                disabled={saving || !title.trim() || !content.trim() || (!creating && !isDirty)}
-                className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-45 text-white text-xs font-semibold px-4 py-2 rounded-lg cursor-pointer"
+                type="button"
+                disabled
+                title="Disabled in demo"
+                className="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold px-4 py-2 rounded-lg cursor-not-allowed"
               >
-                <Save className="w-3.5 h-3.5" />
-                {saving ? "Saving..." : creating ? "Create article" : "Save changes"}
+                <Save className="w-3.5 h-3.5 opacity-60" />
+                Disabled in demo
               </button>
             </div>
           </div>

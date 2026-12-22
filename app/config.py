@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     resend_from_email: str = "Harbor & Pine Alerts <onboarding@resend.dev>"
     alert_email: str = ""
     cron_secret: str = ""
+    backend_api_secret: str = ""
 
 
 settings = Settings()  # type: ignore[call-arg]

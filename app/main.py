@@ -2,7 +2,7 @@ import logging
 import secrets
 import threading
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -79,7 +79,20 @@ async def cron_poll(
         _poll_lock.release()
 
 
-@app.post("/api/poll")
+def _verify_backend_secret(
+    x_backend_secret: str | None = Header(default=None),
+) -> None:
+    if not settings.backend_api_secret:
+        raise HTTPException(
+            status_code=503, detail="BACKEND_API_SECRET is not configured"
+        )
+    if not x_backend_secret or not secrets.compare_digest(
+        x_backend_secret, settings.backend_api_secret
+    ):
+        raise HTTPException(status_code=401, detail="Unauthorized")
+
+
+@app.post("/api/poll", dependencies=[Depends(_verify_backend_secret)])
 async def trigger_poll() -> dict:
     if not _poll_lock.acquire(blocking=False):
         return {"status": "already_running"}
@@ -90,20 +103,20 @@ async def trigger_poll() -> dict:
         _poll_lock.release()
 
 
-@app.get("/api/overview")
+@app.get("/api/overview", dependencies=[Depends(_verify_backend_secret)])
 def api_overview(range: str = "7d") -> dict:
     days = {"24h": 1, "7d": 7, "30d": 30}.get(range, 7)
     return db.get_overview(days=days)
 
 
-@app.get("/api/tickets")
+@app.get("/api/tickets", dependencies=[Depends(_verify_backend_secret)])
 def api_tickets(
     status: str | None = None, category: str | None = None, search: str | None = None
 ) -> list[dict]:
     return db.list_tickets(status=status, category=category, search=search)
 
 
-@app.get("/api/tickets/{ticket_id}")
+@app.get("/api/tickets/{ticket_id}", dependencies=[Depends(_verify_backend_secret)])
 def api_ticket_detail(ticket_id: int) -> dict:
     detail = db.get_ticket_detail(ticket_id)
     if not detail:
@@ -111,7 +124,7 @@ def api_ticket_detail(ticket_id: int) -> dict:
     return detail
 
 
-@app.patch("/api/tickets/{ticket_id}")
+@app.patch("/api/tickets/{ticket_id}", dependencies=[Depends(_verify_backend_secret)])
 def api_ticket_update(ticket_id: int, payload: TicketUpdate) -> dict:
     detail = db.get_ticket_detail(ticket_id)
     if not detail:
@@ -120,7 +133,7 @@ def api_ticket_update(ticket_id: int, payload: TicketUpdate) -> dict:
     return db.get_ticket_detail(ticket_id) or {}
 
 
-@app.post("/api/tickets/{ticket_id}/reply")
+@app.post("/api/tickets/{ticket_id}/reply", dependencies=[Depends(_verify_backend_secret)])
 def api_ticket_reply(ticket_id: int, payload: ReplyBody) -> dict:
     detail = db.get_ticket_detail(ticket_id)
     if not detail:
@@ -136,12 +149,12 @@ def api_ticket_reply(ticket_id: int, payload: ReplyBody) -> dict:
     return db.get_ticket_detail(ticket_id) or {}
 
 
-@app.get("/api/events")
+@app.get("/api/events", dependencies=[Depends(_verify_backend_secret)])
 def api_events(status: str | None = None, limit: int = 60) -> list[dict]:
     return db.list_events(status=status, limit=limit)
 
 
-@app.post("/api/events/{event_id}/retry")
+@app.post("/api/events/{event_id}/retry", dependencies=[Depends(_verify_backend_secret)])
 async def api_event_retry(event_id: int) -> dict:
     row = db.reset_event_for_retry(event_id)
     if not row:
@@ -153,12 +166,12 @@ async def api_event_retry(event_id: int) -> dict:
     return db.get_event(event_id) or row
 
 
-@app.get("/api/knowledge-base")
+@app.get("/api/knowledge-base", dependencies=[Depends(_verify_backend_secret)])
 def api_kb_list() -> list[dict]:
     return db.list_knowledge_base()
 
 
-@app.put("/api/knowledge-base/{entry_id}")
+@app.put("/api/knowledge-base/{entry_id}", dependencies=[Depends(_verify_backend_secret)])
 def api_kb_update(entry_id: int, payload: KnowledgeEntryUpdate) -> dict:
     row = db.update_knowledge_base_entry(entry_id, payload.title, payload.content)
     if not row:
@@ -166,6 +179,6 @@ def api_kb_update(entry_id: int, payload: KnowledgeEntryUpdate) -> dict:
     return row
 
 
-@app.post("/api/knowledge-base")
+@app.post("/api/knowledge-base", dependencies=[Depends(_verify_backend_secret)])
 def api_kb_create(payload: KnowledgeEntryCreate) -> dict:
     return db.create_knowledge_base_entry(payload.section, payload.title, payload.content)

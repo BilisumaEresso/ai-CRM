@@ -7,17 +7,25 @@ import {
   Activity,
   AlertTriangle,
   BookOpen,
+  ChevronRight,
   Inbox,
-  Layers,
   LayoutDashboard,
+  Menu,
   RefreshCw,
   Search,
+  X,
 } from "lucide-react";
 import { api } from "@/lib/api";
+
+export type Crumb = {
+  label: string;
+  href?: string;
+};
 
 type ShellProps = {
   children: React.ReactNode;
   breadcrumb?: string;
+  breadcrumbs?: Crumb[];
   searchValue?: string;
   onSearchChange?: (value: string) => void;
   searchPlaceholder?: string;
@@ -27,7 +35,7 @@ type ShellProps = {
 };
 
 const NAV_ITEMS = [
-  { href: "/", label: "Overview", icon: LayoutDashboard },
+  { href: "/overview", label: "Overview", icon: LayoutDashboard },
   { href: "/inbox", label: "Support Inbox", icon: Inbox },
   { href: "/escalations", label: "Escalations", icon: AlertTriangle, badge: true },
   { href: "/activity", label: "Processing Activity", icon: Activity },
@@ -37,6 +45,7 @@ const NAV_ITEMS = [
 export function Shell({
   children,
   breadcrumb = "Support operations",
+  breadcrumbs,
   searchValue,
   onSearchChange,
   searchPlaceholder = "Search tickets, customers...",
@@ -49,10 +58,20 @@ export function Shell({
   const [polling, setPolling] = useState(false);
   const [pollNote, setPollNote] = useState<string | null>(null);
   const [escCount, setEscCount] = useState<number | undefined>(escalationCount);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const trail: Crumb[] = breadcrumbs ?? [
+    { label: "Bitify", href: "/overview" },
+    { label: breadcrumb },
+  ];
 
   useEffect(() => {
     setEscCount(escalationCount);
   }, [escalationCount]);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (escalationCount !== undefined) return;
@@ -67,6 +86,8 @@ export function Shell({
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         inputRef.current?.focus();
+      } else if (e.key === "Escape") {
+        setMobileOpen(false);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -92,82 +113,163 @@ export function Shell({
     }
   }
 
+  const sidebarContent = (
+    <>
+      <div>
+        <div className="flex items-center justify-between px-2.5 pb-6">
+          <Link href="/overview" className="flex items-center gap-2.5 font-semibold text-[15px] tracking-tight">
+            <img
+              src="/bitify-icon.png"
+              alt="Bitify"
+              className="w-7 h-7 object-contain shrink-0"
+            />
+            <div className="leading-tight">
+              <div>Bitify</div>
+              <div className="text-[10px] font-medium tracking-[0.12em] text-[#ff5733] uppercase">
+                Online Store
+              </div>
+            </div>
+          </Link>
+          <button
+            onClick={() => setMobileOpen(false)}
+            className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] cursor-pointer"
+            aria-label="Close navigation"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <nav className="flex flex-col gap-1">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active =
+              item.href === "/overview"
+                ? pathname === "/overview"
+                : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`flex items-center justify-between px-3 py-2 rounded-[9px] text-[13.5px] font-medium transition-all ${
+                  active
+                    ? "bg-gradient-to-r from-blue-500/20 to-blue-500/10 text-white ring-1 ring-blue-500/30"
+                    : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"
+                }`}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Icon className="w-4 h-4 opacity-85" />
+                  {item.label}
+                </span>
+                {item.badge && escCount !== undefined && escCount > 0 && (
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400">
+                    {escCount}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+
+      <div className="flex flex-col gap-2.5">
+        <div className="rounded-[10px] border border-emerald-500/20 bg-emerald-500/[0.06] px-3 py-2.5">
+          <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-100">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 pulse-dot" />
+            Gmail connected
+          </div>
+          <div className="text-[11.5px] text-slate-400 pl-4 mt-0.5">
+            {pollNote || "5m cron poll active"}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-[10px] border border-slate-400/15 bg-white/[0.02]">
+          <div className="w-8 h-8 rounded-full bg-slate-800 text-slate-200 grid place-items-center text-xs font-semibold">
+            BE
+          </div>
+          <div>
+            <div className="text-[13px] font-semibold leading-tight">Bilisuma Eresso</div>
+            <div className="text-[11.5px] text-slate-400">Support Operator</div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-[248px_1fr] bg-[#080c14] text-slate-100">
+      {/* Desktop sidebar */}
       <aside className="hidden lg:flex flex-col justify-between sticky top-0 h-screen bg-[#0b101b] border-r border-slate-400/15 px-3.5 py-5">
-        <div>
-          <Link href="/" className="flex items-center gap-2.5 px-2.5 pb-6 font-semibold text-[15px] tracking-tight">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-blue-600 grid place-items-center shadow-lg shadow-blue-500/30">
-              <Layers className="w-4 h-4 text-white" />
-            </div>
-            Harbor &amp; Pine
-          </Link>
+        {sidebarContent}
+      </aside>
 
-          <nav className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => {
-              const Icon = item.icon;
-              const active =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+      {/* Mobile slide-over drawer */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden flex">
+          <div
+            className="fixed inset-0 bg-black/65 backdrop-blur-xs"
+            onClick={() => setMobileOpen(false)}
+          />
+          <aside className="relative z-10 w-[272px] max-w-[85vw] h-full bg-[#0b101b] border-r border-slate-400/15 px-3.5 py-5 flex flex-col justify-between overflow-y-auto">
+            {sidebarContent}
+          </aside>
+        </div>
+      )}
+
+      <main className="min-w-0 px-4 py-4 sm:px-6 sm:py-5 lg:px-7 lg:pb-9 max-w-[1440px] w-full mx-auto">
+        {/* Mobile top bar */}
+        <div className="flex lg:hidden items-center justify-between gap-3 pb-3 mb-4 border-b border-slate-400/15">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <button
+              onClick={() => setMobileOpen(true)}
+              className="p-2 -ml-1 rounded-lg bg-[#111827] border border-slate-400/15 text-slate-200 hover:bg-[#182238] cursor-pointer"
+              aria-label="Open navigation"
+            >
+              <Menu className="w-4 h-4" />
+            </button>
+            <Link href="/overview" className="flex items-center gap-2 font-semibold text-sm min-w-0">
+              <img
+                src="/bitify-icon.png"
+                alt="Bitify"
+                className="w-6 h-6 object-contain shrink-0"
+              />
+              <span className="truncate">Bitify</span>
+            </Link>
+          </div>
+          <button
+            type="button"
+            disabled
+            title="Disabled in demo"
+            className="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold px-3 py-1.5 rounded-lg cursor-not-allowed shrink-0"
+          >
+            <RefreshCw className="w-3.5 h-3.5 opacity-60" />
+            Disabled in demo
+          </button>
+        </div>
+
+        <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-slate-500 min-w-0 flex-wrap">
+            {trail.map((item, idx) => {
+              const isLast = idx === trail.length - 1;
               return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`flex items-center justify-between px-3 py-2 rounded-[9px] text-[13.5px] font-medium transition-all ${
-                    active
-                      ? "bg-gradient-to-r from-blue-500/20 to-blue-500/10 text-white ring-1 ring-blue-500/30"
-                      : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"
-                  }`}
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Icon className="w-4 h-4 opacity-85" />
-                    {item.label}
-                  </span>
-                  {item.badge && escCount !== undefined && escCount > 0 && (
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400">
-                      {escCount}
+                <span key={`${item.label}-${idx}`} className="inline-flex items-center gap-1.5 min-w-0">
+                  {idx > 0 && <ChevronRight className="w-3.5 h-3.5 text-slate-600 shrink-0" />}
+                  {item.href && !isLast ? (
+                    <Link href={item.href} className="hover:text-slate-200 transition truncate">
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <span className={isLast ? "text-slate-200 font-medium truncate" : "truncate"}>
+                      {item.label}
                     </span>
                   )}
-                </Link>
+                </span>
               );
             })}
           </nav>
-        </div>
 
-        <div className="flex flex-col gap-2.5">
-          <div className="rounded-[10px] border border-emerald-500/20 bg-emerald-500/[0.06] px-3 py-2.5">
-            <div className="flex items-center gap-2 text-[12.5px] font-medium text-slate-100">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 pulse-dot" />
-              Gmail connected
-            </div>
-            <div className="text-[11.5px] text-slate-400 pl-4 mt-0.5">
-              {pollNote || "5m cron poll active"}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2.5 px-2.5 py-2 rounded-[10px] border border-slate-400/15 bg-white/[0.02]">
-            <div className="w-8 h-8 rounded-full bg-slate-800 text-slate-200 grid place-items-center text-xs font-semibold">
-              BE
-            </div>
-            <div>
-              <div className="text-[13px] font-semibold leading-tight">Bilisuma Eresso</div>
-              <div className="text-[11.5px] text-slate-400">Support Operator</div>
-            </div>
-          </div>
-        </div>
-      </aside>
-
-      <main className="min-w-0 px-5 py-5 lg:px-7 lg:pb-9 max-w-[1440px] w-full mx-auto">
-        <header className="flex flex-wrap items-center justify-between gap-4 mb-6">
-          <div className="text-[13px] text-slate-500">
-            Harbor &amp; Pine &nbsp;/&nbsp;{" "}
-            <strong className="text-slate-300 font-medium">{breadcrumb}</strong>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
             {onSearchChange && (
-              <div className="relative flex items-center">
+              <div className="relative flex items-center flex-1 sm:flex-initial">
                 <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 pointer-events-none" />
                 <input
                   ref={inputRef}
@@ -175,21 +277,22 @@ export function Shell({
                   value={searchValue ?? ""}
                   onChange={(e) => onSearchChange(e.target.value)}
                   placeholder={searchPlaceholder}
-                  className="bg-[#111827] border border-slate-400/15 focus:border-blue-500 text-slate-100 placeholder:text-slate-500 rounded-[9px] pl-8 pr-12 py-1.5 text-[13px] w-64 focus:w-72 transition-all outline-none"
+                  className="bg-[#111827] border border-slate-400/15 focus:border-blue-500 text-slate-100 placeholder:text-slate-500 rounded-[9px] pl-8 pr-12 py-1.5 text-[13px] w-full sm:w-64 sm:focus:w-72 transition-all outline-none"
                 />
-                <span className="absolute right-2.5 text-[11px] text-slate-500 bg-white/[0.05] border border-slate-400/15 px-1.5 py-0.5 rounded">
+                <span className="hidden sm:inline-block absolute right-2.5 text-[11px] text-slate-500 bg-white/[0.05] border border-slate-400/15 px-1.5 py-0.5 rounded">
                   ⌘K
                 </span>
               </div>
             )}
             {rightSlot}
             <button
-              onClick={handlePoll}
-              disabled={polling}
-              className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-60 text-white text-[12.5px] font-semibold px-3.5 py-1.5 rounded-[9px] transition cursor-pointer"
+              type="button"
+              disabled
+              title="Disabled in demo"
+              className="hidden lg:inline-flex items-center gap-1.5 bg-slate-800 border border-slate-400/15 text-slate-400 text-[12.5px] font-semibold px-3.5 py-1.5 rounded-[9px] cursor-not-allowed shrink-0"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${polling ? "animate-spin" : ""}`} />
-              {polling ? "Polling..." : "Run poll now"}
+              <RefreshCw className="w-3.5 h-3.5 opacity-60" />
+              Disabled in demo
             </button>
           </div>
         </header>

@@ -105,7 +105,7 @@ export default function EscalationsPage() {
         <div className="min-w-0 bg-[#111827] border border-slate-400/15 rounded-[12px] p-4">
           <div className="text-xs text-slate-400">Oldest case</div>
           <div className="text-[26px] font-bold mt-1 leading-tight">
-            {tickets.length ? timeAgo(tickets[tickets.length - 1].updated_at) : "—"}
+            {tickets.length ? timeAgo(tickets[tickets.length - 1].updated_at) : "--"}
           </div>
           <div className="text-xs text-slate-400 mt-1">Last updated</div>
         </div>
@@ -152,10 +152,10 @@ export default function EscalationsPage() {
           <table className="w-full table-fixed text-[12.5px]">
             <thead>
               <tr className="text-left text-slate-500 text-[11.5px] border-b border-slate-400/15 bg-white/[0.015]">
-                <th className="py-3 px-3.5 font-medium w-[28%]">Customer</th>
+                <th className="py-3 px-3.5 font-medium w-[34%] sm:w-[28%]">Customer</th>
                 <th className="py-3 px-3.5 font-medium">Subject</th>
-                <th className="py-3 px-3.5 font-medium w-[120px]">Proposed step</th>
-                <th className="py-3 px-3.5 font-medium w-[74px] text-right">Updated</th>
+                <th className="hidden sm:table-cell py-3 px-3.5 font-medium w-[120px]">Proposed step</th>
+                <th className="py-3 px-3.5 font-medium w-[70px] text-right">Updated</th>
               </tr>
             </thead>
             <tbody>
@@ -186,7 +186,7 @@ export default function EscalationsPage() {
                     <td className="py-3 px-3.5 text-slate-300 truncate">
                       {cleanSubject(t.subject)}
                     </td>
-                    <td className="py-3 px-3.5 mono text-amber-400 truncate">
+                    <td className="hidden sm:table-cell py-3 px-3.5 mono text-amber-400 truncate">
                       {t.proposed_action || "manual-review"}
                     </td>
                     <td className="py-3 px-3.5 text-right text-slate-400 whitespace-nowrap">
@@ -229,11 +229,12 @@ export default function EscalationsPage() {
 
               <div className="flex gap-2 pt-1">
                 <button
-                  onClick={() => resolve(selected)}
-                  disabled={resolving}
-                  className="flex-1 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-xs font-semibold cursor-pointer disabled:opacity-50"
+                  type="button"
+                  disabled
+                  title="Disabled in demo"
+                  className="flex-1 py-2 rounded-lg bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold cursor-not-allowed"
                 >
-                  {resolving ? "Saving..." : "Mark answered"}
+                  Disabled in demo
                 </button>
                 <Link
                   href={`/inbox/${selected.id}`}

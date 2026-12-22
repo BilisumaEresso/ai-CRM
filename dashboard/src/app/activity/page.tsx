@@ -9,9 +9,9 @@ const STATUSES = ["all", "processed", "processing", "skipped", "failed"] as cons
 const PAGE_SIZE = 15;
 
 function durationText(created: string, processed: string | null): string {
-  if (!processed) return "—";
+  if (!processed) return "--";
   const ms = new Date(processed).getTime() - new Date(created).getTime();
-  if (ms < 0) return "—";
+  if (ms < 0) return "--";
   if (ms < 1000) return `${ms}ms`;
   const sec = ms / 1000;
   return sec < 60 ? `${sec.toFixed(1)}s` : `${Math.round(sec / 60)}m`;
@@ -117,7 +117,7 @@ export default function ActivityPage() {
         </p>
       </div>
 
-      <div className="inline-flex flex-wrap bg-[#111827] border border-slate-400/15 rounded-[10px] p-[3px] gap-0.5 mb-4">
+      <div className="inline-flex max-w-full overflow-x-auto bg-[#111827] border border-slate-400/15 rounded-[10px] p-[3px] gap-0.5 mb-4">
         {STATUSES.map((s) => (
           <button
             key={s}
@@ -148,11 +148,11 @@ export default function ActivityPage() {
           <table className="w-full table-fixed text-[12.5px]">
             <thead>
               <tr className="text-left text-slate-500 text-[11.5px] border-b border-slate-400/15 bg-white/[0.015]">
-                <th className="py-3 px-3.5 font-medium w-[155px]">Gmail message ID</th>
-                <th className="py-3 px-3.5 font-medium w-[102px]">Status</th>
-                <th className="py-3 px-3.5 font-medium w-[78px]">Attempts</th>
-                <th className="py-3 px-3.5 font-medium w-[74px]">Created</th>
-                <th className="py-3 px-3.5 font-medium">Reason / Error</th>
+                <th className="py-3 px-3.5 font-medium w-[45%] sm:w-[155px]">Gmail message ID</th>
+                <th className="py-3 px-3.5 font-medium w-[98px]">Status</th>
+                <th className="hidden sm:table-cell py-3 px-3.5 font-medium w-[78px]">Attempts</th>
+                <th className="hidden sm:table-cell py-3 px-3.5 font-medium w-[74px]">Created</th>
+                <th className="hidden md:table-cell py-3 px-3.5 font-medium">Reason / Error</th>
               </tr>
             </thead>
             <tbody>
@@ -174,7 +174,7 @@ export default function ActivityPage() {
                     ev.error ||
                     (typeof ev.result?.reason === "string" ? ev.result.reason : null) ||
                     (typeof ev.result?.action === "string" ? ev.result.action : null) ||
-                    "—";
+                    "--";
                   return (
                     <tr
                       key={ev.id}
@@ -189,13 +189,13 @@ export default function ActivityPage() {
                       <td className="py-2.5 px-3.5">
                         <StatusPill status={ev.status} />
                       </td>
-                      <td className="py-2.5 px-3.5 text-slate-300 whitespace-nowrap">
+                      <td className="hidden sm:table-cell py-2.5 px-3.5 text-slate-300 whitespace-nowrap">
                         {ev.attempts} of 3
                       </td>
-                      <td className="py-2.5 px-3.5 text-slate-400 whitespace-nowrap">
+                      <td className="hidden sm:table-cell py-2.5 px-3.5 text-slate-400 whitespace-nowrap">
                         {timeAgo(ev.created_at)}
                       </td>
-                      <td className="py-2.5 px-3.5 text-slate-400 truncate">{note}</td>
+                      <td className="hidden md:table-cell py-2.5 px-3.5 text-slate-400 truncate">{note}</td>
                     </tr>
                   );
                 })
@@ -207,7 +207,7 @@ export default function ActivityPage() {
             <span>
               {filtered.length === 0
                 ? "0 events"
-                : `Showing ${start + 1}–${start + pageRows.length} of ${filtered.length} events`}
+                : `Showing ${start + 1}-${start + pageRows.length} of ${filtered.length} events`}
             </span>
             <div className="flex gap-1.5">
               <button
@@ -288,12 +288,13 @@ export default function ActivityPage() {
               )}
 
               <button
-                onClick={() => handleRetry(selected)}
-                disabled={retrying}
-                className="inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-semibold cursor-pointer"
+                type="button"
+                disabled
+                title="Disabled in demo"
+                className="inline-flex items-center justify-center gap-1.5 py-2 rounded-lg bg-slate-800 border border-slate-400/15 text-slate-400 font-semibold cursor-not-allowed"
               >
-                <RotateCw className={`w-3.5 h-3.5 ${retrying ? "animate-spin" : ""}`} />
-                {retrying ? "Retrying..." : "Retry event"}
+                <RotateCw className="w-3.5 h-3.5 opacity-60" />
+                Disabled in demo
               </button>
             </div>
           ) : (

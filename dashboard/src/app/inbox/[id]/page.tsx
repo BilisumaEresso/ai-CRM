@@ -72,7 +72,14 @@ export default function TicketDetailPage() {
   }
 
   return (
-    <Shell breadcrumb={`Ticket #${id}`} onPollComplete={load}>
+    <Shell
+      breadcrumbs={[
+        { label: "Bitify", href: "/overview" },
+        { label: "Support Inbox", href: "/inbox" },
+        { label: `Ticket #${id}` },
+      ]}
+      onPollComplete={load}
+    >
       <div className="flex items-start justify-between gap-4 mb-5">
         <div className="min-w-0">
           <Link
@@ -117,10 +124,10 @@ export default function TicketDetailPage() {
                         isOut ? "bg-blue-600 text-white" : "bg-slate-800 text-slate-200"
                       }`}
                     >
-                      {isOut ? "HP" : initial}
+                      {isOut ? "BT" : initial}
                     </span>
                     <span className="truncate">
-                      {isOut ? "Harbor & Pine support · reply sent" : m.from_address}
+                      {isOut ? "Bitify support · reply sent" : m.from_address}
                     </span>
                   </div>
                   <span className="text-slate-500 whitespace-nowrap shrink-0">
@@ -145,19 +152,17 @@ export default function TicketDetailPage() {
               <div className="flex gap-1.5 flex-wrap">
                 <button
                   type="button"
-                  onClick={() =>
-                    insertSnippet(
-                      "Could you please reply with your Amazon order number so our team can check this for you?"
-                    )
-                  }
-                  className="bg-white/[0.04] hover:bg-white/[0.08] border border-slate-400/15 text-slate-300 text-[11px] px-2 py-0.5 rounded-md cursor-pointer"
+                  disabled
+                  title="Disabled in demo"
+                  className="bg-white/[0.02] border border-slate-400/10 text-slate-500 text-[11px] px-2 py-0.5 rounded-md cursor-not-allowed"
                 >
                   + Ask order #
                 </button>
                 <button
                   type="button"
-                  onClick={() => insertSnippet("\n\nHarbor & Pine support")}
-                  className="bg-white/[0.04] hover:bg-white/[0.08] border border-slate-400/15 text-slate-300 text-[11px] px-2 py-0.5 rounded-md cursor-pointer"
+                  disabled
+                  title="Disabled in demo"
+                  className="bg-white/[0.02] border border-slate-400/10 text-slate-500 text-[11px] px-2 py-0.5 rounded-md cursor-not-allowed"
                 >
                   + Sign-off
                 </button>
@@ -166,21 +171,22 @@ export default function TicketDetailPage() {
             <textarea
               rows={5}
               value={replyText}
-              onChange={(e) => setReplyText(e.target.value)}
-              placeholder="Write a plain-text reply..."
-              className="w-full bg-[#0b101b] border border-slate-400/15 focus:border-blue-500 rounded-lg p-3 text-[13.5px] text-slate-100 placeholder:text-slate-500 outline-none resize-y"
+              disabled
+              placeholder="Disabled in demo (read-only session)."
+              className="w-full bg-[#0b101b] border border-slate-400/15 rounded-lg p-3 text-[13.5px] text-slate-400 placeholder:text-slate-500 outline-none resize-none cursor-not-allowed"
             />
             <div className="flex items-center justify-between mt-3">
-              <span className="text-xs text-slate-400">
-                {notice || "Nothing is sent until you click Send reply."}
+              <span className="text-xs text-slate-500">
+                {notice || "Sending replies is disabled in demo."}
               </span>
               <button
                 type="submit"
-                disabled={sending || !replyText.trim()}
-                className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white text-xs font-semibold px-4 py-2 rounded-lg cursor-pointer"
+                disabled
+                title="Disabled in demo"
+                className="inline-flex items-center gap-1.5 bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold px-4 py-2 rounded-lg cursor-not-allowed"
               >
-                <Send className="w-3.5 h-3.5" />
-                {sending ? "Sending..." : "Send reply"}
+                <Send className="w-3.5 h-3.5 opacity-60" />
+                Disabled in demo
               </button>
             </div>
           </form>
@@ -203,7 +209,7 @@ export default function TicketDetailPage() {
                 <div className="flex justify-between">
                   <span className="text-slate-400">Proposed action</span>
                   <span className="mono text-amber-400">
-                    {ticket.proposed_action || "—"}
+                    {ticket.proposed_action || "--"}
                   </span>
                 </div>
                 <div className="flex justify-between">
@@ -217,18 +223,20 @@ export default function TicketDetailPage() {
 
                 <div className="border-t border-slate-400/15 pt-4 mt-1 flex flex-col gap-2">
                   <button
-                    onClick={() => setStatus("answered")}
-                    disabled={updating}
-                    className="w-full py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-300 text-xs font-semibold cursor-pointer"
+                    type="button"
+                    disabled
+                    title="Disabled in demo"
+                    className="w-full py-2 rounded-lg bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold cursor-not-allowed"
                   >
-                    Mark answered
+                    Mark answered (Disabled in demo)
                   </button>
                   <button
-                    onClick={() => setStatus("escalated")}
-                    disabled={updating}
-                    className="w-full py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 text-xs font-semibold cursor-pointer"
+                    type="button"
+                    disabled
+                    title="Disabled in demo"
+                    className="w-full py-2 rounded-lg bg-slate-800 border border-slate-400/15 text-slate-400 text-xs font-semibold cursor-not-allowed"
                   >
-                    Escalate to human
+                    Escalate to human (Disabled in demo)
                   </button>
                 </div>
               </div>

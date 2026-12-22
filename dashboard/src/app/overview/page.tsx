@@ -143,7 +143,7 @@ export default function OverviewPage() {
         >
           <div className="text-[13px] text-slate-400 font-medium mb-2">Open tickets</div>
           <div className="text-[30px] font-bold tracking-[-0.03em] leading-[1.1] text-slate-100">
-            {loading && !data ? "—" : counts.open}
+            {loading && !data ? "--" : counts.open}
           </div>
           <div className="text-[12px] font-medium text-blue-400 mt-2">
             Awaiting follow-up
@@ -156,7 +156,7 @@ export default function OverviewPage() {
         >
           <div className="text-[13px] text-slate-400 font-medium mb-2">Escalated</div>
           <div className="text-[30px] font-bold tracking-[-0.03em] leading-[1.1] text-slate-100">
-            {loading && !data ? "—" : counts.escalated}
+            {loading && !data ? "--" : counts.escalated}
           </div>
           <div className="text-[12px] font-medium text-amber-400 mt-2">
             Waiting on review
@@ -169,7 +169,7 @@ export default function OverviewPage() {
         >
           <div className="text-[13px] text-slate-400 font-medium mb-2">Answered by AI</div>
           <div className="text-[30px] font-bold tracking-[-0.03em] leading-[1.1] text-slate-100">
-            {loading && !data ? "—" : counts.answered}
+            {loading && !data ? "--" : counts.answered}
           </div>
           <div className="text-[12px] font-medium text-emerald-400 mt-2">
             {autoRate}% auto-resolved
@@ -182,7 +182,7 @@ export default function OverviewPage() {
         >
           <div className="text-[13px] text-slate-400 font-medium mb-2">Failed events</div>
           <div className="text-[30px] font-bold tracking-[-0.03em] leading-[1.1] text-slate-100">
-            {loading && !data ? "—" : counts.failed}
+            {loading && !data ? "--" : counts.failed}
           </div>
           <div className="text-[12px] font-medium text-rose-400 mt-2">
             {counts.failed > 0 ? `${counts.failed} waiting for retry` : "All events healthy"}
@@ -423,11 +423,11 @@ export default function OverviewPage() {
             <table className="w-full table-fixed text-[12.5px]">
               <thead>
                 <tr className="text-left text-slate-500 text-[11.5px] border-b border-slate-400/15">
-                  <th className="pb-2.5 pr-2 font-medium w-[27%]">Customer</th>
+                  <th className="pb-2.5 pr-2 font-medium w-[34%] sm:w-[27%]">Customer</th>
                   <th className="pb-2.5 pr-2 font-medium">Subject</th>
-                  <th className="pb-2.5 pr-2 font-medium w-[86px]">Proposed</th>
-                  <th className="pb-2.5 pr-2 font-medium w-[90px]">Status</th>
-                  <th className="pb-2.5 font-medium w-[62px] text-right">Updated</th>
+                  <th className="hidden sm:table-cell pb-2.5 pr-2 font-medium w-[86px]">Proposed</th>
+                  <th className="pb-2.5 pr-2 font-medium w-[86px]">Status</th>
+                  <th className="pb-2.5 font-medium w-[58px] text-right">Updated</th>
                 </tr>
               </thead>
               <tbody>
@@ -450,8 +450,8 @@ export default function OverviewPage() {
                       <td className="py-[11px] pr-2 text-slate-300 truncate">
                         {cleanSubject(t.subject)}
                       </td>
-                      <td className="py-[11px] pr-2 mono text-slate-300 truncate">
-                        {t.proposed_action || "—"}
+                      <td className="hidden sm:table-cell py-[11px] pr-2 mono text-slate-300 truncate">
+                        {t.proposed_action || "--"}
                       </td>
                       <td className="py-[11px] pr-2">
                         <StatusPill status={t.status} />
@@ -488,11 +488,11 @@ export default function OverviewPage() {
             <table className="w-full table-fixed text-[12.5px]">
               <thead>
                 <tr className="text-left text-slate-500 text-[11.5px] border-b border-slate-400/15">
-                  <th className="pb-2.5 pr-2 font-medium w-[26%]">Customer</th>
+                  <th className="pb-2.5 pr-2 font-medium w-[34%] sm:w-[26%]">Customer</th>
                   <th className="pb-2.5 pr-2 font-medium">Subject</th>
-                  <th className="pb-2.5 pr-2 font-medium w-[92px]">Category</th>
-                  <th className="pb-2.5 pr-2 font-medium w-[90px]">Status</th>
-                  <th className="pb-2.5 font-medium w-[62px] text-right">Time</th>
+                  <th className="hidden sm:table-cell pb-2.5 pr-2 font-medium w-[92px]">Category</th>
+                  <th className="pb-2.5 pr-2 font-medium w-[86px]">Status</th>
+                  <th className="pb-2.5 font-medium w-[58px] text-right">Time</th>
                 </tr>
               </thead>
               <tbody>
@@ -515,7 +515,7 @@ export default function OverviewPage() {
                       <td className="py-[11px] pr-2 text-slate-300 truncate">
                         {cleanSubject(t.subject)}
                       </td>
-                      <td className="py-[11px] pr-2 text-slate-400 truncate">
+                      <td className="hidden sm:table-cell py-[11px] pr-2 text-slate-400 truncate">
                         {formatCategory(t.category)}
                       </td>
                       <td className="py-[11px] pr-2">

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Harbor & Pine — AI Support Operations",
-  description: "AI customer support dashboard backed by Gmail, Gemini, and Supabase",
+  title: "Bitify | Support Operations (AVEN)",
+  description: "Bitify customer support email automation powered by AVEN",
+  icons: { icon: "/bitify-icon.png" },
 };
 
 export default function RootLayout({

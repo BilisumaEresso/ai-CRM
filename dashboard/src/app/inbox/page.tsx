@@ -29,7 +29,7 @@ function displayName(email: string): string {
 }
 
 function oneLine(text: string | null | undefined): string {
-  return (text || "—").replace(/\s+/g, " ").trim();
+  return (text || "--").replace(/\s+/g, " ").trim();
 }
 
 function isInternalAlert(t: Ticket): boolean {
@@ -130,7 +130,7 @@ function InboxContent() {
 
       {/* Filters */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-3.5">
-        <div className="inline-flex bg-[#111827] border border-slate-400/15 rounded-[10px] p-[3px] gap-0.5">
+        <div className="inline-flex max-w-full overflow-x-auto bg-[#111827] border border-slate-400/15 rounded-[10px] p-[3px] gap-0.5">
           {STATUS_TABS.map((s) => (
             <button
               key={s}
@@ -221,12 +221,12 @@ function InboxContent() {
           <table className="w-full table-fixed text-[13px]">
             <thead>
               <tr className="text-left text-slate-500 text-[11.5px] border-b border-slate-400/15 bg-white/[0.015]">
-                <th className="py-3 px-3.5 font-medium w-[20%]">Customer</th>
-                <th className="py-3 px-3.5 font-medium w-[24%]">Subject</th>
-                <th className="py-3 px-3.5 font-medium w-[14%]">Category</th>
-                <th className="py-3 px-3.5 font-medium w-[11%]">Status</th>
-                <th className="py-3 px-3.5 font-medium w-[23%]">Latest message</th>
-                <th className="py-3 px-3.5 font-medium w-[8%] text-right">Updated</th>
+                <th className="py-3 px-3.5 font-medium w-[34%] md:w-[20%]">Customer</th>
+                <th className="py-3 px-3.5 font-medium">Subject</th>
+                <th className="hidden md:table-cell py-3 px-3.5 font-medium w-[14%]">Category</th>
+                <th className="py-3 px-3.5 font-medium w-[94px]">Status</th>
+                <th className="hidden lg:table-cell py-3 px-3.5 font-medium w-[23%]">Latest message</th>
+                <th className="py-3 px-3.5 font-medium w-[70px] text-right">Updated</th>
               </tr>
             </thead>
             <tbody>
@@ -269,7 +269,7 @@ function InboxContent() {
                         )}
                       </div>
                     </td>
-                    <td className="py-3 px-3.5">
+                    <td className="hidden md:table-cell py-3 px-3.5">
                       <span className="inline-block text-[11.5px] text-slate-300 bg-white/[0.04] border border-slate-400/15 px-2 py-0.5 rounded-md truncate max-w-full">
                         {formatCategory(t.category)}
                       </span>
@@ -277,7 +277,7 @@ function InboxContent() {
                     <td className="py-3 px-3.5">
                       <StatusPill status={t.status} />
                     </td>
-                    <td className="py-3 px-3.5">
+                    <td className="hidden lg:table-cell py-3 px-3.5">
                       <div className="flex items-center gap-1.5 min-w-0 text-[12.5px] text-slate-400">
                         {t.latest_direction && (
                           <span
@@ -307,7 +307,7 @@ function InboxContent() {
           <span>
             {filtered.length === 0
               ? "0 conversations"
-              : `Showing ${start + 1}–${start + pageRows.length} of ${filtered.length} conversations`}
+              : `Showing ${start + 1}-${start + pageRows.length} of ${filtered.length} conversations`}
           </span>
           <div className="flex gap-1.5">
             <button
