@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor &amp; Pine — Support Inbox (Preview)</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --sidebar: #0b101b;
+      --surface: #111827;
+      --surface-elevated: #182238;
+      --border: rgba(148, 163, 184, 0.12);
+      --border-strong: rgba(148, 163, 184, 0.22);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --blue: #3b82f6;
+      --blue-soft: rgba(59, 130, 246, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .layout { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar); border-right: 1px solid var(--border);
+      padding: 20px 14px; display: flex; flex-direction: column; justify-content: space-between;
+      position: sticky; top: 0; height: 100vh;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 22px; font-weight: 600; font-size: 15px; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      display: grid; place-items: center; box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+    }
+    .nav { display: flex; flex-direction: column; gap: 4px; }
+    .nav-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; border-radius: 9px; color: var(--text-muted);
+      text-decoration: none; font-size: 13.5px; font-weight: 500; transition: all 0.15s;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(59, 130, 246, 0.18), rgba(59, 130, 246, 0.08));
+      color: #fff; box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.28);
+    }
+    .nav-badge {
+      font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px;
+      background: var(--amber-soft); color: var(--amber);
+    }
+    .sidebar-footer { display: flex; flex-direction: column; gap: 10px; }
+    .sync-card {
+      background: rgba(16, 185, 129, 0.06); border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 10px; padding: 10px 12px;
+    }
+    .sync-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+    .sync-sub { font-size: 11.5px; color: var(--text-subtle); margin-top: 2px; padding-left: 16px; }
+    .profile {
+      display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+      border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.02);
+    }
+    .avatar {
+      width: 32px; height: 32px; border-radius: 999px; background: #1e293b;
+      color: #cbd5e1; display: grid; place-items: center; font-size: 12px; font-weight: 600;
+    }
+    .profile-name { font-size: 13px; font-weight: 600; }
+    .profile-role { font-size: 11.5px; color: var(--text-subtle); }
+
+    /* Main */
+    .main { min-width: 0; padding: 20px 28px 36px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+    .breadcrumb { font-size: 13px; color: var(--text-subtle); }
+    .breadcrumb strong { color: var(--text-muted); font-weight: 500; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-box input {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 54px 8px 34px; border-radius: 9px; font-size: 13px; width: 270px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--blue); width: 310px; }
+    .search-icon { position: absolute; left: 11px; color: var(--text-subtle); pointer-events: none; }
+    .kbd {
+      position: absolute; right: 9px; font-size: 11px; color: var(--text-subtle);
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 1px 6px; border-radius: 5px;
+    }
+    .btn-primary {
+      background: var(--blue); color: #fff; border: none; padding: 8px 13px;
+      border-radius: 9px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+
+    .page-header { margin-bottom: 18px; }
+    .page-header h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-header p { font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .tabs {
+      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 3px; gap: 2px;
+    }
+    .tab {
+      background: transparent; border: none; color: var(--text-muted);
+      padding: 6px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .tab.active { background: var(--surface-elevated); color: #fff; }
+    .tab-count {
+      font-size: 11px; padding: 0 6px; border-radius: 999px;
+      background: rgba(255,255,255,0.06); color: var(--text-muted);
+    }
+    .tab.active .tab-count { background: rgba(59,130,246,0.22); color: #93c5fd; }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    select, .toggle-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 11px; border-radius: 9px; font-size: 12.5px; outline: none; cursor: pointer;
+    }
+    .toggle-btn.active { border-color: rgba(59,130,246,0.45); background: rgba(59,130,246,0.12); color: #93c5fd; }
+    .clear-btn { background: none; border: none; color: #60a5fa; font-size: 12.5px; cursor: pointer; padding: 0 6px; }
+
+    /* Table Card */
+    .table-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left; color: var(--text-subtle); font-weight: 500; font-size: 11.5px;
+      padding: 12px 14px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.015);
+    }
+    td { padding: 12px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.08); vertical-align: middle; }
+    tbody tr { cursor: pointer; transition: background 0.12s; }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .cust-name { font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cust-email { font-size: 11.5px; color: var(--text-subtle); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .subj-row { display: flex; align-items: center; gap: 6px; }
+    .subj-text { color: #e2e8f0; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .action-tag {
+      font-size: 10.5px; padding: 1px 6px; border-radius: 5px;
+      background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25);
+      flex-shrink: 0;
+    }
+    .cat-chip {
+      display: inline-block; font-size: 11.5px; color: var(--text-muted);
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+      padding: 2px 8px; border-radius: 6px; white-space: nowrap;
+    }
+    .msg-preview {
+      display: flex; align-items: center; gap: 6px;
+      color: var(--text-muted); font-size: 12.5px;
+    }
+    .dir-tag {
+      font-size: 10.5px; font-weight: 600; padding: 1px 5px; border-radius: 4px; flex-shrink: 0;
+    }
+    .dir-out { background: rgba(59,130,246,0.14); color: #60a5fa; }
+    .dir-in { background: rgba(148,163,184,0.14); color: #cbd5e1; }
+    .msg-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .pill {
+      display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600; text-transform: capitalize;
+    }
+    .pill-open { background: var(--blue-soft); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
+    .pill-answered { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16,185,129,0.25); }
+    .pill-escalated { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245,158,11,0.25); }
+
+    .table-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 16px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-subtle);
+    }
+    .pager { display: flex; gap: 6px; }
+    .pager button {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 4px 10px; border-radius: 7px; font-size: 12px; cursor: pointer;
+    }
+    .pager button:disabled { opacity: 0.4; cursor: default; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          Harbor &amp; Pine
+        </div>
+        <nav class="nav">
+          <a class="nav-item" href="preview-overview.html">Overview</a>
+          <a class="nav-item active" href="#">Support Inbox</a>
+          <a class="nav-item" href="#">Escalations <span class="nav-badge" id="navEsc">3</span></a>
+          <a class="nav-item" href="#">Processing Activity</a>
+          <a class="nav-item" href="#">Knowledge Base</a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sync-card">
+          <div class="sync-row"><span class="pulse"></span> Gmail connected</div>
+          <div class="sync-sub">Synced · 5m cron poll</div>
+        </div>
+        <div class="profile">
+          <div class="avatar">BE</div>
+          <div>
+            <div class="profile-name">Bilisuma Eresso</div>
+            <div class="profile-role">Support Operator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Harbor &amp; Pine &nbsp;/&nbsp; <strong>Support Inbox</strong></div>
+        <div class="topbar-actions">
+          <div class="search-box">
+            <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="searchInput" type="text" placeholder="Search subject, customer, message..." />
+            <span class="kbd">⌘K</span>
+          </div>
+          <button class="btn-primary">Run poll now</button>
+        </div>
+      </header>
+
+      <div class="page-header">
+        <h1>Support Inbox</h1>
+        <p>Every customer email thread triaged and sorted by the AI agent.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" id="statusTabs"></div>
+        <div class="controls">
+          <select id="catSelect">
+            <option value="all">Category: All</option>
+            <option value="paddle-boards">Paddle boards</option>
+            <option value="shelving">Shelving</option>
+            <option value="returns-and-warranty">Returns &amp; warranty</option>
+            <option value="shipping">Shipping</option>
+            <option value="other">Other</option>
+          </select>
+          <select id="sortSelect">
+            <option value="newest">Sort: Latest first</option>
+            <option value="oldest">Sort: Oldest first</option>
+          </select>
+          <button id="hideAlertsBtn" class="toggle-btn active">Hide internal alerts</button>
+          <button id="clearBtn" class="clear-btn" style="display:none">Clear filters</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%">Customer</th>
+              <th style="width:24%">Subject</th>
+              <th style="width:14%">Category</th>
+              <th style="width:11%">Status</th>
+              <th style="width:23%">Latest message</th>
+              <th style="width:8%; text-align:right">Updated</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div class="table-footer">
+          <span id="footerInfo">Showing 0 conversations</span>
+          <div class="pager">
+            <button id="prevBtn">Previous</button>
+            <button id="nextBtn">Next</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Modeled directly on real /api/tickets edge cases
+    const TICKETS = [
+      { id: 62, email: "bilisumaere@gmail.com", subject: "Board loses air", category: "paddle-boards", status: "answered", proposed: null, dir: "out", msg: "Hi Bilisuma,\n\nLosing 1 to 2 PSI overnight is normal as the air cools down. Most slow leaks come from a loose valve core...", time: "5m ago", ts: 10 },
+      { id: 61, email: "lena.brooks@example.com", subject: "Panel 4 of my HP-S3 is cracked", category: "shelving", status: "escalated", proposed: "ship-panels", dir: "out", msg: "Hi Lena, thank you for your message. A colleague replies within one business day. Harbor & Pine support", time: "22m ago", ts: 9 },
+      { id: 60, email: "bilisumaere@gmail.com", subject: "Shelves Recommendation", category: "shelving", status: "answered", proposed: null, dir: "out", msg: "Hi, our four flat-pack shelving models come in natural oak, white, black, and walnut...", time: "35m ago", ts: 8 },
+      { id: 59, email: "tomas.w@example.com", subject: "Where is my order #114-2208?", category: "shipping", status: "open", proposed: null, dir: "in", msg: "Tracking has not moved since Tuesday. Can you check where my parcel is?", time: "2h ago", ts: 7 },
+      { id: 58, email: "priya.nair@example.com", subject: "Refund for returned shelf unit", category: "returns-and-warranty", status: "escalated", proposed: null, dir: "in", msg: "Still waiting on the return label and my refund.", time: "3h ago", ts: 6 },
+      { id: 57, email: "omar.haddad@example.com", subject: "Shelf bracket missing screws", category: "shelving", status: "answered", proposed: null, dir: "in", msg: "Thanks, the M5 screws arrived today. Everything is sorted.", time: "5h ago", ts: 5 },
+      { id: 56, email: "onboarding@resend.dev", subject: "[Needs Human] [Needs Human] TEST: Monitor is UP: ai-crm-kl7s.onrender.com", category: "other", status: "answered", proposed: null, dir: "out", msg: "Hello. Thank you for your message. A colleague replies within one business day.", time: "15h ago", ts: 4, isAlert: true },
+      { id: 55, email: "grace.okafor@example.com", subject: "Warranty claim for cracked fin", category: null, status: "open", proposed: null, dir: "in", msg: "Photos attached, see the crack near the base of the center fin.", time: "1d ago", ts: 3 },
+      { id: 54, email: "hannah.s@example.com", subject: "Shelf finish scratched on arrival", category: "shelving", status: "escalated", proposed: "exchange", dir: "in", msg: "I would like a replacement in walnut, not a store credit.", time: "1d ago", ts: 2 },
+    ];
+
+    const state = { status: "all", category: "all", sort: "newest", search: "", hideAlerts: true, page: 1, pageSize: 6 };
+
+    const catLabel = c => !c ? "Other" : c.split("-").map(w => w[0].toUpperCase() + w.slice(1)).join(" ");
+    const cleanSubj = s => (s || "").replace(/^(\[(Needs Human|Support Error)\]\s*)+/i, "").trim() || "(no subject)";
+    const oneLine = s => (s || "—").replace(/\s+/g, " ").trim();
+    const displayName = email => email.split("@")[0].replace(/[._]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+    function render() {
+      const base = TICKETS.filter(t => !state.hideAlerts || !t.isAlert);
+      const counts = {
+        all: base.length,
+        open: base.filter(t => t.status === "open").length,
+        answered: base.filter(t => t.status === "answered").length,
+        escalated: base.filter(t => t.status === "escalated").length,
+      };
+      document.getElementById("navEsc").textContent = counts.escalated;
+
+      document.getElementById("statusTabs").innerHTML = ["all", "open", "answered", "escalated"].map(s => `
+        <button class="tab ${state.status === s ? "active" : ""}" data-status="${s}">
+          ${s[0].toUpperCase() + s.slice(1)} <span class="tab-count">${counts[s]}</span>
+        </button>
+      `).join("");
+      document.querySelectorAll("#statusTabs .tab").forEach(btn => {
+        btn.onclick = () => { state.status = btn.dataset.status; state.page = 1; render(); };
+      });
+
+      const q = state.search.trim().toLowerCase();
+      let rows = base.filter(t => {
+        if (state.status !== "all" && t.status !== state.status) return false;
+        const cat = t.category || "other";
+        if (state.category !== "all" && cat !== state.category) return false;
+        if (q && !(`${t.email} ${t.subject} ${t.msg}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      rows.sort((a, b) => state.sort === "newest" ? b.ts - a.ts : a.ts - b.ts);
+
+      const total = rows.length;
+      const maxPage = Math.max(1, Math.ceil(total / state.pageSize));
+      state.page = Math.min(state.page, maxPage);
+      const start = (state.page - 1) * state.pageSize;
+      const pageRows = rows.slice(start, start + state.pageSize);
+
+      document.getElementById("tbody").innerHTML = pageRows.length === 0
+        ? `<tr><td colspan="6" style="text-align:center;padding:42px;color:#64748b">No matching conversations</td></tr>`
+        : pageRows.map(t => `
+          <tr>
+            <td>
+              <div class="cust-name">${displayName(t.email)}</div>
+              <div class="cust-email">${t.email}</div>
+            </td>
+            <td>
+              <div class="subj-row">
+                <span class="subj-text">${cleanSubj(t.subject)}</span>
+                ${t.proposed ? `<span class="action-tag mono">${t.proposed}</span>` : ""}
+              </div>
+            </td>
+            <td><span class="cat-chip">${catLabel(t.category)}</span></td>
+            <td><span class="pill pill-${t.status}">${t.status}</span></td>
+            <td>
+              <div class="msg-preview">
+                <span class="dir-tag ${t.dir === "out" ? "dir-out" : "dir-in"}">${t.dir === "out" ? "AI" : "In"}</span>
+                <span class="msg-text">${oneLine(t.msg)}</span>
+              </div>
+            </td>
+            <td style="text-align:right;color:#94a3b8;white-space:nowrap">${t.time}</td>
+          </tr>
+        `).join("");
+
+      document.getElementById("footerInfo").textContent =
+        total === 0 ? "0 conversations" : `Showing ${start + 1}–${start + pageRows.length} of ${total} conversations`;
+      document.getElementById("prevBtn").disabled = state.page <= 1;
+      document.getElementById("nextBtn").disabled = state.page >= maxPage;
+      document.getElementById("clearBtn").style.display =
+        (state.status !== "all" || state.category !== "all" || state.search) ? "inline" : "none";
+    }
+
+    document.getElementById("catSelect").onchange = e => { state.category = e.target.value; state.page = 1; render(); };
+    document.getElementById("sortSelect").onchange = e => { state.sort = e.target.value; state.page = 1; render(); };
+    document.getElementById("searchInput").oninput = e => { state.search = e.target.value; state.page = 1; render(); };
+    document.getElementById("hideAlertsBtn").onclick = e => {
+      state.hideAlerts = !state.hideAlerts;
+      e.target.classList.toggle("active", state.hideAlerts);
+      state.page = 1;
+      render();
+    };
+    document.getElementById("clearBtn").onclick = () => {
+      state.status = "all"; state.category = "all"; state.search = ""; state.page = 1;
+      document.getElementById("catSelect").value = "all";
+      document.getElementById("searchInput").value = "";
+      render();
+    };
+    document.getElementById("prevBtn").onclick = () => { state.page--; render(); };
+    document.getElementById("nextBtn").onclick = () => { state.page++; render(); };
+    document.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        document.getElementById("searchInput").focus();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

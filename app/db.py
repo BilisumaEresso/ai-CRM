@@ -229,12 +229,15 @@ def list_tickets(
         clauses.append("t.status = %s")
         params.append(status)
     if category and category != "all":
-        clauses.append("t.category = %s")
-        params.append(category)
+        if category == "other":
+            clauses.append("(t.category = 'other' or t.category is null)")
+        else:
+            clauses.append("t.category = %s")
+            params.append(category)
     if search:
-        clauses.append("(t.customer_email ilike %s or t.subject ilike %s)")
+        clauses.append("(t.customer_email ilike %s or t.subject ilike %s or latest.body ilike %s)")
         like = f"%{search}%"
-        params.extend([like, like])
+        params.extend([like, like, like])
     where = f"where {' and '.join(clauses)}" if clauses else ""
     with connect() as conn:
         return conn.execute(
@@ -268,7 +271,22 @@ def get_ticket_detail(ticket_id: int) -> dict | None:
             "select * from messages where ticket_id = %s order by created_at asc",
             (ticket_id,),
         ).fetchall()
-        return {"ticket": ticket, "messages": messages}
+        event_row = conn.execute(
+            """
+            select e.result
+            from events e
+            join messages m on m.gmail_message_id = e.gmail_message_id
+            where m.ticket_id = %s and e.result is not null
+            order by e.created_at desc
+            limit 1
+            """,
+            (ticket_id,),
+        ).fetchone()
+        return {
+            "ticket": ticket,
+            "messages": messages,
+            "ai_decision": event_row["result"] if event_row else None,
+        }
 
 
 def list_events(status: str | None = None, limit: int = 60) -> list[DictRow]:
@@ -283,10 +301,15 @@ def list_events(status: str | None = None, limit: int = 60) -> list[DictRow]:
         ).fetchall()
 
 
+def get_event(event_id: int) -> DictRow | None:
+    with connect() as conn:
+        return conn.execute("select * from events where id = %s", (event_id,)).fetchone()
+
+
 def reset_event_for_retry(event_id: int) -> DictRow | None:
     with connect() as conn:
         return conn.execute(
-            "update events set status = 'failed', error = 'Manual retry requested' where id = %s returning *",
+            "update events set status = 'failed', attempts = 0, error = null where id = %s returning *",
             (event_id,),
         ).fetchone()
 

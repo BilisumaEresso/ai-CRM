@@ -419,15 +419,15 @@ export default function OverviewPage() {
               View all
             </Link>
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-hidden">
             <table className="w-full table-fixed text-[12.5px]">
               <thead>
                 <tr className="text-left text-slate-500 text-[11.5px] border-b border-slate-400/15">
-                  <th className="pb-2.5 pr-2 font-medium w-[28%]">Customer</th>
-                  <th className="pb-2.5 pr-2 font-medium w-[30%]">Subject</th>
-                  <th className="pb-2.5 pr-2 font-medium w-[16%]">Proposed</th>
-                  <th className="pb-2.5 pr-2 font-medium w-[15%]">Status</th>
-                  <th className="pb-2.5 font-medium w-[11%] text-right">Updated</th>
+                  <th className="pb-2.5 pr-2 font-medium w-[27%]">Customer</th>
+                  <th className="pb-2.5 pr-2 font-medium">Subject</th>
+                  <th className="pb-2.5 pr-2 font-medium w-[86px]">Proposed</th>
+                  <th className="pb-2.5 pr-2 font-medium w-[90px]">Status</th>
+                  <th className="pb-2.5 font-medium w-[62px] text-right">Updated</th>
                 </tr>
               </thead>
               <tbody>
@@ -484,15 +484,15 @@ export default function OverviewPage() {
               View all
             </Link>
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-hidden">
             <table className="w-full table-fixed text-[12.5px]">
               <thead>
                 <tr className="text-left text-slate-500 text-[11.5px] border-b border-slate-400/15">
-                  <th className="pb-2.5 pr-2 font-medium w-[27%]">Customer</th>
-                  <th className="pb-2.5 pr-2 font-medium w-[31%]">Subject</th>
-                  <th className="pb-2.5 pr-2 font-medium w-[17%]">Category</th>
-                  <th className="pb-2.5 pr-2 font-medium w-[14%]">Status</th>
-                  <th className="pb-2.5 font-medium w-[11%] text-right">Time</th>
+                  <th className="pb-2.5 pr-2 font-medium w-[26%]">Customer</th>
+                  <th className="pb-2.5 pr-2 font-medium">Subject</th>
+                  <th className="pb-2.5 pr-2 font-medium w-[92px]">Category</th>
+                  <th className="pb-2.5 pr-2 font-medium w-[90px]">Status</th>
+                  <th className="pb-2.5 font-medium w-[62px] text-right">Time</th>
                 </tr>
               </thead>
               <tbody>

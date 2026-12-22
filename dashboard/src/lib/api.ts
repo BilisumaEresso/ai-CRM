@@ -45,6 +45,19 @@ export type KnowledgeEntry = {
   updated_at: string;
 };
 
+export type AiDecision = {
+  action?: string;
+  section?: string;
+  reason?: string;
+  proposed_action?: string | null;
+};
+
+export type TicketDetail = {
+  ticket: Ticket;
+  messages: Message[];
+  ai_decision?: AiDecision | null;
+};
+
 export type OverviewData = {
   counts: {
     open: number;
@@ -89,17 +102,17 @@ export const api = {
     return request<Ticket[]>(`/api/tickets${query ? `?${query}` : ""}`);
   },
   ticketDetail: (id: number | string) =>
-    request<{ ticket: Ticket; messages: Message[] }>(`/api/tickets/${id}`),
+    request<TicketDetail>(`/api/tickets/${id}`),
   updateTicket: (
     id: number,
     payload: { status: string; category?: string | null; proposed_action?: string | null }
   ) =>
-    request<{ ticket: Ticket; messages: Message[] }>(`/api/tickets/${id}`, {
+    request<TicketDetail>(`/api/tickets/${id}`, {
       method: "PATCH",
       body: JSON.stringify(payload),
     }),
   replyToTicket: (id: number, body: string) =>
-    request<{ ticket: Ticket; messages: Message[] }>(`/api/tickets/${id}/reply`, {
+    request<TicketDetail>(`/api/tickets/${id}/reply`, {
       method: "POST",
       body: JSON.stringify({ body }),
     }),

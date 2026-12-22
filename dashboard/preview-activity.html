@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harbor &amp; Pine — Processing Activity (Preview)</title>
+  <style>
+    :root {
+      --bg: #080c14; --sidebar: #0b101b; --surface: #111827; --surface-elevated: #182238;
+      --border: rgba(148, 163, 184, 0.12); --text: #f1f5f9; --text-muted: #94a3b8;
+      --text-subtle: #64748b; --blue: #3b82f6; --emerald: #10b981; --amber: #f59e0b; --rose: #f43f5e;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .layout { display: grid; grid-template-columns: 248px 1fr; min-height: 100vh; }
+
+    .sidebar { background: var(--sidebar); border-right: 1px solid var(--border); padding: 20px 14px; display: flex; flex-direction: column; justify-content: space-between; position: sticky; top: 0; height: 100vh; }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 4px 10px 22px; font-weight: 600; font-size: 15px; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 8px; background: linear-gradient(135deg, #3b82f6, #2563eb); display: grid; place-items: center; }
+    .nav { display: flex; flex-direction: column; gap: 4px; }
+    .nav-item { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-radius: 9px; color: var(--text-muted); text-decoration: none; font-size: 13.5px; font-weight: 500; }
+    .nav-item.active { background: linear-gradient(90deg, rgba(59,130,246,0.18), rgba(59,130,246,0.08)); color: #fff; box-shadow: inset 0 0 0 1px rgba(59,130,246,0.28); }
+    .sidebar-footer { display: flex; flex-direction: column; gap: 10px; }
+    .sync-card { background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.2); border-radius: 10px; padding: 10px 12px; }
+    .sync-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); }
+    .sync-sub { font-size: 11.5px; color: var(--text-subtle); margin-top: 2px; padding-left: 16px; }
+    .profile { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); }
+    .avatar { width: 32px; height: 32px; border-radius: 999px; background: #1e293b; display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+
+    .main { min-width: 0; padding: 20px 28px 36px; max-width: 1440px; width: 100%; margin: 0 auto; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .breadcrumb { font-size: 13px; color: var(--text-subtle); }
+    .breadcrumb strong { color: var(--text-muted); font-weight: 500; }
+    .search-box input { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 7px 12px; border-radius: 9px; font-size: 13px; width: 250px; outline: none; }
+
+    .page-header { margin-bottom: 16px; }
+    .page-header h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .page-header p { font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
+
+    .tabs { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 2px; margin-bottom: 14px; }
+    .tab { background: transparent; border: none; color: var(--text-muted); padding: 6px 12px; border-radius: 7px; font-size: 12.5px; font-weight: 500; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+    .tab.active { background: var(--surface-elevated); color: #fff; }
+    .tab-count { font-size: 11px; padding: 0 6px; border-radius: 999px; background: rgba(255,255,255,0.06); }
+
+    .split { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; align-items: start; }
+    .table-card { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12.5px; }
+    th { text-align: left; color: var(--text-subtle); font-weight: 500; font-size: 11.5px; padding: 11px 14px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.015); }
+    td { padding: 11px 14px; border-bottom: 1px solid rgba(148,163,184,0.08); }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+    tbody tr.selected { background: rgba(59,130,246,0.11); }
+    .trunc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .pill { display: inline-flex; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; text-transform: capitalize; }
+    .pill-processed { background: rgba(16,185,129,0.14); color: var(--emerald); border: 1px solid rgba(16,185,129,0.25); }
+    .pill-skipped { background: rgba(148,163,184,0.14); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.25); }
+    .pill-failed { background: rgba(244,63,94,0.14); color: var(--rose); border: 1px solid rgba(244,63,94,0.25); }
+
+    .detail { min-width: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; position: sticky; top: 20px; }
+    .id-bar { display: flex; justify-content: space-between; align-items: center; background: #0b101b; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; margin-top: 10px; font-size: 12px; }
+    .box { background: #0b101b; border: 1px solid var(--border); border-radius: 9px; padding: 12px; margin-top: 10px; font-size: 12.5px; color: #cbd5e1; }
+    .btn-blue { width: 100%; margin-top: 12px; padding: 9px; border: none; border-radius: 8px; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-mark"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          Harbor &amp; Pine
+        </div>
+        <nav class="nav">
+          <a class="nav-item" href="preview-overview.html">Overview</a>
+          <a class="nav-item" href="preview-inbox.html">Support Inbox</a>
+          <a class="nav-item" href="preview-escalations.html">Escalations</a>
+          <a class="nav-item active" href="#">Processing Activity</a>
+          <a class="nav-item" href="#">Knowledge Base</a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <div class="sync-card"><div class="sync-row"><span class="pulse"></span> Gmail connected</div><div class="sync-sub">Synced · 5m cron poll</div></div>
+        <div class="profile"><div class="avatar">BE</div><div><div style="font-size:13px;font-weight:600">Bilisuma Eresso</div><div style="font-size:11.5px;color:#64748b">Support Operator</div></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Harbor &amp; Pine &nbsp;/&nbsp; <strong>Processing Activity</strong></div>
+        <div class="search-box"><input id="searchInput" type="text" placeholder="Filter by ID, reason, error..." /></div>
+      </header>
+      <div class="page-header">
+        <h1>Processing Activity</h1>
+        <p>Gmail message events, classification outputs, and retry attempts.</p>
+      </div>
+
+      <div class="tabs" id="tabs"></div>
+
+      <div class="split">
+        <div class="table-card">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:155px">Gmail message ID</th>
+                <th style="width:98px">Status</th>
+                <th style="width:76px">Attempts</th>
+                <th style="width:74px">Created</th>
+                <th>Reason / Error</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+        <aside class="detail" id="detail"></aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const EVENTS = [
+      { id: 80, msgId: "1a29c5921bdfd29a", status: "processed", attempts: 1, created: "5m ago", duration: "52s", result: { action: "reply", section: "paddle-boards", reason: "Used paddle-boards section for slow leak valve check steps and normal overnight PSI loss details.", reply: "Hi Bilisuma,\n\nLosing 1 to 2 PSI overnight is normal..." } },
+      { id: 79, msgId: "1a29c552839376dc", status: "skipped", attempts: 1, created: "8m ago", duration: "0.6s", result: { reason: "sent by us" } },
+      { id: 78, msgId: "1a29c5309090a0d9", status: "skipped", attempts: 1, created: "12m ago", duration: "1.0s", result: { reason: "thread is escalated" } },
+      { id: 75, msgId: "1a299d0e5a62b938", status: "failed", attempts: 3, created: "1h ago", duration: "—", error: "ModelUnavailableError: 503 gemini-3.6-flash high demand" },
+    ];
+    let statusFilter = "all", selectedId = 80, search = "";
+
+    function render() {
+      const counts = { all: EVENTS.length, processed: 0, processing: 0, skipped: 0, failed: 0 };
+      EVENTS.forEach(e => counts[e.status]++);
+      document.getElementById("tabs").innerHTML = ["all", "processed", "processing", "skipped", "failed"].map(s => `
+        <button class="tab ${statusFilter === s ? "active" : ""}" onclick="statusFilter='${s}';render()">
+          ${s[0].toUpperCase() + s.slice(1)} <span class="tab-count">${counts[s]}</span>
+        </button>
+      `).join("");
+
+      const q = search.toLowerCase();
+      const rows = EVENTS.filter(e => {
+        if (statusFilter !== "all" && e.status !== statusFilter) return false;
+        const note = e.error || e.result?.reason || "";
+        return !q || `${e.msgId} ${note}`.toLowerCase().includes(q);
+      });
+      if (!rows.find(r => r.id === selectedId)) selectedId = rows[0]?.id || null;
+
+      document.getElementById("tbody").innerHTML = rows.map(e => `
+        <tr class="${e.id === selectedId ? "selected" : ""}" onclick="selectedId=${e.id};render()">
+          <td class="mono trunc">${e.msgId}</td>
+          <td><span class="pill pill-${e.status}">${e.status}</span></td>
+          <td style="color:#94a3b8">${e.attempts} of 3</td>
+          <td style="color:#94a3b8">${e.created}</td>
+          <td class="trunc" style="color:#94a3b8">${e.error || e.result?.reason || "—"}</td>
+        </tr>
+      `).join("");
+
+      const sel = rows.find(r => r.id === selectedId);
+      document.getElementById("detail").innerHTML = sel ? `
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="pill pill-${sel.status}">${sel.status}</span>
+          <span style="font-size:12px;color:#94a3b8">Attempts: ${sel.attempts} of 3 · ${sel.duration}</span>
+        </div>
+        <div class="id-bar"><span class="mono">${sel.msgId}</span><button onclick="navigator.clipboard.writeText('${sel.msgId}');this.textContent='Copied'" style="background:none;border:none;color:#60a5fa;cursor:pointer;font-size:12px">Copy</button></div>
+        ${sel.error ? `<div class="box" style="border-color:rgba(244,63,94,0.3);color:#fda4af">${sel.error}</div>` : ""}
+        ${sel.result ? `<div class="box">
+          ${sel.result.action ? `<div><strong>Action:</strong> <span class="mono">${sel.result.action}</span> · <strong>Section:</strong> ${sel.result.section}</div>` : ""}
+          ${sel.result.reason ? `<div style="margin-top:6px"><strong>Reason:</strong> ${sel.result.reason}</div>` : ""}
+          ${sel.result.reply ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(148,163,184,0.12);white-space:pre-wrap;color:#94a3b8">${sel.result.reply}</div>` : ""}
+        </div>` : ""}
+        <button class="btn-blue" onclick="alert('Queued event #${sel.id} for retry')">Queue for retry</button>
+      ` : `<div style="text-align:center;color:#64748b;padding:30px">No matching events</div>`;
+    }
+    document.getElementById("searchInput").oninput = e => { search = e.target.value; render(); };
+    render();
+  </script>
+</body>
+</html>

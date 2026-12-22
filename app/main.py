@@ -10,6 +10,7 @@ from pydantic import BaseModel
 from app import db
 from app.config import settings
 from app.gmail import Gmail
+from app.pipeline import handle_message
 from app.poller import poll_once
 
 logging.basicConfig(
@@ -141,11 +142,15 @@ def api_events(status: str | None = None, limit: int = 60) -> list[dict]:
 
 
 @app.post("/api/events/{event_id}/retry")
-def api_event_retry(event_id: int) -> dict:
+async def api_event_retry(event_id: int) -> dict:
     row = db.reset_event_for_retry(event_id)
     if not row:
         raise HTTPException(status_code=404, detail="Event not found")
-    return row
+    try:
+        await run_in_threadpool(handle_message, Gmail(), row["gmail_message_id"])
+    except Exception:
+        pass
+    return db.get_event(event_id) or row
 
 
 @app.get("/api/knowledge-base")
