@@ -199,9 +199,11 @@ export function Shell({
 
         <div className="flex items-center justify-between px-2.5 py-2 rounded-[10px] border border-slate-400/15 bg-white/[0.02]">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-slate-800 text-slate-200 grid place-items-center text-xs font-semibold">
-              BE
-            </div>
+            <img
+              src="/profile-avatar.jpg"
+              alt="Bilisuma Eresso"
+              className="w-8 h-8 rounded-full object-cover scale-105 bg-[#0b111e] border border-slate-400/20 shrink-0"
+            />
             <div>
               <div className="text-[13px] font-semibold leading-tight">Bilisuma Eresso</div>
               <div className="text-[11.5px] text-slate-400">

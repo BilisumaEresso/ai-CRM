@@ -4,7 +4,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Bitify | Support Operations (AVEN)",
   description: "Bitify customer support email automation powered by AVEN",
-  icons: { icon: "/bitify-icon.png" },
+  icons: {
+    icon: "/aven-favicon.svg",
+    shortcut: "/aven-favicon.svg",
+  },
 };
 
 export default function RootLayout({
