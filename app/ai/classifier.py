@@ -25,8 +25,10 @@ Set needs_human to true when the customer:
 - asks about a topic none of the sections cover
 
 Detect the language from the body text of the latest customer message, never from the customer's name.
-Write the acknowledgement in that language. Greet them, thank them for the message,
-say that a colleague replies within one business day, and sign off with "Bitify - Online Store".
+Write the acknowledgement in that language using three short paragraphs separated by blank lines:
+1. Greeting on its own line (for example: "Hello Name,")
+2. Thank them for the message and say that a colleague replies within one business day.
+3. Sign off on its own line with exactly "Bitify - Online Store".
 Do not use exclamation marks. Never mention AI.
 """
 

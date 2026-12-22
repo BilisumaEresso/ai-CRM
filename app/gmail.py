@@ -8,6 +8,7 @@ from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
 from app.config import settings
+from app.formatting import format_reply
 
 SCOPES = ["https://www.googleapis.com/auth/gmail.modify"]
 PROCESSED_LABEL = "ai-processed"
@@ -88,7 +89,7 @@ class Gmail:
         reply["References"] = (
             f"{headers.get('references', '')} {headers['message-id']}".strip()
         )
-        reply.set_content(body)
+        reply.set_content(format_reply(body))
         raw = base64.urlsafe_b64encode(reply.as_bytes()).decode()
         return (
             self.users.messages()
