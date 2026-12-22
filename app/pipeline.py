@@ -22,7 +22,7 @@ MAX_ATTEMPTS = 3
 FALLBACK_ACK = (
     "Hi,\n\n"
     "Thanks for your message. A colleague will reply within one business day.\n\n"
-    "Harbor & Pine support"
+    "Bitify - Online Store"
 )
 
 

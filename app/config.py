@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     dashboard_username: str = "admin"
     dashboard_password: str = ""
     resend_api_key: str = ""
-    resend_from_email: str = "Harbor & Pine Alerts <onboarding@resend.dev>"
+    resend_from_email: str = "Bitify Alerts <onboarding@resend.dev>"
     alert_email: str = ""
     cron_secret: str = ""
     backend_api_secret: str = ""
