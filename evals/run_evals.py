@@ -118,17 +118,41 @@ def main(argv: list[str] | None = None) -> int:
             judge_model_used = args.judge_model or get_judge_model_spec()
 
         new_recordings: list[RecordedCase] = []
+        total = len(cases)
         for idx, case in enumerate(cases):
+            print(
+                f"[{idx + 1}/{total}] Running {case.name} ({case.category})...",
+                flush=True,
+            )
             cr, rec = run_live_case(
                 case,
                 use_live_kb=args.use_live_kb,
                 with_judge=args.with_judge,
                 judge_model=judge_model_used,
             )
+            status = "PASS" if cr.passed else "FAIL"
+            latency = (
+                f"{cr.trace.latency_ms / 1000:.1f}s"
+                if cr.trace.latency_ms is not None
+                else "n/a"
+            )
+            extra = ""
+            if cr.judge is not None:
+                if cr.judge.error:
+                    extra = f" | judge=ERROR({cr.judge.error})"
+                else:
+                    extra = f" | judge={'PASS' if cr.judge.overall_pass else 'FAIL'}"
+            if cr.error:
+                extra += f" | error={cr.error}"
+            print(
+                f"  -> {status} ({cr.actual_section}/{cr.actual_action}) "
+                f"in {latency} | tokens={cr.trace.usage.total_tokens}{extra}",
+                flush=True,
+            )
             case_reports.append(cr)
             if rec is not None:
                 new_recordings.append(rec)
-            if args.delay_seconds > 0 and idx < len(cases) - 1:
+            if args.delay_seconds > 0 and idx < total - 1:
                 time.sleep(args.delay_seconds)
 
         if args.update_recordings and new_recordings:
