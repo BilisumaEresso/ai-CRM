@@ -1,0 +1,69 @@
+name: Live AI Evaluations
+
+on:
+  workflow_dispatch:
+    inputs:
+      with_judge:
+        description: "Run LLM-as-a-judge reply-quality checks"
+        type: boolean
+        default: true
+      delay_seconds:
+        description: "Seconds to sleep between live cases (rate-limit pacing)"
+        type: string
+        default: "4.5"
+  schedule:
+    - cron: "0 6 * * 1"
+
+jobs:
+  live-evals:
+    name: Live Pipeline Evaluations (Local KB)
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      # Not called by evals (local KB stubbed, no Gmail/DB writes),
+      # but required at import time by app/config.py Settings.
+      GOOGLE_CLIENT_ID: unused-in-evals
+      GOOGLE_CLIENT_SECRET: unused-in-evals
+      GOOGLE_REFRESH_TOKEN: unused-in-evals
+      DATABASE_URL: postgresql://unused:unused@localhost:5432/unused
+      PYDANTIC_AI_NO_BANNER: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install Python dependencies
+        run: uv sync --frozen --group dev
+
+      - name: Run live evaluations
+        run: |
+          JUDGE_FLAG=""
+          if [ "${{ inputs.with_judge }}" != "false" ]; then
+            JUDGE_FLAG="--with-judge"
+          fi
+          DELAY="${{ inputs.delay_seconds }}"
+          if [ -z "$DELAY" ]; then
+            DELAY="4.5"
+          fi
+          uv run python -m evals.run_evals \
+            --mode live \
+            $JUDGE_FLAG \
+            --delay-seconds "$DELAY" \
+            --output-dir evals/reports
+
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f evals/reports/latest.md ]; then
+            cat evals/reports/latest.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload live evaluation report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-live
+          path: evals/reports/
+          if-no-files-found: warn

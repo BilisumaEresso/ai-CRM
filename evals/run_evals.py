@@ -1,54 +1,154 @@
-from dataclasses import dataclass
+import argparse
+import sys
 import time
+from pathlib import Path
 
-from pydantic_ai.exceptions import ModelRateLimitError, ModelUnavailableError
-from pydantic_evals import Case, Dataset
-from pydantic_evals.evaluators import Evaluator, EvaluatorContext
-
-from app.ai.decide import decide
-from app.ai.schemas import Decision
 from evals.golden_emails import GOLDEN_EMAILS
+from evals.reporting import build_report, compute_exit_code, render_markdown, write_reports
+from evals.runner import load_recordings, run_live_case, run_recorded_case, save_recordings
+from evals.schemas import CaseReport, EvalCase, RecordedCase
+
+DEFAULT_RECORDINGS = Path(__file__).resolve().parent / "recordings" / "latest.json"
+DEFAULT_OUTPUT_DIR = Path(__file__).resolve().parent / "reports"
 
 
-@dataclass
-class SectionMatches(Evaluator):
-    def evaluate(self, ctx: EvaluatorContext) -> bool:
-        return ctx.output.section == ctx.expected_output["section"]
+def load_cases(
+    only_cases: list[str] | None = None,
+    limit: int | None = None,
+) -> list[EvalCase]:
+    cases = [EvalCase.model_validate(item) for item in GOLDEN_EMAILS]
+    if only_cases:
+        allowed = set(only_cases)
+        cases = [c for c in cases if c.name in allowed]
+    if limit is not None:
+        cases = cases[:limit]
+    return cases
 
 
-@dataclass
-class ActionMatches(Evaluator):
-    def evaluate(self, ctx: EvaluatorContext) -> bool:
-        return ctx.output.action == ctx.expected_output["action"]
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run AVEN golden email evaluations.")
+    parser.add_argument(
+        "--mode",
+        choices=("recorded", "live"),
+        default="recorded",
+        help="recorded (offline saved outputs, default) or live (actual AI pipeline).",
+    )
+    parser.add_argument(
+        "--recordings-path",
+        type=Path,
+        default=DEFAULT_RECORDINGS,
+        help="Path to recorded evaluation outputs JSON.",
+    )
+    parser.add_argument(
+        "--update-recordings",
+        action="store_true",
+        help="In live mode, write captured outputs to --recordings-path.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=DEFAULT_OUTPUT_DIR,
+        help="Directory to write latest.json and latest.md reports.",
+    )
+    parser.add_argument(
+        "--with-judge",
+        action="store_true",
+        help="In live mode, run LLM-as-a-judge reply-quality evaluation.",
+    )
+    parser.add_argument(
+        "--judge-model",
+        type=str,
+        default=None,
+        help="Override judge model spec (defaults to EVAL_JUDGE_MODEL / CLASSIFIER_MODEL).",
+    )
+    parser.add_argument(
+        "--use-live-kb",
+        action="store_true",
+        help="In live mode, read knowledge base from Postgres instead of local markdown.",
+    )
+    parser.add_argument(
+        "--delay-seconds",
+        type=float,
+        default=4.5,
+        help="Delay between live cases to stay under free-tier RPM limits.",
+    )
+    parser.add_argument(
+        "--case",
+        action="append",
+        dest="cases",
+        help="Run only specific case name(s). May be passed multiple times.",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="Run only the first N cases.",
+    )
+    args = parser.parse_args(argv)
 
+    cases = load_cases(only_cases=args.cases, limit=args.limit)
+    if not cases:
+        print("No matching evaluation cases found.", file=sys.stderr)
+        return 1
 
-def run_pipeline(email: str) -> Decision:
-    for attempt in range(1, 4):
-        try:
-            return decide(email)
-        except (ModelRateLimitError, ModelUnavailableError):
-            if attempt == 3:
-                raise
-            time.sleep(10 * attempt)
-        finally:
-            # Stay under Gemini free tier 15 requests/minute limit.
-            time.sleep(4.5)
-    raise RuntimeError("Unreachable")
+    start_total = time.perf_counter()
+    case_reports: list[CaseReport] = []
+    classifier_model: str | None = None
+    agent_model: str | None = None
+    judge_model_used: str | None = None
+    kb_source = "recorded"
 
+    if args.mode == "recorded":
+        recordings = load_recordings(args.recordings_path)
+        for case in cases:
+            cr = run_recorded_case(case, recordings)
+            case_reports.append(cr)
+            if cr.trace.classifier_model and not classifier_model:
+                classifier_model = cr.trace.classifier_model
+            if cr.trace.agent_model and not agent_model:
+                agent_model = cr.trace.agent_model
+    else:
+        from app.config import settings
+        from evals.evaluators.judge import get_judge_model_spec
 
-dataset = Dataset(
-    name="golden-emails",
-    cases=[
-        Case(
-            name=case["name"],
-            inputs=case["email"],
-            expected_output={"section": case["section"], "action": case["action"]},
-        )
-        for case in GOLDEN_EMAILS
-    ],
-    evaluators=[SectionMatches(), ActionMatches()],
-)
+        classifier_model = settings.classifier_model
+        agent_model = settings.agent_model
+        kb_source = "postgres" if args.use_live_kb else "local_markdown"
+        if args.with_judge:
+            judge_model_used = args.judge_model or get_judge_model_spec()
+
+        new_recordings: list[RecordedCase] = []
+        for idx, case in enumerate(cases):
+            cr, rec = run_live_case(
+                case,
+                use_live_kb=args.use_live_kb,
+                with_judge=args.with_judge,
+                judge_model=judge_model_used,
+            )
+            case_reports.append(cr)
+            if rec is not None:
+                new_recordings.append(rec)
+            if args.delay_seconds > 0 and idx < len(cases) - 1:
+                time.sleep(args.delay_seconds)
+
+        if args.update_recordings and new_recordings:
+            save_recordings(args.recordings_path, new_recordings)
+
+    total_time = time.perf_counter() - start_total
+    report = build_report(
+        mode=args.mode,
+        kb_source=kb_source,
+        cases=case_reports,
+        total_execution_time_s=total_time,
+        classifier_model=classifier_model,
+        agent_model=agent_model,
+        judge_model=judge_model_used,
+    )
+    json_path, md_path = write_reports(report, args.output_dir)
+    print(render_markdown(report))
+    print(f"Reports written to: {json_path} and {md_path}")
+    return compute_exit_code(report)
+
 
 if __name__ == "__main__":
-    report = dataset.evaluate_sync(run_pipeline, max_concurrency=1)
-    report.print(include_input=False, include_output=True, include_durations=False)
+    raise SystemExit(main())

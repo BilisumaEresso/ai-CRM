@@ -1,0 +1,38 @@
+name: Evaluation CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  recorded-evals:
+    name: Recorded Golden Email Evaluations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install Python dependencies
+        run: uv sync --frozen --group dev
+
+      - name: Run recorded evaluations (no live APIs, Gmail, or DB)
+        run: uv run python -m evals.run_evals --mode recorded --output-dir evals/reports
+
+      - name: Publish summary
+        if: always()
+        run: |
+          if [ -f evals/reports/latest.md ]; then
+            cat evals/reports/latest.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload evaluation report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report-recorded
+          path: evals/reports/
+          if-no-files-found: warn

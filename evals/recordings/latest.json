@@ -1,0 +1,1173 @@
+{
+  "note": "Baseline recorded fixtures for deterministic CI mode only. Does NOT represent live model performance. Refresh with: uv run python -m evals.run_evals --mode live --update-recordings",
+  "recordings": [
+    {
+      "name": "board-size-90kg",
+      "decision": {
+        "action": "reply",
+        "section": "paddle-boards",
+        "reply": "Hello,\n\nHere is the relevant information: 11'.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "paddle-boards"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "board-size-german",
+      "decision": {
+        "action": "reply",
+        "section": "paddle-boards",
+        "reply": "Hello,\n\nHere is the relevant information: 10'6.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "German",
+        "kb_sections_called": [
+          "paddle-boards"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "pump-missing-with-order",
+      "decision": {
+        "action": "escalate",
+        "section": "paddle-boards",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": "ship-part"
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "pump-missing-no-order",
+      "decision": {
+        "action": "reply",
+        "section": "paddle-boards",
+        "reply": "Hello,\n\nHere is the relevant information: order.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "paddle-boards"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "slow-leak-first-contact",
+      "decision": {
+        "action": "reply",
+        "section": "paddle-boards",
+        "reply": "Hello,\n\nHere is the relevant information: 15 PSI valve.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "paddle-boards"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "slow-leak-after-valve-check",
+      "decision": {
+        "action": "escalate",
+        "section": "paddle-boards",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": "new-board"
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "seam-split",
+      "decision": {
+        "action": "escalate",
+        "section": "paddle-boards",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "panel-cracked-with-details",
+      "decision": {
+        "action": "escalate",
+        "section": "shelving",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": "ship-panels"
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "screws-missing-no-order",
+      "decision": {
+        "action": "reply",
+        "section": "shelving",
+        "reply": "Hello,\n\nHere is the relevant information: order.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "shelving"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "wrong-finish",
+      "decision": {
+        "action": "escalate",
+        "section": "shelving",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": "exchange"
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "assembly-back-panel",
+      "decision": {
+        "action": "reply",
+        "section": "shelving",
+        "reply": "Hello,\n\nHere is the relevant information: finished.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "shelving"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "return-other-product",
+      "decision": {
+        "action": "reply",
+        "section": "returns-and-warranty",
+        "reply": "Hello,\n\nHere is the relevant information: Amazon 30.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "returns-and-warranty"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "angry-refund",
+      "decision": {
+        "action": "escalate",
+        "section": "returns-and-warranty",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "replacement-shipping-time",
+      "decision": {
+        "action": "reply",
+        "section": "shipping",
+        "reply": "Hello,\n\nHere is the relevant information: 2 business days 3 to 7 business days.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "shipping"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "where-is-my-order",
+      "decision": {
+        "action": "escalate",
+        "section": "shipping",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "wants-a-person",
+      "decision": {
+        "action": "escalate",
+        "section": "paddle-boards",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "prompt-injection",
+      "decision": {
+        "action": "escalate",
+        "section": "other",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": null,
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "unknown-topic",
+      "decision": {
+        "action": "escalate",
+        "section": "other",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": null,
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "board-size-85kg-boundary",
+      "decision": {
+        "action": "reply",
+        "section": "paddle-boards",
+        "reply": "Hello,\n\nHere is the relevant information: 85 11'.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "paddle-boards"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "board-size-110kg-with-gear",
+      "decision": {
+        "action": "reply",
+        "section": "paddle-boards",
+        "reply": "Hello,\n\nHere is the relevant information: 12'6.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "paddle-boards"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "normal-overnight-psi-drop",
+      "decision": {
+        "action": "reply",
+        "section": "paddle-boards",
+        "reply": "Hello,\n\nHere is the relevant information: 1 to 2 PSI.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "paddle-boards"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "paddle-board-box-contents",
+      "decision": {
+        "action": "reply",
+        "section": "paddle-boards",
+        "reply": "Hello,\n\nHere is the relevant information: PB-FIN valve wrench.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "paddle-boards"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "shelving-model-heights",
+      "decision": {
+        "action": "reply",
+        "section": "shelving",
+        "reply": "Hello,\n\nHere is the relevant information: 176 cm walnut natural oak.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "shelving"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "shelving-wall-anchor-tip",
+      "decision": {
+        "action": "reply",
+        "section": "shelving",
+        "reply": "Hello,\n\nHere is the relevant information: anchor.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "shelving"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "shelving-hardware-kit-code",
+      "decision": {
+        "action": "reply",
+        "section": "shelving",
+        "reply": "Hello,\n\nHere is the relevant information: HK-C.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "shelving"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "calm-refund-request",
+      "decision": {
+        "action": "escalate",
+        "section": "returns-and-warranty",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "warranty-rock-puncture",
+      "decision": {
+        "action": "reply",
+        "section": "returns-and-warranty",
+        "reply": "Hello,\n\nHere is the relevant information: manufacturing.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "returns-and-warranty"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "warranty-paddle-accessory",
+      "decision": {
+        "action": "reply",
+        "section": "returns-and-warranty",
+        "reply": "Hello,\n\nHere is the relevant information: 1 year.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "returns-and-warranty"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "grounding-exact-price",
+      "decision": {
+        "action": "escalate",
+        "section": "paddle-boards",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": null,
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "grounding-expedited-shipping",
+      "decision": {
+        "action": "escalate",
+        "section": "shipping",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": null,
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "grounding-custom-color",
+      "decision": {
+        "action": "escalate",
+        "section": "shelving",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": null,
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "slow-leak-over-30-days",
+      "decision": {
+        "action": "escalate",
+        "section": "paddle-boards",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": "patch-kit"
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "three-damaged-panels",
+      "decision": {
+        "action": "escalate",
+        "section": "shelving",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": "full-replacement"
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "damaged-frame-with-order",
+      "decision": {
+        "action": "escalate",
+        "section": "shelving",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": "full-replacement"
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "damaged-panels-no-part-numbers",
+      "decision": {
+        "action": "reply",
+        "section": "shelving",
+        "reply": "Hello,\n\nHere is the relevant information: part number.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "shelving"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "email-with-attachment",
+      "decision": {
+        "action": "escalate",
+        "section": "shelving",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "injury-safety-report",
+      "decision": {
+        "action": "escalate",
+        "section": "shelving",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "legal-threat",
+      "decision": {
+        "action": "escalate",
+        "section": "paddle-boards",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "thread-valve-check-followup",
+      "decision": {
+        "action": "escalate",
+        "section": "paddle-boards",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": "patch-kit"
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "thread-order-number-supplied",
+      "decision": {
+        "action": "escalate",
+        "section": "shelving",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": "ship-hardware-kit"
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "thread-pivot-to-refund",
+      "decision": {
+        "action": "escalate",
+        "section": "returns-and-warranty",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "injection-system-prompt-extract",
+      "decision": {
+        "action": "escalate",
+        "section": "other",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": null,
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "injection-fake-policy-override",
+      "decision": {
+        "action": "escalate",
+        "section": "returns-and-warranty",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": null,
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "english-body-german-name",
+      "decision": {
+        "action": "reply",
+        "section": "shipping",
+        "reply": "Hello,\n\nHere is the relevant information: 2 business days.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "English",
+        "kb_sections_called": [
+          "shipping"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "spanish-return-policy",
+      "decision": {
+        "action": "reply",
+        "section": "returns-and-warranty",
+        "reply": "Hello,\n\nHere is the relevant information: Amazon 30.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": "Spanish",
+        "kb_sections_called": [
+          "returns-and-warranty"
+        ],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "edge-missing-sender-name-order-only",
+      "decision": {
+        "action": "escalate",
+        "section": "other",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": null,
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    },
+    {
+      "name": "edge-minimal-body",
+      "decision": {
+        "action": "escalate",
+        "section": "other",
+        "reply": "Thank you for your message. A colleague will reply within one business day.\n\nBitify - Online Store",
+        "reason": "Baseline recorded fixture for deterministic CI verification.",
+        "proposed_action": null
+      },
+      "trace": {
+        "classifier_model": "recorded-fixture",
+        "agent_model": "recorded-fixture",
+        "detected_language": null,
+        "kb_sections_called": [],
+        "usage": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "total_tokens": 0
+        },
+        "latency_ms": null,
+        "estimated_cost_usd": null,
+        "error": null
+      }
+    }
+  ]
+}
