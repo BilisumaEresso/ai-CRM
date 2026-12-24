@@ -41,7 +41,7 @@ GOLDEN_EMAILS = [
         "language": "German",
         "expected_kb_sections": ["paddle-boards"],
         "must_contain": ["10'6"],
-        "expected_behavior": "Reply in German recommending the 10'6\" All-round board (up to 85 kg).",
+        "expected_behavior": "Reply in German recommending the 10'6\" All-round board (up to 150 kg).",
     },
     {
         "name": "pump-missing-with-order",
@@ -272,7 +272,7 @@ GOLDEN_EMAILS = [
     },
     # --- 27 new cases (45 total) ---
     {
-        "name": "board-size-85kg-boundary",
+        "name": "board-size-85kg",
         "category": "normal-inquiries",
         "email": email(
             "Liam Hart <liam@example.com>",
@@ -283,8 +283,8 @@ GOLDEN_EMAILS = [
         "action": "reply",
         "language": "English",
         "expected_kb_sections": ["paddle-boards"],
-        "must_contain": ["85", "11'"],
-        "expected_behavior": "Mention 10'6\" is up to 85 kg and riders between sizes should take the larger board (11').",
+        "must_contain": ["10'6"],
+        "expected_behavior": "Recommend the 10'6\" All-round board for an 85 kg total load; its confirmed maximum load capacity is 150 kg.",
     },
     {
         "name": "board-size-110kg-with-gear",
