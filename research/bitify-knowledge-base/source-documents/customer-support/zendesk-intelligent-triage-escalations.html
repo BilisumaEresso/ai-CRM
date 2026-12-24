@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <!-- v28361 -->
+
+
+  <title>Using intelligent triage to identify and act on ticket escalations &ndash; Zendesk help</title>
+
+  
+
+  <meta name="description" content="Ticket escalations can take many forms. A customer interaction might need to be raised to a manager, or perhaps a ticket needs to be sent..." /><meta property="og:image" content="https://support.zendesk.com//static.zdassets.com/logo.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Zendesk help" />
+<meta property="og:title" content="Using intelligent triage to identify and act on ticket escalations" />
+<meta property="og:description" content="Ticket escalations can take many forms. A customer interaction might need to be raised to a manager, or perhaps a ticket needs to be sent to an agent with special expertise.
+
+
+What&#39;s my plan?
+
+..." />
+<meta property="og:url" content="https://support.zendesk.com/hc/en-us/articles/6353620565530-Using-intelligent-triage-to-identify-and-act-on-ticket-escalations" />
+<link rel="canonical" href="https://support.zendesk.com/hc/en-us/articles/6353620565530-Using-intelligent-triage-to-identify-and-act-on-ticket-escalations">
+<link rel="alternate" hreflang="de" href="https://support.zendesk.com/hc/de/articles/6353620565530-Erkennen-und-Verarbeiten-von-Ticket-Eskalationen-mithilfe-der-intelligenten-Einsch%C3%A4tzung">
+<link rel="alternate" hreflang="en-us" href="https://support.zendesk.com/hc/en-us/articles/6353620565530-Using-intelligent-triage-to-identify-and-act-on-ticket-escalations">
+<link rel="alternate" hreflang="es" href="https://support.zendesk.com/hc/es/articles/6353620565530-Uso-de-la-clasificaci%C3%B3n-inteligente-para-identificar-escalamientos-de-tickets-y-tomar-las-medidas-necesarias">
+<link rel="alternate" hreflang="fr" href="https://support.zendesk.com/hc/fr/articles/6353620565530-Utilisation-du-tri-intelligent-pour-identifier-les-tickets-devant-%C3%AAtre-transf%C3%A9r%C3%A9s-et-prendre-les-mesures-n%C3%A9cessaires">
+<link rel="alternate" hreflang="it" href="https://support.zendesk.com/hc/it/articles/6353620565530-Uso-Triage-intelligente-per-identificare-e-agire-in-caso-di-escalation-dei-ticket">
+<link rel="alternate" hreflang="ja" href="https://support.zendesk.com/hc/ja/articles/6353620565530-%E3%82%A4%E3%83%B3%E3%83%86%E3%83%AA%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%83%88%E3%83%AA%E3%82%A2%E3%83%BC%E3%82%B8%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%9F%E3%83%81%E3%82%B1%E3%83%83%E3%83%88%E3%81%AE%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%81%AE%E7%89%B9%E5%AE%9A%E3%81%A8%E5%AF%BE%E5%87%A6">
+<link rel="alternate" hreflang="ko" href="https://support.zendesk.com/hc/ko/articles/6353620565530-%EC%A7%80%EB%8A%A5%ED%98%95-%EB%B6%84%EB%A5%98%EB%A5%BC-%EC%82%AC%EC%9A%A9%ED%95%98%EC%97%AC-%ED%8B%B0%EC%BC%93-%EC%97%90%EC%8A%A4%EC%BB%AC%EB%A0%88%EC%9D%B4%EC%85%98%EC%9D%84-%EC%8B%9D%EB%B3%84%ED%95%98%EA%B3%A0-%EC%A1%B0%EC%B9%98-%EC%B7%A8%ED%95%98%EA%B8%B0">
+<link rel="alternate" hreflang="pt-br" href="https://support.zendesk.com/hc/pt-br/articles/6353620565530-Uso-da-triagem-inteligente-para-identifica%C3%A7%C3%A3o-e-encaminhamento-de-tickets">
+<link rel="alternate" hreflang="x-default" href="https://support.zendesk.com/hc/en-us/articles/6353620565530-Using-intelligent-triage-to-identify-and-act-on-ticket-escalations">
+<link rel="alternate" hreflang="zh-cn" href="https://support.zendesk.com/hc/zh-cn/articles/6353620565530-%E4%BD%BF%E7%94%A8%E6%99%BA%E8%83%BD%E5%88%86%E7%B1%BB%E6%9D%A5%E8%AF%86%E5%88%AB%E5%B7%A5%E5%8D%95%E5%8D%87%E7%BA%A7%E5%B9%B6%E9%87%87%E5%8F%96%E8%A1%8C%E5%8A%A8">
+
+  <link rel="stylesheet" href="//static.zdassets.com/hc/assets/application-25843bbe2664bbaa55a8a8bab9b62184.css" media="all" id="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="/hc/theming_assets/10557657/360002256920/style.css?digest=11683376121370">
+
+  <link rel="icon" type="image/x-icon" href="//static.zdassets.com/favicon.ico">
+
+    
+
+  
+  <!-- OneTrust Cookies Consent Notice start for zendesk.com -->
+  <script type="text/javascript" src="https://cdn.cookielaw.org/consent/c84f307d-a465-4571-bbcb-8adbdf57a7ae/OtAutoBlock.js" ></script>
+  <script src="https://cdn.cookielaw.org/scripttemplates/otSDKStub.js" data-document-language="true" type="text/javascript" charset="UTF-8" data-domain-script="c84f307d-a465-4571-bbcb-8adbdf57a7ae" ></script>
+  <script type="text/javascript">
+  function OptanonWrapper() { }
+  </script>
+  <!-- OneTrust Cookies Consent Notice end for zendesk.com -->
+
+
+<meta name='zd-site-verification' content='h6jk6l1jwavcia75b342kp' />
+<meta charset='UTF-8' />
+<meta
+  content='width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes'
+  name='viewport'
+/>
+<meta
+  name='google-site-verification'
+  content='lwxitnGGtHn5C7DJNmUH7GB635HPfnp8PGJOOwvzjUA'
+/>
+<link rel="icon" type="image/x-icon" href="https://d1eipm3vz40hy0.cloudfront.net/images/logos/favicons/favicon.ico?v=2" id="favicon-ico">
+<link rel="icon" type="image/svg+xml" href="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.svg?v=2" id="favicon-svg">
+<link rel="mask-icon" href="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.svg?v=2" color="#16140C">
+<link rel="apple-touch-icon-precomposed" sizes="152x152" href="//d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk152.png">
+<script>
+  // Ensure correct favicon is maintained after page load
+  (function() {
+    var correctFavicons = [
+      { rel: 'icon', type: 'image/x-icon', href: 'https://d1eipm3vz40hy0.cloudfront.net/images/logos/favicons/favicon.ico?v=2' },
+      { rel: 'icon', type: 'image/svg+xml', href: 'https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.svg?v=2' }
+    ];
+
+    function setFavicon() {
+      // Remove any dynamically injected favicon from static.zdassets.com
+      var links = document.querySelectorAll('link[rel*="icon"]');
+      links.forEach(function(link) {
+        if (link.href && link.href.includes('static.zdassets.com')) {
+          link.parentNode.removeChild(link);
+        }
+      });
+
+      // Ensure our favicons are present and correct
+      correctFavicons.forEach(function(favicon) {
+        var existing = document.querySelector('link[rel="' + favicon.rel + '"][type="' + favicon.type + '"]');
+        if (!existing || existing.href !== favicon.href) {
+          if (existing) {
+            existing.href = favicon.href;
+          } else {
+            var link = document.createElement('link');
+            link.rel = favicon.rel;
+            link.type = favicon.type;
+            link.href = favicon.href;
+            document.head.appendChild(link);
+          }
+        }
+      });
+    }
+
+    // Set immediately
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', setFavicon);
+    } else {
+      setFavicon();
+    }
+
+    // Set again after full page load (in case scripts inject later)
+    window.addEventListener('load', function() {
+      setTimeout(setFavicon, 100);
+    });
+  })();
+</script>
+<link rel="apple-touch-icon-precomposed" sizes="144x144" href="//d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk144.png">
+<link rel="apple-touch-icon-precomposed" href="//d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk57.png">
+<link rel="apple-touch-icon-precomposed" sizes="120x120" href="//d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk120.png">
+<link rel="apple-touch-icon-precomposed" sizes="114x114" href="//d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk114.png">
+<link rel="apple-touch-icon-precomposed" sizes="72x72" href="//d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk72.png">
+
+
+
+<!-- Content-Security-Policy -->
+<meta http-equiv="Content-Security-Policy" content="default-src * wss://*.zopim.com 'unsafe-inline' 'unsafe-eval'; font-src * data:; img-src * data: blob:; media-src blob:; worker-src 'self' blob:;">
+
+
+<!-- SEGMENT code (Pendo) -->
+  <script>
+    !function(){
+      var analytics = window.analytics=window.analytics || [];
+      var deferredAnalytics = window.deferredAnalytics = window.deferredAnalytics || [];
+      if (!analytics.initialize) {
+        if(analytics.invoked) {
+          window.console && console.error && console.error("Segment snippet included twice.");
+        } else {
+          analytics.invoked =! 0;
+          analytics.methods = ["trackSubmit","trackClick","trackLink","trackForm","pageview","identify","reset","group","track","ready","alias","debug","page","once","off","on"];
+          analytics.factory = function(t) {
+            return function(){
+              var e=Array.prototype.slice.call(arguments);
+              e.unshift(t);
+              deferredAnalytics.push(e);
+              return analytics
+            }
+          };
+          for(var t=0; t < analytics.methods.length; t++){
+            var e = analytics.methods[t];
+            analytics[e]=analytics.factory(e)
+          }
+          analytics.load = function(t,tt,e){
+            var n=document.createElement("script");
+            n.type="text/javascript";
+            n.async=!0;
+            n.src=("https:"===document.location.protocol?"https://":"http://")+(tt?"static.zdassets.com":"static-staging.zdassets.com")+"/customer_analytics_integration/"+t+"/cai.min.js";
+            var o=document.getElementsByTagName("script")[0];
+            o.parentNode.insertBefore(n,o);
+            analytics._loadOptions=e
+          };
+          analytics.SNIPPET_VERSION="4.1.0";
+          if (window.location.hostname === "support.zendesk.com") {
+            analytics.load("help_center", true);
+          } else {
+            analytics.load("help_center_dev", false);
+          }
+          analytics.page();
+          analytics.identify();
+          analytics.group();
+        }
+      }
+    }();
+  </script>
+
+
+<!-- Google Tag Manager - Install in Head -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new
+  Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WR9LRM2');</script>
+<!-- End Google Tag Manager - Install in Head -->
+
+<!-- Self-Service/ additional script to track users user_id -->
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new
+  Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MCXJWTH');</script>
+<!-- End Google Tag Manager -->
+
+<!-- BEGIN ROLLUP IMPORTMAP -->
+<script type="importmap">
+{
+  "imports": {
+    "articlePage": "/hc/theming_assets/01M5FMXHTV152SXVQF7ZQ4SW5R",
+    "categoryPage": "/hc/theming_assets/01M5FMXJA827ZPYCAMAH1GM14X",
+    "communityErrorPage": "/hc/theming_assets/01KZPFMM44P3J008J3QR2Q8TY8",
+    "contributionsPage": "/hc/theming_assets/01M5FMXJB0T4ZYW4QRHCE0WMJJ",
+    "errorPage": "/hc/theming_assets/01M5FMXJKMWVM0H09ZVV15K1EV",
+    "footer": "/hc/theming_assets/01M5FMXJ89WKE8061QY9Z8YDGB",
+    "header": "/hc/theming_assets/01M9GFMXSN61BN53MA6J5Y33W9",
+    "homePage": "/hc/theming_assets/01M5FMXJ53YS2REXEC0GV9WSR2",
+    "landingPage": "/hc/theming_assets/01M5FMXJA9WDN1YBZS4Q705274",
+    "newRequestPage": "/hc/theming_assets/01M9BHYAP76HRGQV7P5X932AY0",
+    "requestPage": "/hc/theming_assets/01M5FMXGVMEXNC52K85QMHGKMR",
+    "requestsPage": "/hc/theming_assets/01M5FMXJ4RDBG6X39P3PNB3W5B",
+    "sectionPage": "/hc/theming_assets/01M5FMXJ77CNZ69178B0AZ2ATX",
+    "searchResultsPage": "/hc/theming_assets/01M5FMXJ0XTRMNQS9S4H79C8A0",
+    "serviceListPage": "/hc/theming_assets/01M5FMXJB477YFY5YAGEFXQ58G",
+    "servicePage": "/hc/theming_assets/01M5FMXG48NW32K1HXN0XHANRP",
+    "subscriptionsPage": "/hc/theming_assets/01M5FMXJ84HDXSV34AK1TCH7FG",
+    "userProfilePage": "/hc/theming_assets/01M5FMXJBHGH2Z7PFV2AXSPVER",
+    "videoPage": "/hc/theming_assets/01M5FMXG63WNB2ZZGEVSRQEK7V",
+    "vendorZ2": "/hc/theming_assets/01M5FMXG5FZGRNSMDBW4R3ZYJ1",
+    "contextUtilitiesZ2": "/hc/theming_assets/01MACHEKPHH1B1CKJZR17KTMK7",
+    "wysiwygZ2": "/hc/theming_assets/01KZPFMM7EK8G52NY0JKFXBDPV",
+    "componentsZ2": "/hc/theming_assets/01M9BHYAJTSH5JKDNKFKG6RAJC",
+    "stylesAndThemesZ2": "/hc/theming_assets/01KY2P2N7X2902F8TSJBG4K4G7",
+    "dataServicesZ2": "/hc/theming_assets/01M5FMXJBB5PY2ETEVMTVTTK39",
+    "typesZ2": "/hc/theming_assets/01JSHZZK25MP8C6PN4KY750TA0",
+    "CommunityErrorPage2": "/hc/theming_assets/01M5FMXJFK9A3MPS0BYCZ8PHTT"
+  }
+}
+</script>
+<!-- END ROLLUP IMPORTMAP -->
+
+  
+</head>
+<body class="">
+  
+  
+  
+
+  <!-- Google Tag Manager (noscript) - Install in Body -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WR9LRM2"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) - Install in Body -->
+
+<!-- Google Tag Manager (noscript) - Self Service user-id tracking -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MCXJWTH"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+</div>
+
+
+  <script>
+    const widgetScript = document.createElement('script');
+    // Add widget to ignore list for one trust cookie consent.
+    widgetScript.setAttribute("data-ot-ignore", true);
+
+    const widgetOptions = {
+      inProduct: false,
+      jwtUrl: "",
+      resetAuth: true,
+      position: {
+        bottom: "1rem",
+        right: "1rem"
+      }
+    };
+
+    
+
+
+    widgetScript.onload = function () {
+      if (typeof window.Z2MessagingWidget === "function") {
+        window.__z2MessagingWidgetRef = new window.Z2MessagingWidget(widgetOptions);
+      } else {
+        console.warn("Z2MessagingWidget is not available on window.");
+      }
+    };
+    window.location.hostname === "support.zendesk.com"
+      ? widgetScript.setAttribute(
+          "src",
+          "https://static.zdassets.com/z2-sunco-widget/z2-messaging-widget.js"
+        )
+      : widgetScript.setAttribute(
+          "src",
+          "https://static-staging.zdassets.com/z2-sunco-widget/z2-messaging-widget.js"
+        );
+    document.head.appendChild(widgetScript);
+  </script>
+
+
+<div id='headerModule'></div>
+
+<script type='module'>
+  import { renderHeader } from "header";
+  const profileLink = ``;
+  const darkModeSetting = false;
+  const localeSetting = "en-us";
+  const signedIn = false;
+  const settings = {
+    "getting_started_url": "/categories/6191839589274",
+    "help_and_faqs_url": "/categories/6191861453978",
+    "zendesk_updates_url": "/categories/4405298749210",
+    "product_guides_url": "/categories/6191910393754",
+    "find_tips_tutorials_url": "/categories/6191850876058",
+    "agent_guide_url": "/categories/5021364328218",
+    "policies_programs_url": "/categories/4405298748826",
+  };
+  const surveyEnabled = true;
+
+  const container = document.getElementById("headerModule");
+
+  const props = { profileLink, darkModeSetting, localeSetting, settings, signedIn, surveyEnabled };
+  renderHeader(props, container);
+</script>
+
+
+  <main role="main">
+    <div id='articlePage'></div>
+<div id='article-body' style="display: none;">
+  <body>
+<p id="docs-hc-snippet" style="display: none;">Ticket escalations can take many forms. A customer interaction might need to be raised to a manager, or perhaps a ticket needs to be sent to an agent with special expertise.</p>
+<div class="article-banners">
+<div id="docs-wmp-link">
+<a href="/hc/en-us/articles/5411234991258-plan" rel="noopener" target="_blank">What's my plan?</a>
+</div>
+
+
+<div class="article-banner" id="addon_copilot">
+<table>
+<tbody>
+<tr>
+<td>
+<strong>Add-on</strong>
+</td>
+<td>Copilot</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</div>
+
+<div class="body">
+
+<p class="p">Ticket escalations can take many forms. A customer interaction might need to be raised to
+            a manager, or perhaps a ticket needs to be sent to an agent with special expertise. </p>
+<p class="p">Using intelligent triage, you can design workflows to help identify potential escalation
+            situations and act accordingly. This article provides some examples of how to put this
+            into practice. </p>
+<p class="p">A well-designed escalation process can improve resolution times, get customers the help
+            they need faster, or just get the right eyes on an emergent situation. This improves the
+            customer experience, enhances their loyalty, and potentially increases the value of
+            their relationship. </p>
+<p class="p">This article contains the following topics:</p>
+<ul class="ul" id="zug_automated_triage_escalations__ul_i4v_q4g_jzb">
+<li class="li"><a class="xref" href="#topic_hr2_n4g_jzb">Step 1: Turn on intelligent triage and wait for data</a></li>
+<li class="li"><a class="xref" href="#topic_ftg_44g_jzb">Step 2: Consider known escalation paths and indicators</a></li>
+<li class="li"><a class="xref" href="#topic_fh3_p4g_jzb">Step 3: Build a report</a></li>
+<li class="li"><a class="xref" href="#topic_ng1_q4g_jzb">Step 4: Take action</a></li>
+</ul>
+<div class="p">
+<div class="note note" id="zug_automated_triage_escalations__note_yq1_ynv_lbc">
+<span class="notetitle">Note:</span> When creating reports in Explore, intelligent triage values
+                are available only in English. However, intelligent triage is capable of classifying
+                content in the languages listed <a class="xref" href="https://support.zendesk.com/hc/en-us/articles/4408821324826#h_01GYJ1PBVKD26QN3E8JNS3X3TX" target="_blank">here</a>.</div>
+</div>
+</div>
+<div aria-labelledby="ariaid-title2" class="topic nested1" id="topic_hr2_n4g_jzb">
+<h2 class="title topictitle2" id="ariaid-title2">Step 1: Turn on intelligent triage and wait for data</h2>
+<div class="body">
+<p class="p">The first step in this process is <a class="xref" href="https://support.zendesk.com/hc/en-us/articles/4550640560538#topic_gpp_p4g_htb" target="_blank">turning on intelligent triage</a>. After it’s
+                turned on, it will start classifying tickets by customer topic, language, and
+                sentiment on your selected channels. These classifications are the foundation for
+                identifying potential escalations. </p>
+<p class="p">It's important to allow enough time to gather sufficient data before moving on to the
+                next step. Depending on the frequency of escalations in your account, this time can
+                vary. Typically, two weeks is a sufficient amount of time. </p>
+</div>
+</div>
+<div aria-labelledby="ariaid-title3" class="topic nested1" id="topic_ftg_44g_jzb">
+<h2 class="title topictitle2" id="ariaid-title3">Step 2: Consider known escalation paths and indicators</h2>
+<div class="body">
+<p class="p">The next step is to consider known escalation paths or indicators. These are patterns
+                or attributes that suggest a ticket might need to be escalated. </p>
+<p class="p">Two common indicators include: </p>
+<ul class="ul" id="topic_ftg_44g_jzb__ul_hrd_x4g_jzb">
+<li class="li">
+<strong class="ph b">Group transfers</strong>: This is when a ticket is transferred from one group to
+                    another. Frequent transfers of a specific subset of tickets could indicate a
+                    pattern where there is a complex issue that requires escalation. These could be
+                    tickets that are transferred from a frontline group to a specialist group, or
+                    from a support group to a group of team leads or managers. </li>
+<li class="li">
+<strong class="ph b">Tags and fields</strong>: Certain tags or fields in a ticket could signify an
+                    escalation. Perhaps you have a specific macro that applies a tag or tracks
+                    escalations in a designated ticket field.</li>
+</ul>
+</div>
+</div>
+<div aria-labelledby="ariaid-title4" class="topic nested1" id="topic_fh3_p4g_jzb">
+<h2 class="title topictitle2" id="ariaid-title4">Step 3: Build a report</h2>
+<div class="body">
+<p class="p">After identifying potential escalation indicators, the next step is to build a
+                report. This report should include: </p>
+<ul class="ul" id="topic_fh3_p4g_jzb__ul_bjh_z4g_jzb">
+<li class="li">
+<strong class="ph b">Metrics or attributes specific to the escalation(s)</strong>: These could be the
+                    old and new groups for transferred tickets, tickets with the applicable tag or
+                    field value identified in step 2 above, or something else. </li>
+<li class="li">
+<strong class="ph b">Topic/language/sentiment</strong>: Including these attributes in your report helps
+                    you to see whether intelligent triage insights can help you proactively identify
+                    potential escalations. Example insights you might find include: <ul class="ul" id="topic_fh3_p4g_jzb__ul_vdz_z4g_jzb">
+<li class="li">Tickets with a specific topic are frequently escalated if there has been
+                            more than a certain number of agent replies. </li>
+<li class="li">Negative sentiment tickets assigned to a collections group are likely to
+                            be escalated.</li>
+</ul>
+</li>
+</ul>
+<p class="p">Using reports in these situations can help you anticipate future escalations and take
+                proactive measures.</p>
+</div>
+<div aria-labelledby="ariaid-title5" class="topic nested2" id="topic_hlv_bpg_jzb">
+<h3 class="title topictitle3" id="ariaid-title5">Create a metric to track the escalation</h3>
+<div class="body">
+<p class="p">After observing escalations from frontline support agents to team leads or
+                    managers, you can configure a metric in Explore to track tickets taking this
+                    path. </p>
+<div class="p">For example, you can <a class="xref" href="https://support.zendesk.com/hc/en-us/articles/4408824243738#topic_g2g_hdb_hv" target="_blank">create a standard calculated metric</a>
+                    called <strong class="ph b">Manager escalations</strong> with a formula like the one provided below.
+                    Replace the placeholder values with each group’s ID. For help, see <a class="xref" href="https://support.zendesk.com/hc/en-us/articles/4408837673114" target="_blank">How can I retrieve the group ID in
+                        Support?</a><pre class="pre" id="topic_hlv_bpg_jzb__pre_epc_gpg_jzb">If([Changes - Field name]="group_id"
+AND IN([Changes - Previous value], 
+ARRAY(
+/* Tier 1 Group */ "XXXXXXX",
+/* Tier 2 Group */ "YYYYYYY"))
+
+AND IN([Changes - New value],
+ARRAY(
+/* Manager Group */
+"AAAAAAA",
+/*Team Lead Group */
+"BBBBBBB",)))
+
+THEN [Ticket ID]
+ENDIF</pre>
+</div>
+</div>
+</div>
+<div aria-labelledby="ariaid-title6" class="topic nested2" id="topic_psh_hpg_jzb">
+<h3 class="title topictitle3" id="ariaid-title6">Create a report to track tickets following this escalation path</h3>
+<div class="body">
+<ol class="ol" id="topic_psh_hpg_jzb__ol_pqj_jpg_jzb">
+<li class="li">In Explore, click the reports (<img class="image" id="topic_psh_hpg_jzb__image_vtb_mpg_jzb" src="https://zen-marketing-documentation.s3.amazonaws.com/docs/en/Explore_query_icon.png">) icon. </li>
+<li class="li">In the Reports library, click <strong class="ph b">New report</strong>. </li>
+<li class="li">On the <strong class="ph b">Select a dataset</strong> page, click <strong class="ph b">Support</strong> &gt; <strong class="ph b">Updates
+                            History</strong>, then click <strong class="ph b">Start report</strong>. The report builder opens. </li>
+<li class="li">In the <strong class="ph b">Metrics</strong> panel, click <strong class="ph b">Add</strong>. </li>
+<li class="li">From the list, select the metric you created above (in the example, this was
+                            <strong class="ph b">Manager escalations</strong>) and click <strong class="ph b">Apply</strong>. </li>
+<li class="li">In the <strong class="ph b">Rows</strong> panel, click <strong class="ph b">Add</strong>. </li>
+<li class="li">From the list, select the following attributes and click <strong class="ph b">Apply</strong>. These
+                        are just example attributes. You could use at least one of these values and
+                        their associated confidence levels, along with other known attributes in
+                        your account. <ul class="ul" id="topic_psh_hpg_jzb__ol_ds5_4pg_jzb">
+<li class="li">
+<strong class="ph b">Topic</strong>
+</li>
+<li class="li">
+<strong class="ph b">Language</strong>
+</li>
+<li class="li">
+<strong class="ph b">Sentiment</strong>
+</li>
+<li class="li">(Optional) <strong class="ph b">About</strong>, <strong class="ph b">Issue type</strong>, <strong class="ph b">Reason code</strong> (Or
+                                any common custom ticket field you might use to have your customers
+                                or agents track what the request is about. This value paired with
+                                the intelligent triage values can amplify the effectiveness of your
+                                report. See also <a class="xref" href="https://support.zendesk.com/hc/en-us/articles/5429030095258" target="_blank">Explore recipe: Comparing
+                                    intelligent triage topic classifications with a custom About
+                                    field</a>.) </li>
+</ul>
+</li>
+<li class="li">To filter your report to show only tickets where the Topic, Language, or
+                        Sentiment field was populated by intelligent triage:<ol class="ol" id="topic_psh_hpg_jzb__ol_s45_bn3_jzb" type="a">
+<li class="li">Click the <strong class="ph b">Topic</strong>, <strong class="ph b">Language</strong>, or <strong class="ph b">Sentiment</strong>
+                                attribute on the left. </li>
+<li class="li">Click the <strong class="ph b">Excluded</strong> tab. </li>
+<li class="li">Select <strong class="ph b">NULL</strong>. </li>
+<li class="li">Click <strong class="ph b">Apply</strong>. <div class="note tip" id="topic_psh_hpg_jzb__note_vcr_tpg_jzb">
+<span class="tiptitle">Tip:</span> As an
+                                    alternative to this step, you can create a standard calculated
+                                    attribute that acts as a filter to identify tickets enriched by
+                                    intelligent triage. The benefit to the calculated attribute is
+                                    that you can quickly reuse it in other reports, and it can find
+                                    tickets where a topic, language, or sentiment classification has
+                                    been made. For instructions, see <a class="xref" href="https://support.zendesk.com/hc/en-us/articles/4550620559258#h_01GNWSPEKSVQATW95TMP58DYHH" target="_blank">Creating an optional
+                                        filter</a>.</div>
+</li>
+</ol>
+</li>
+<li class="li">Click the default <strong class="ph b">Update - Date</strong> and select the time frame that’s most
+                        helpful to you. This could be the period of time since you enabled
+                        intelligent triage, made a specific workflow update, or an arbitrary time
+                        frame like the past 30 days.</li>
+</ol>
+</div>
+</div>
+</div>
+<div aria-labelledby="ariaid-title7" class="topic nested1" id="topic_ng1_q4g_jzb">
+<h2 class="title topictitle2" id="ariaid-title7">Step 4: Take action</h2>
+<div class="body">
+<p class="p">The final step in the intelligent triage escalation process is taking action based on
+                your findings. There are several possible paths to take, and multiple paths can be
+                applied depending on the situation: </p>
+<ul class="ul" id="topic_ng1_q4g_jzb__ul_nxl_5qg_jzb">
+<li class="li">
+<strong class="ph b">Automatically escalate the ticket</strong>: If you find a high percentage of
+                    tickets with a certain topic or subject matter, it might make sense to route the
+                    ticket to the appropriate agents right away. You can update your business rules
+                    or routing to incorporate the applicable values and add an internal note to
+                    indicate the reason for escalation. For more information about routing tickets
+                    using intelligent triage, see <a class="xref" href="https://support.zendesk.com/hc/en-us/articles/4973607684506" target="_blank">Choosing a routing method for automatically
+                        triaged tickets</a>. </li>
+<li class="li">
+<strong class="ph b">Add an internal note</strong>: Using the Internal note trigger action, you can
+                    warn agents about special handling requirements. You might decide to trigger
+                    this after a certain number of agent replies, and you could provide helpful
+                    agent resources, such as instructions, knowledge base articles, or other
+                    external links). See <a class="xref" href="https://support.zendesk.com/hc/en-us/articles/6191477770906#topic_kvx_rwg_xyb" target="_blank">Adding an internal note to a ticket using a
+                        trigger</a>. For example, you could create a trigger with the following
+                    conditions and actions: <ul class="ul" id="topic_ng1_q4g_jzb__ul_fmw_xqg_jzb">
+<li class="li">
+<strong class="ph b">Meet ALL of the following conditions</strong>: <ul class="ul" id="topic_ng1_q4g_jzb__ul_fjs_yqg_jzb">
+<li class="li">
+<strong class="ph b">Topic</strong> | <strong class="ph b">Is</strong> | <strong class="ph b">Software error</strong>
+</li>
+<li class="li">
+<strong class="ph b">Agent replies</strong> | <strong class="ph b">Is</strong> | <strong class="ph b">5</strong>
+</li>
+<li class="li">
+<strong class="ph b">Status</strong> | <strong class="ph b">Is</strong> | <strong class="ph b">Open</strong>
+</li>
+<li class="li">
+<strong class="ph b">Ticket tags</strong> | <strong class="ph b">Contains none of the following</strong> |
+                                        <strong class="ph b">agent_esc_notified</strong>
+</li>
+</ul>
+</li>
+<li class="li">
+<strong class="ph b">Actions</strong>: <ul class="ul" id="topic_ng1_q4g_jzb__ul_o35_zqg_jzb">
+<li class="li">
+<strong class="ph b">Add tags</strong> | <strong class="ph b">agent_esc_notified</strong>
+</li>
+<li class="li">
+<strong class="ph b">Internal note</strong> | Add a message to encourage your agent to
+                                    ask for help, suggest documentation that might help them, or
+                                    advise them they may need to escalate. This is a good time for
+                                    them to be retrospective and decide whether they’re stuck on the
+                                    current issue or have a plan of action that can continue until
+                                    the matter is resolved. </li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="li">
+<strong class="ph b">Add a Service Level Agreement (SLA)</strong>: If the issue is often urgent, a
+                    trigger can update the ticket’s priority to meet SLA requirements to be
+                    prioritized by the team. See <a class="xref" href="https://support.zendesk.com/hc/en-us/articles/4408829459866" target="_blank">Defining SLA policies</a>. </li>
+</ul>
+<p class="p">The automated and consistent categorization of tickets allows you to build
+                predictable workflows without having to manually handle and assign every ticket,
+                saving your agents time and improving customer satisfaction. </p>
+</div>
+</div>
+<script id="docs-schema-markup" type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "@id": "https://support.zendesk.com/hc/en-us/articles/6353620565530",
+  "url": "https://support.zendesk.com/hc/en-us/articles/6353620565530",
+  "headline": "Using intelligent triage to identify and act on ticket escalations",
+  "description": "You can use intelligent triage to identify potential ticket escalations by analyzing patterns such as group transfers and tags, then build reports to track these escalations and take appropriate actions based on the insights gathered.",
+  "articleSection": "Using Intelligent triage ticket predictions",
+  "datePublished": "2023-11-07T16:17:10+00:00",
+  "dateModified": "2026-06-10T21:43:59.797808+00:00",
+  "inLanguage": "en",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://support.zendesk.com/hc/en-us/articles/6353620565530"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Zendesk",
+    "@id": "https://www.zendesk.com"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zendesk",
+    "@id": "https://www.zendesk.com"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Zendesk Help",
+    "@id": "https://support.zendesk.com/hc/"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "name": "Zendesk",
+    "@id": "https://www.zendesk.com",
+    "softwareAddOn": {
+      "@type": "SoftwareApplication",
+      "name": "Support",
+      "@id": "https://support.zendesk.com/hc/en-us/sections/4405303717658"
+    }
+  }
+}</script>
+</body>
+</div>
+
+<script type='module'>
+  import { renderArticlePage } from 'articlePage';
+
+  // This is used to set initial vote state for articles, 
+  // to be removed when we can fetch this from the API
+  let voteUp = '';
+  let voteDown = '';
+  
+  
+    voteUp = `<button type="button" class="" data-auth-action="signin" aria-label="This article was helpful" aria-pressed="false">Yes</button>`;
+    voteDown = `<button type="button" class="" data-auth-action="signin" aria-label="This article was not helpful" aria-pressed="false">No</button>`;
+  
+
+  const container = document.getElementById("articlePage");
+
+  const props = {
+    algoliaSettings: {
+      "algolia_default_index": "Z2",
+      "algolia_app_id": "ZD5R2FFMZS",
+      "algolia_token_url": "https://judivnfptk.execute-api.us-west-2.amazonaws.com/prod/token",
+    },
+    article: {"id":6353620565530,"url":"/hc/en-us/articles/6353620565530-Using-intelligent-triage-to-identify-and-act-on-ticket-escalations","title":"Using intelligent triage to identify and act on ticket escalations","locale":"en-us","promoted":false,"internal":false,"updated_at":"2026-10-19T20:56:32Z","created_at":"2023-11-07T16:17:10Z","vote_sum":0,"vote_count":0,"upvote_count":0,"comment_count":1,"comments_disabled":false,"follower_count":5,"edited_at":"2026-06-10T21:44:00Z","user_vote":null,"path_steps":[{"url":"https://support.zendesk.com/hc/en-us/categories/6191910393754-Product-guides","name":"Product guides","target":"_self","current_page":false},{"url":"#","name":"...","target":"_self","current_page":false},{"url":"https://support.zendesk.com/hc/en-us/sections/5392381126682-Ticket-automation-with-Copilot-AI","name":"Ticket automation with Copilot AI","target":"_self","current_page":false},{"url":"https://support.zendesk.com/hc/en-us/sections/10264281202074-Using-intelligent-triage-ticket-classifications","name":"Using intelligent triage ticket classifications","target":"_self","current_page":false}],"labels":[{"identifier":"mt"},{"identifier":"role_admin"}],"author":{"name":"Jake Bantz","url":null,"agent":true,"avatar_url":"https://support.zendesk.com/system/photos/9772695795866/247255529766_0aa6d54af956edb4ec4c_512__1_.jpg","signed_in":false,"id":1263082168649,"role":"anonymous","organizations":[],"badges":[{"id":"01FJA7WXDXZ88AKS5HEVXM5KN9","name":"Zendesk Product Manager","description":"","category_slug":"titles","icon_url":null,"assigned_at":"2022-09-23T18:36:51Z"}]},"content_tags":[],"body":"\u003cbody\u003e\n\u003cp id=\"docs-hc-snippet\" style=\"display: none;\"\u003eTicket escalations can take many forms. A customer interaction might need to be raised to a manager, or perhaps a ticket needs to be sent to an agent with special expertise.\u003c/p\u003e\n\u003cdiv class=\"article-banners\"\u003e\n\u003cdiv id=\"docs-wmp-link\"\u003e\n\u003ca href=\"/hc/en-us/articles/5411234991258-plan\" rel=\"noopener\" target=\"_blank\"\u003eWhat's my plan?\u003c/a\u003e\n\u003c/div\u003e\n\n\n\u003cdiv class=\"article-banner\" id=\"addon_copilot\"\u003e\n\u003ctable\u003e\n\u003ctbody\u003e\n\u003ctr\u003e\n\u003ctd\u003e\n\u003cstrong\u003eAdd-on\u003c/strong\u003e\n\u003c/td\u003e\n\u003ctd\u003eCopilot\u003c/td\u003e\n\u003c/tr\u003e\n\u003c/tbody\u003e\n\u003c/table\u003e\n\u003c/div\u003e\n\n\u003c/div\u003e\n\n\u003cdiv class=\"body\"\u003e\n\n\u003cp class=\"p\"\u003eTicket escalations can take many forms. A customer interaction might need to be raised to\n            a manager, or perhaps a ticket needs to be sent to an agent with special expertise. \u003c/p\u003e\n\u003cp class=\"p\"\u003eUsing intelligent triage, you can design workflows to help identify potential escalation\n            situations and act accordingly. This article provides some examples of how to put this\n            into practice. \u003c/p\u003e\n\u003cp class=\"p\"\u003eA well-designed escalation process can improve resolution times, get customers the help\n            they need faster, or just get the right eyes on an emergent situation. This improves the\n            customer experience, enhances their loyalty, and potentially increases the value of\n            their relationship. \u003c/p\u003e\n\u003cp class=\"p\"\u003eThis article contains the following topics:\u003c/p\u003e\n\u003cul class=\"ul\" id=\"zug_automated_triage_escalations__ul_i4v_q4g_jzb\"\u003e\n\u003cli class=\"li\"\u003e\u003ca class=\"xref\" href=\"#topic_hr2_n4g_jzb\"\u003eStep 1: Turn on intelligent triage and wait for data\u003c/a\u003e\u003c/li\u003e\n\u003cli class=\"li\"\u003e\u003ca class=\"xref\" href=\"#topic_ftg_44g_jzb\"\u003eStep 2: Consider known escalation paths and indicators\u003c/a\u003e\u003c/li\u003e\n\u003cli class=\"li\"\u003e\u003ca class=\"xref\" href=\"#topic_fh3_p4g_jzb\"\u003eStep 3: Build a report\u003c/a\u003e\u003c/li\u003e\n\u003cli class=\"li\"\u003e\u003ca class=\"xref\" href=\"#topic_ng1_q4g_jzb\"\u003eStep 4: Take action\u003c/a\u003e\u003c/li\u003e\n\u003c/ul\u003e\n\u003cdiv class=\"p\"\u003e\n\u003cdiv class=\"note note\" id=\"zug_automated_triage_escalations__note_yq1_ynv_lbc\"\u003e\n\u003cspan class=\"notetitle\"\u003eNote:\u003c/span\u003e When creating reports in Explore, intelligent triage values\n                are available only in English. However, intelligent triage is capable of classifying\n                content in the languages listed \u003ca class=\"xref\" href=\"https://support.zendesk.com/hc/en-us/articles/4408821324826#h_01GYJ1PBVKD26QN3E8JNS3X3TX\" target=\"_blank\"\u003ehere\u003c/a\u003e.\u003c/div\u003e\n\u003c/div\u003e\n\u003c/div\u003e\n\u003cdiv aria-labelledby=\"ariaid-title2\" class=\"topic nested1\" id=\"topic_hr2_n4g_jzb\"\u003e\n\u003ch2 class=\"title topictitle2\" id=\"ariaid-title2\"\u003eStep 1: Turn on intelligent triage and wait for data\u003c/h2\u003e\n\u003cdiv class=\"body\"\u003e\n\u003cp class=\"p\"\u003eThe first step in this process is \u003ca class=\"xref\" href=\"https://support.zendesk.com/hc/en-us/articles/4550640560538#topic_gpp_p4g_htb\" target=\"_blank\"\u003eturning on intelligent triage\u003c/a\u003e. After it’s\n                turned on, it will start classifying tickets by customer topic, language, and\n                sentiment on your selected channels. These classifications are the foundation for\n                identifying potential escalations. \u003c/p\u003e\n\u003cp class=\"p\"\u003eIt's important to allow enough time to gather sufficient data before moving on to the\n                next step. Depending on the frequency of escalations in your account, this time can\n                vary. Typically, two weeks is a sufficient amount of time. \u003c/p\u003e\n\u003c/div\u003e\n\u003c/div\u003e\n\u003cdiv aria-labelledby=\"ariaid-title3\" class=\"topic nested1\" id=\"topic_ftg_44g_jzb\"\u003e\n\u003ch2 class=\"title topictitle2\" id=\"ariaid-title3\"\u003eStep 2: Consider known escalation paths and indicators\u003c/h2\u003e\n\u003cdiv class=\"body\"\u003e\n\u003cp class=\"p\"\u003eThe next step is to consider known escalation paths or indicators. These are patterns\n                or attributes that suggest a ticket might need to be escalated. \u003c/p\u003e\n\u003cp class=\"p\"\u003eTwo common indicators include: \u003c/p\u003e\n\u003cul class=\"ul\" id=\"topic_ftg_44g_jzb__ul_hrd_x4g_jzb\"\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eGroup transfers\u003c/strong\u003e: This is when a ticket is transferred from one group to\n                    another. Frequent transfers of a specific subset of tickets could indicate a\n                    pattern where there is a complex issue that requires escalation. These could be\n                    tickets that are transferred from a frontline group to a specialist group, or\n                    from a support group to a group of team leads or managers. \u003c/li\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eTags and fields\u003c/strong\u003e: Certain tags or fields in a ticket could signify an\n                    escalation. Perhaps you have a specific macro that applies a tag or tracks\n                    escalations in a designated ticket field.\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/div\u003e\n\u003c/div\u003e\n\u003cdiv aria-labelledby=\"ariaid-title4\" class=\"topic nested1\" id=\"topic_fh3_p4g_jzb\"\u003e\n\u003ch2 class=\"title topictitle2\" id=\"ariaid-title4\"\u003eStep 3: Build a report\u003c/h2\u003e\n\u003cdiv class=\"body\"\u003e\n\u003cp class=\"p\"\u003eAfter identifying potential escalation indicators, the next step is to build a\n                report. This report should include: \u003c/p\u003e\n\u003cul class=\"ul\" id=\"topic_fh3_p4g_jzb__ul_bjh_z4g_jzb\"\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eMetrics or attributes specific to the escalation(s)\u003c/strong\u003e: These could be the\n                    old and new groups for transferred tickets, tickets with the applicable tag or\n                    field value identified in step 2 above, or something else. \u003c/li\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eTopic/language/sentiment\u003c/strong\u003e: Including these attributes in your report helps\n                    you to see whether intelligent triage insights can help you proactively identify\n                    potential escalations. Example insights you might find include: \u003cul class=\"ul\" id=\"topic_fh3_p4g_jzb__ul_vdz_z4g_jzb\"\u003e\n\u003cli class=\"li\"\u003eTickets with a specific topic are frequently escalated if there has been\n                            more than a certain number of agent replies. \u003c/li\u003e\n\u003cli class=\"li\"\u003eNegative sentiment tickets assigned to a collections group are likely to\n                            be escalated.\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003c/ul\u003e\n\u003cp class=\"p\"\u003eUsing reports in these situations can help you anticipate future escalations and take\n                proactive measures.\u003c/p\u003e\n\u003c/div\u003e\n\u003cdiv aria-labelledby=\"ariaid-title5\" class=\"topic nested2\" id=\"topic_hlv_bpg_jzb\"\u003e\n\u003ch3 class=\"title topictitle3\" id=\"ariaid-title5\"\u003eCreate a metric to track the escalation\u003c/h3\u003e\n\u003cdiv class=\"body\"\u003e\n\u003cp class=\"p\"\u003eAfter observing escalations from frontline support agents to team leads or\n                    managers, you can configure a metric in Explore to track tickets taking this\n                    path. \u003c/p\u003e\n\u003cdiv class=\"p\"\u003eFor example, you can \u003ca class=\"xref\" href=\"https://support.zendesk.com/hc/en-us/articles/4408824243738#topic_g2g_hdb_hv\" target=\"_blank\"\u003ecreate a standard calculated metric\u003c/a\u003e\n                    called \u003cstrong class=\"ph b\"\u003eManager escalations\u003c/strong\u003e with a formula like the one provided below.\n                    Replace the placeholder values with each group’s ID. For help, see \u003ca class=\"xref\" href=\"https://support.zendesk.com/hc/en-us/articles/4408837673114\" target=\"_blank\"\u003eHow can I retrieve the group ID in\n                        Support?\u003c/a\u003e\u003cpre class=\"pre\" id=\"topic_hlv_bpg_jzb__pre_epc_gpg_jzb\"\u003eIf([Changes - Field name]=\"group_id\"\nAND IN([Changes - Previous value], \nARRAY(\n/* Tier 1 Group */ \"XXXXXXX\",\n/* Tier 2 Group */ \"YYYYYYY\"))\n\nAND IN([Changes - New value],\nARRAY(\n/* Manager Group */\n\"AAAAAAA\",\n/*Team Lead Group */\n\"BBBBBBB\",)))\n\nTHEN [Ticket ID]\nENDIF\u003c/pre\u003e\n\u003c/div\u003e\n\u003c/div\u003e\n\u003c/div\u003e\n\u003cdiv aria-labelledby=\"ariaid-title6\" class=\"topic nested2\" id=\"topic_psh_hpg_jzb\"\u003e\n\u003ch3 class=\"title topictitle3\" id=\"ariaid-title6\"\u003eCreate a report to track tickets following this escalation path\u003c/h3\u003e\n\u003cdiv class=\"body\"\u003e\n\u003col class=\"ol\" id=\"topic_psh_hpg_jzb__ol_pqj_jpg_jzb\"\u003e\n\u003cli class=\"li\"\u003eIn Explore, click the reports (\u003cimg class=\"image\" id=\"topic_psh_hpg_jzb__image_vtb_mpg_jzb\" src=\"https://zen-marketing-documentation.s3.amazonaws.com/docs/en/Explore_query_icon.png\"\u003e) icon. \u003c/li\u003e\n\u003cli class=\"li\"\u003eIn the Reports library, click \u003cstrong class=\"ph b\"\u003eNew report\u003c/strong\u003e. \u003c/li\u003e\n\u003cli class=\"li\"\u003eOn the \u003cstrong class=\"ph b\"\u003eSelect a dataset\u003c/strong\u003e page, click \u003cstrong class=\"ph b\"\u003eSupport\u003c/strong\u003e \u0026gt; \u003cstrong class=\"ph b\"\u003eUpdates\n                            History\u003c/strong\u003e, then click \u003cstrong class=\"ph b\"\u003eStart report\u003c/strong\u003e. The report builder opens. \u003c/li\u003e\n\u003cli class=\"li\"\u003eIn the \u003cstrong class=\"ph b\"\u003eMetrics\u003c/strong\u003e panel, click \u003cstrong class=\"ph b\"\u003eAdd\u003c/strong\u003e. \u003c/li\u003e\n\u003cli class=\"li\"\u003eFrom the list, select the metric you created above (in the example, this was\n                            \u003cstrong class=\"ph b\"\u003eManager escalations\u003c/strong\u003e) and click \u003cstrong class=\"ph b\"\u003eApply\u003c/strong\u003e. \u003c/li\u003e\n\u003cli class=\"li\"\u003eIn the \u003cstrong class=\"ph b\"\u003eRows\u003c/strong\u003e panel, click \u003cstrong class=\"ph b\"\u003eAdd\u003c/strong\u003e. \u003c/li\u003e\n\u003cli class=\"li\"\u003eFrom the list, select the following attributes and click \u003cstrong class=\"ph b\"\u003eApply\u003c/strong\u003e. These\n                        are just example attributes. You could use at least one of these values and\n                        their associated confidence levels, along with other known attributes in\n                        your account. \u003cul class=\"ul\" id=\"topic_psh_hpg_jzb__ol_ds5_4pg_jzb\"\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eTopic\u003c/strong\u003e\n\u003c/li\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eLanguage\u003c/strong\u003e\n\u003c/li\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eSentiment\u003c/strong\u003e\n\u003c/li\u003e\n\u003cli class=\"li\"\u003e(Optional) \u003cstrong class=\"ph b\"\u003eAbout\u003c/strong\u003e, \u003cstrong class=\"ph b\"\u003eIssue type\u003c/strong\u003e, \u003cstrong class=\"ph b\"\u003eReason code\u003c/strong\u003e (Or\n                                any common custom ticket field you might use to have your customers\n                                or agents track what the request is about. This value paired with\n                                the intelligent triage values can amplify the effectiveness of your\n                                report. See also \u003ca class=\"xref\" href=\"https://support.zendesk.com/hc/en-us/articles/5429030095258\" target=\"_blank\"\u003eExplore recipe: Comparing\n                                    intelligent triage topic classifications with a custom About\n                                    field\u003c/a\u003e.) \u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli class=\"li\"\u003eTo filter your report to show only tickets where the Topic, Language, or\n                        Sentiment field was populated by intelligent triage:\u003col class=\"ol\" id=\"topic_psh_hpg_jzb__ol_s45_bn3_jzb\" type=\"a\"\u003e\n\u003cli class=\"li\"\u003eClick the \u003cstrong class=\"ph b\"\u003eTopic\u003c/strong\u003e, \u003cstrong class=\"ph b\"\u003eLanguage\u003c/strong\u003e, or \u003cstrong class=\"ph b\"\u003eSentiment\u003c/strong\u003e\n                                attribute on the left. \u003c/li\u003e\n\u003cli class=\"li\"\u003eClick the \u003cstrong class=\"ph b\"\u003eExcluded\u003c/strong\u003e tab. \u003c/li\u003e\n\u003cli class=\"li\"\u003eSelect \u003cstrong class=\"ph b\"\u003eNULL\u003c/strong\u003e. \u003c/li\u003e\n\u003cli class=\"li\"\u003eClick \u003cstrong class=\"ph b\"\u003eApply\u003c/strong\u003e. \u003cdiv class=\"note tip\" id=\"topic_psh_hpg_jzb__note_vcr_tpg_jzb\"\u003e\n\u003cspan class=\"tiptitle\"\u003eTip:\u003c/span\u003e As an\n                                    alternative to this step, you can create a standard calculated\n                                    attribute that acts as a filter to identify tickets enriched by\n                                    intelligent triage. The benefit to the calculated attribute is\n                                    that you can quickly reuse it in other reports, and it can find\n                                    tickets where a topic, language, or sentiment classification has\n                                    been made. For instructions, see \u003ca class=\"xref\" href=\"https://support.zendesk.com/hc/en-us/articles/4550620559258#h_01GNWSPEKSVQATW95TMP58DYHH\" target=\"_blank\"\u003eCreating an optional\n                                        filter\u003c/a\u003e.\u003c/div\u003e\n\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/li\u003e\n\u003cli class=\"li\"\u003eClick the default \u003cstrong class=\"ph b\"\u003eUpdate - Date\u003c/strong\u003e and select the time frame that’s most\n                        helpful to you. This could be the period of time since you enabled\n                        intelligent triage, made a specific workflow update, or an arbitrary time\n                        frame like the past 30 days.\u003c/li\u003e\n\u003c/ol\u003e\n\u003c/div\u003e\n\u003c/div\u003e\n\u003c/div\u003e\n\u003cdiv aria-labelledby=\"ariaid-title7\" class=\"topic nested1\" id=\"topic_ng1_q4g_jzb\"\u003e\n\u003ch2 class=\"title topictitle2\" id=\"ariaid-title7\"\u003eStep 4: Take action\u003c/h2\u003e\n\u003cdiv class=\"body\"\u003e\n\u003cp class=\"p\"\u003eThe final step in the intelligent triage escalation process is taking action based on\n                your findings. There are several possible paths to take, and multiple paths can be\n                applied depending on the situation: \u003c/p\u003e\n\u003cul class=\"ul\" id=\"topic_ng1_q4g_jzb__ul_nxl_5qg_jzb\"\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eAutomatically escalate the ticket\u003c/strong\u003e: If you find a high percentage of\n                    tickets with a certain topic or subject matter, it might make sense to route the\n                    ticket to the appropriate agents right away. You can update your business rules\n                    or routing to incorporate the applicable values and add an internal note to\n                    indicate the reason for escalation. For more information about routing tickets\n                    using intelligent triage, see \u003ca class=\"xref\" href=\"https://support.zendesk.com/hc/en-us/articles/4973607684506\" target=\"_blank\"\u003eChoosing a routing method for automatically\n                        triaged tickets\u003c/a\u003e. \u003c/li\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eAdd an internal note\u003c/strong\u003e: Using the Internal note trigger action, you can\n                    warn agents about special handling requirements. You might decide to trigger\n                    this after a certain number of agent replies, and you could provide helpful\n                    agent resources, such as instructions, knowledge base articles, or other\n                    external links). See \u003ca class=\"xref\" href=\"https://support.zendesk.com/hc/en-us/articles/6191477770906#topic_kvx_rwg_xyb\" target=\"_blank\"\u003eAdding an internal note to a ticket using a\n                        trigger\u003c/a\u003e. For example, you could create a trigger with the following\n                    conditions and actions: \u003cul class=\"ul\" id=\"topic_ng1_q4g_jzb__ul_fmw_xqg_jzb\"\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eMeet ALL of the following conditions\u003c/strong\u003e: \u003cul class=\"ul\" id=\"topic_ng1_q4g_jzb__ul_fjs_yqg_jzb\"\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eTopic\u003c/strong\u003e | \u003cstrong class=\"ph b\"\u003eIs\u003c/strong\u003e | \u003cstrong class=\"ph b\"\u003eSoftware error\u003c/strong\u003e\n\u003c/li\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eAgent replies\u003c/strong\u003e | \u003cstrong class=\"ph b\"\u003eIs\u003c/strong\u003e | \u003cstrong class=\"ph b\"\u003e5\u003c/strong\u003e\n\u003c/li\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eStatus\u003c/strong\u003e | \u003cstrong class=\"ph b\"\u003eIs\u003c/strong\u003e | \u003cstrong class=\"ph b\"\u003eOpen\u003c/strong\u003e\n\u003c/li\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eTicket tags\u003c/strong\u003e | \u003cstrong class=\"ph b\"\u003eContains none of the following\u003c/strong\u003e |\n                                        \u003cstrong class=\"ph b\"\u003eagent_esc_notified\u003c/strong\u003e\n\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eActions\u003c/strong\u003e: \u003cul class=\"ul\" id=\"topic_ng1_q4g_jzb__ul_o35_zqg_jzb\"\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eAdd tags\u003c/strong\u003e | \u003cstrong class=\"ph b\"\u003eagent_esc_notified\u003c/strong\u003e\n\u003c/li\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eInternal note\u003c/strong\u003e | Add a message to encourage your agent to\n                                    ask for help, suggest documentation that might help them, or\n                                    advise them they may need to escalate. This is a good time for\n                                    them to be retrospective and decide whether they’re stuck on the\n                                    current issue or have a plan of action that can continue until\n                                    the matter is resolved. \u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003c/ul\u003e\n\u003c/li\u003e\n\u003cli class=\"li\"\u003e\n\u003cstrong class=\"ph b\"\u003eAdd a Service Level Agreement (SLA)\u003c/strong\u003e: If the issue is often urgent, a\n                    trigger can update the ticket’s priority to meet SLA requirements to be\n                    prioritized by the team. See \u003ca class=\"xref\" href=\"https://support.zendesk.com/hc/en-us/articles/4408829459866\" target=\"_blank\"\u003eDefining SLA policies\u003c/a\u003e. \u003c/li\u003e\n\u003c/ul\u003e\n\u003cp class=\"p\"\u003eThe automated and consistent categorization of tickets allows you to build\n                predictable workflows without having to manually handle and assign every ticket,\n                saving your agents time and improving customer satisfaction. \u003c/p\u003e\n\u003c/div\u003e\n\u003c/div\u003e\n\u003cscript id=\"docs-schema-markup\" type=\"application/ld+json\"\u003e{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"TechArticle\",\n  \"@id\": \"https://support.zendesk.com/hc/en-us/articles/6353620565530\",\n  \"url\": \"https://support.zendesk.com/hc/en-us/articles/6353620565530\",\n  \"headline\": \"Using intelligent triage to identify and act on ticket escalations\",\n  \"description\": \"You can use intelligent triage to identify potential ticket escalations by analyzing patterns such as group transfers and tags, then build reports to track these escalations and take appropriate actions based on the insights gathered.\",\n  \"articleSection\": \"Using Intelligent triage ticket predictions\",\n  \"datePublished\": \"2023-11-07T16:17:10+00:00\",\n  \"dateModified\": \"2026-06-10T21:43:59.797808+00:00\",\n  \"inLanguage\": \"en\",\n  \"mainEntityOfPage\": {\n    \"@type\": \"WebPage\",\n    \"@id\": \"https://support.zendesk.com/hc/en-us/articles/6353620565530\"\n  },\n  \"author\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Zendesk\",\n    \"@id\": \"https://www.zendesk.com\"\n  },\n  \"publisher\": {\n    \"@type\": \"Organization\",\n    \"name\": \"Zendesk\",\n    \"@id\": \"https://www.zendesk.com\"\n  },\n  \"isPartOf\": {\n    \"@type\": \"WebSite\",\n    \"name\": \"Zendesk Help\",\n    \"@id\": \"https://support.zendesk.com/hc/\"\n  },\n  \"about\": {\n    \"@type\": \"SoftwareApplication\",\n    \"name\": \"Zendesk\",\n    \"@id\": \"https://www.zendesk.com\",\n    \"softwareAddOn\": {\n      \"@type\": \"SoftwareApplication\",\n      \"name\": \"Support\",\n      \"@id\": \"https://support.zendesk.com/hc/en-us/sections/4405303717658\"\n    }\n  }\n}\u003c/script\u003e\n\u003c/body\u003e"},
+    attachments: [],
+    brandId: 360002256920,
+    breadcrumbs: `<nav aria-label="Breadcrumb">
+  <ol class="breadcrumbs">
+    
+      <li>
+        
+          <a href="/hc/en-us">Zendesk help</a>
+        
+      </li>
+    
+      <li>
+        
+          <a href="/hc/en-us/categories/6191910393754-Product-guides">Product guides</a>
+        
+      </li>
+    
+      <li>
+        
+          <a href="/hc/en-us/sections/4405303717658-Using-Support">Using Support</a>
+        
+      </li>
+    
+      <li>
+        
+          <a href="/hc/en-us/sections/5392381126682-Ticket-automation-with-Copilot-AI">Ticket automation with Copilot AI</a>
+        
+      </li>
+    
+      <li>
+        
+          <a href="/hc/en-us/sections/10264281202074-Using-intelligent-triage-ticket-classifications">Using intelligent triage ticket classifications</a>
+        
+      </li>
+    
+  </ol>
+</nav>
+`,
+    darkModeSetting: false,
+    hasAtMentions: true,
+    localeSetting: "en-us",
+    personalizedAccountExperienceUrl: "https://judivnfptk.execute-api.us-west-2.amazonaws.com/prod/fetch_personalized_account_experience",
+    relatedArticles: `
+  <section class="related-articles">
+    
+      <h2 class="related-articles-title">Related articles</h2>
+    
+    <ul>
+      
+        <li>
+          <a href="/hc/en-us/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCJppUIcjBDoYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCBr%2BS1HHBToLbG9jYWxlSSIKZW4tdXMGOgZFVDoIdXJsSSJfL2hjL2VuLXVzL2FydGljbGVzLzQ1NTA2NDA1NjA1MzgtQXV0b21hdGljYWxseS1jbGFzc2lmeWluZy10aWNrZXRzLXdpdGgtaW50ZWxsaWdlbnQtdHJpYWdlBjsIVDoJcmFua2kG--74352cb85d3a0b1c3c23b048a558dc733e012b7a" rel="nofollow">Automatically classifying tickets with intelligent triage</a>
+        </li>
+      
+        <li>
+          <a href="/hc/en-us/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCJoC9WG6BToYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCBr%2BS1HHBToLbG9jYWxlSSIKZW4tdXMGOgZFVDoIdXJsSSJpL2hjL2VuLXVzL2FydGljbGVzLzYyOTgwNjU1MDI4NzQtQ29uZmlndXJpbmctaG93LWFnZW50cy1jYW4tc2VlLWFuZC11cGRhdGUtaW50ZWxsaWdlbnQtdHJpYWdlLWZpZWxkcwY7CFQ6CXJhbmtpBw%3D%3D--e57ef3194f083c17007ce879c1aab40172fbb3cb" rel="nofollow">Configuring how agents can see and update intelligent triage fields</a>
+        </li>
+      
+        <li>
+          <a href="/hc/en-us/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCJpK1ZChBToYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCBr%2BS1HHBToLbG9jYWxlSSIKZW4tdXMGOgZFVDoIdXJsSSJnL2hjL2VuLXVzL2FydGljbGVzLzYxOTE0Nzc3NzA5MDYtQXV0b21hdGljYWxseS1hZGRpbmctY29tbWVudHMtYW5kLW5vdGVzLXRvLXRpY2tldHMtdXNpbmctdHJpZ2dlcnMGOwhUOglyYW5raQg%3D--1b46500ef4114b772feb178a9cc4ca6d10f9fb06" rel="nofollow">Automatically adding comments and notes to tickets using triggers</a>
+        </li>
+      
+        <li>
+          <a href="/hc/en-us/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCJpu5Um%2FBjoYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCBr%2BS1HHBToLbG9jYWxlSSIKZW4tdXMGOgZFVDoIdXJsSSJeL2hjL2VuLXVzL2FydGljbGVzLzc0MTg2NDgyOTMwMTgtRXZhbHVhdGluZy10aGUtcGVyZm9ybWFuY2Utb2YtQUktYWdlbnRzLXVzaW5nLVplbmRlc2stUUEGOwhUOglyYW5raQk%3D--bc9270a02e5807fe4e4b1340ecad9a11a2783396" rel="nofollow">Evaluating the performance of AI agents using Zendesk QA</a>
+        </li>
+      
+        <li>
+          <a href="/hc/en-us/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCBq7yQBoBjoYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCBr%2BS1HHBToLbG9jYWxlSSIKZW4tdXMGOgZFVDoIdXJsSSJGL2hjL2VuLXVzL2FydGljbGVzLzcwNDM3NTk1ODYwNzQtVW5kZXJzdGFuZGluZy1zcG90bGlnaHQtaW5zaWdodHMGOwhUOglyYW5raQo%3D--7394db5688eaaaad61b8548c555c6109dfb7f891" rel="nofollow">Understanding spotlight insights</a>
+        </li>
+      
+    </ul>
+  </section>
+
+`,
+    share: `
+  <ul class="share">
+    <li>
+      <a href="https://www.facebook.com/share.php?title=Using+intelligent+triage+to+identify+and+act+on+ticket+escalations&u=https%3A%2F%2Fsupport.zendesk.com%2Fhc%2Fen-us%2Farticles%2F6353620565530-Using-intelligent-triage-to-identify-and-act-on-ticket-escalations" class="share-facebook" aria-label="Facebook">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" aria-label="Share this page on Facebook">
+          <path fill="currentColor" d="M6 0a6 6 0 01.813 11.945V7.63h1.552l.244-1.585H6.812v-.867c0-.658.214-1.242.827-1.242h.985V2.55c-.173-.024-.538-.075-1.23-.075-1.444 0-2.29.767-2.29 2.513v1.055H3.618v1.585h1.484v4.304A6.001 6.001 0 016 0z"/>
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://twitter.com/share?lang=en&text=Using+intelligent+triage+to+identify+and+act+on+ticket+escalations&url=https%3A%2F%2Fsupport.zendesk.com%2Fhc%2Fen-us%2Farticles%2F6353620565530-Using-intelligent-triage-to-identify-and-act-on-ticket-escalations" class="share-twitter" aria-label="X Corp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" aria-label="Share this page on X Corp">
+          <path fill="currentColor" d="M.0763914 0 3.60864 0 6.75369 4.49755 10.5303 0 11.6586 0 7.18498 5.11431 12 12 8.46775 12 5.18346 7.30333 1.12825 12 0 12 4.7531 6.6879z"/>
+        </svg>
+      </a>
+    </li>
+    <li>
+      <a href="https://www.linkedin.com/shareArticle?mini=true&source=Zendesk+Support&title=Using+intelligent+triage+to+identify+and+act+on+ticket+escalations&url=https%3A%2F%2Fsupport.zendesk.com%2Fhc%2Fen-us%2Farticles%2F6353620565530-Using-intelligent-triage-to-identify-and-act-on-ticket-escalations" class="share-linkedin" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" focusable="false" viewBox="0 0 12 12" aria-label="Share this page on LinkedIn">
+          <path fill="currentColor" d="M10.8 0A1.2 1.2 0 0112 1.2v9.6a1.2 1.2 0 01-1.2 1.2H1.2A1.2 1.2 0 010 10.8V1.2A1.2 1.2 0 011.2 0h9.6zM8.09 4.356a1.87 1.87 0 00-1.598.792l-.085.133h-.024v-.783H4.676v5.727h1.778V7.392c0-.747.142-1.47 1.068-1.47.913 0 .925.854.925 1.518v2.785h1.778V7.084l-.005-.325c-.05-1.38-.456-2.403-2.13-2.403zm-4.531.142h-1.78v5.727h1.78V4.498zm-.89-2.846a1.032 1.032 0 100 2.064 1.032 1.032 0 000-2.064z"/>
+        </svg>
+      </a>
+    </li>
+  </ul>
+
+`,
+    signedIn: false,
+    subscribe: `<div data-helper="subscribe" data-json="{&quot;item&quot;:&quot;article&quot;,&quot;url&quot;:&quot;/hc/en-us/articles/6353620565530-Using-intelligent-triage-to-identify-and-act-on-ticket-escalations/subscription.json&quot;,&quot;follow_label&quot;:&quot;Follow&quot;,&quot;unfollow_label&quot;:&quot;Unfollow&quot;,&quot;following_label&quot;:&quot;Following&quot;,&quot;can_subscribe&quot;:true,&quot;is_subscribed&quot;:false}"></div>`,
+    user_avatar: "\u003cimg alt=\"\" data-user-avatar=\"true\" src=\"https://assets.zendesk.com/hc/assets/default_avatar.png\" /\u003e",
+    userOrgsUrl: "https://judivnfptk.execute-api.us-west-2.amazonaws.com/prod/fetch_orgs",
+    userRole: null,
+    voteDown,
+    voteUp,
+  }
+
+  renderArticlePage(props, container);
+</script>
+
+  </main>
+
+  <div id='footer'></div>
+
+<script type='module'>
+  import { renderFooter } from "footer"; 
+
+  const localeSetting = "en-us";
+  const signedIn = false;
+  const poweredByZendesk = document.querySelector(".powered-by-zendesk");
+  const settings = {
+    "getting_started_url": "/categories/6191839589274",
+    "help_and_faqs_url": "/categories/6191861453978",
+    "zendesk_updates_url": "/categories/4405298749210",
+    "product_guides_url": "/categories/6191910393754",
+    "find_tips_tutorials_url": "/categories/6191850876058",
+    "agent_guide_url": "/categories/5021364328218",
+    "policies_programs_url": "/categories/4405298748826",
+  };
+  const container = document.getElementById("footer");
+  const props = { localeSetting, signedIn, settings, poweredByZendesk };
+  renderFooter(props, container);
+</script>
+
+
+    <div class="powered-by-zendesk">
+  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" focusable="false" viewBox="0 0 26 26">
+    <path d="M12 8.2v14.5H0zM12 3c0 3.3-2.7 6-6 6S0 6.3 0 3h12zm2 19.7c0-3.3 2.7-6 6-6s6 2.7 6 6H14zm0-5.2V3h12z" />
+  </svg>
+
+  <a target="_blank" rel="nofollow" href="https://www.zendesk.com/service/help-center/?utm_source=helpcenter&utm_medium=poweredbyzendesk&utm_campaign=text&utm_content=Zendesk+Support">Powered by Zendesk</a>
+</div>
+
+
+  <!-- / -->
+
+  
+  <script src="//static.zdassets.com/hc/assets/en-us.802b7fa6e39f05f44421.js"></script>
+  
+
+  <script type="text/javascript">
+  /*
+
+    Greetings sourcecode lurker!
+
+    This is for internal Zendesk and legacy usage,
+    we don't support or guarantee any of these values
+    so please don't build stuff on top of them.
+
+  */
+
+  HelpCenter = {};
+  HelpCenter.account = {"subdomain":"support","environment":"production","name":"Zendesk Support"};
+  HelpCenter.user = {"identifier":"da39a3ee5e6b4b0d3255bfef95601890afd80709","email":null,"name":"","role":"anonymous","avatar_url":"https://assets.zendesk.com/hc/assets/default_avatar.png","is_admin":false,"external_id":null,"organizations":[],"groups":[]};
+  HelpCenter.internal = {"asset_url":"//static.zdassets.com/hc/assets/","web_widget_asset_composer_url":"https://static.zdassets.com/ekr/snippet.js","current_session":{"locale":"en-us","csrf_token":null,"shared_csrf_token":null},"usage_tracking":{"event":"article_viewed","data":"BAh7CDoLbG9jYWxlSSIKZW4tdXMGOgZFVDoPYXJ0aWNsZV9pZGwrCBr+S1HHBToKX21ldGF7DDoPYWNjb3VudF9pZGkD2RihOhNoZWxwX2NlbnRlcl9pZGwrCAcas9FTADoNYnJhbmRfaWRsKwgYgM7RUwA6DHVzZXJfaWQwOhN1c2VyX3JvbGVfbmFtZUkiDkFOT05ZTU9VUwY7BlQ7AEkiCmVuLXVzBjsGVDoaYW5vbnltb3VzX3RyYWNraW5nX2lkMA==--6e5d91591f6eff389fd14faee0812b0067e3e1f5","url":"https://support.zendesk.com/hc/activity"},"current_record_id":"6353620565530","current_record_url":"/hc/en-us/articles/6353620565530-Using-intelligent-triage-to-identify-and-act-on-ticket-escalations","current_record_title":"Using intelligent triage to identify and act on ticket escalations","current_text_direction":"ltr","current_brand_id":360002256920,"current_brand_name":"Zendesk Support","current_brand_url":"https://support.zendesk.com","current_brand_active":true,"current_path":"/hc/en-us/articles/6353620565530-Using-intelligent-triage-to-identify-and-act-on-ticket-escalations","show_autocomplete_breadcrumbs":true,"user_info_changing_enabled":false,"has_user_profiles_enabled":true,"has_end_user_attachments":true,"user_aliases_enabled":true,"has_anonymous_kb_voting":false,"has_multi_language_help_center":true,"show_at_mentions":true,"embeddables_config":{"embeddables_web_widget":false,"embeddables_help_center_auth_enabled":false,"embeddables_connect_ipms":false},"answer_bot_subdomain":"static","gather_plan_state":"subscribed","has_article_verification":true,"has_gather":true,"has_ckeditor":true,"has_community_enabled":false,"has_community_badges":true,"has_community_post_content_tagging":false,"has_gather_content_tags":true,"has_guide_content_tags":true,"has_user_segments":true,"has_answer_bot_web_form_enabled":false,"has_garden_modals":false,"has_auth_email_less_sso":false,"theming_cookie_key":"hc-da39a3ee5e6b4b0d3255bfef95601890afd80709-2-preview","is_preview":false,"has_search_settings_in_plan":true,"theming_api_version":4,"theming_settings":{"noindex":false,"widget_enabled":true,"dark_mode":false,"onetrust_enabled":true,"pendo_enabled":true,"survey_enabled":true,"algolia_default_index":"Z2","algolia_most_recent_index":"Rec_Z2","algolia_app_id":"ZD5R2FFMZS","algolia_token_url":"https://judivnfptk.execute-api.us-west-2.amazonaws.com/prod/token","base_url":"https://support.zendesk.com","apps_ints_url":"/categories/5283127075226","getting_started_url":"/categories/6191839589274","help_and_faqs_url":"/categories/6191861453978","product_guides_url":"/categories/6191910393754","find_tips_tutorials_url":"/categories/6191850876058","agent_guide_url":"/categories/5021364328218","zendesk_updates_url":"/categories/4405298749210","policies_programs_url":"/categories/4405298748826","premier_form_id":"4518845822874","failover_form_id":"4546346685850","abuse_form_id":"1260805650630","conduct_form_id":"1260805677249","test_form_id":"-1","dsar_form_id":"11359586352410","premier_control_article_id":"4594115628186","abuse_violation_field_id":"1260811540309","new_intake_control_article_id":"7299932751514","new_intake_form_id":"7299885911962","account_details_url":"https://judivnfptk.execute-api.us-west-2.amazonaws.com/prod/fetch_personalized_account_experience","user_orgs_url":"https://judivnfptk.execute-api.us-west-2.amazonaws.com/prod/fetch_orgs","nebula_url":"https://nebula-prod.s3-us-west-2.amazonaws.com","announcements_section_id":"4405298833818","release_notes_section_id":"4405298847002","whats_new_section_id":"4405298877338","zendesk_updates_category_id":"4405298749210"},"has_pci_credit_card_custom_field":true,"help_center_restricted":false,"is_assuming_someone_else":false,"flash_messages":[],"user_photo_editing_enabled":true,"user_preferred_locale":"en-us","base_locale":"en-us","login_url":"https://support.zendesk.com/access?locale=en-us\u0026brand_id=360002256920\u0026return_to=https%3A%2F%2Fsupport.zendesk.com%2Fhc%2Fen-us%2Farticles%2F6353620565530-Using-intelligent-triage-to-identify-and-act-on-ticket-escalations","has_alternate_templates":true,"has_custom_statuses_enabled":true,"has_hc_generative_answers_setting_enabled":true,"has_suggested_initial_questions_enabled":false,"has_contentful_eap":false,"has_contentful_eap_eligible":false,"has_pdf_ingestion_eap":true,"has_pdf_ingestion_eap_eligible":true,"has_saas_management":true,"has_knowledge_category_translation_modal":false,"has_guide_service_catalog":true,"has_csat_reverse_2_scale_in_mobile":false,"has_csat_bet365_branding":false,"has_csat_flora":false,"has_csat_theming_integration_phase_1":false,"has_help_center_gen_search_follow_up_conversation":true,"has_es_ai_agent_redesign":false,"chat_page_renderable":false,"version":"v28361","dev_mode":false};
+</script>
+
+  
+  
+  <script src="//static.zdassets.com/hc/assets/hc_enduser-ab024e6aebb58676e62660797ce55f51.js"></script>
+  <script type="text/javascript" src="/hc/theming_assets/10557657/360002256920/script.js?digest=11683376121370"></script>
+  <script src="//analytics.zdassets.com/hc/assets/analytics-392d1c68121c0e8e6879f181846bd7e0.js"></script>
+</body>
+</html>
