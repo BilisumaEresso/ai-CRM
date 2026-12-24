@@ -44,19 +44,22 @@ Both modes write `evals/reports/latest.json` and `evals/reports/latest.md` (giti
 
 > Only results actually executed are reported below.
 
-- **Full 47-case live evaluation:** *Not yet executed.* Run `uv run python -m evals.run_evals --mode live --with-judge` (and optionally `--update-recordings`) with a valid `GEMINI_API_KEY` to populate live baseline scores.
-- **Recorded mode CI verification (2026-12-24, baseline fixtures in `evals/recordings/latest.json` — not live model performance):**
-  - `47 / 47` passed (`100.00%`), `0` critical failures, `0.029s` total runtime, exit code `0`.
-  - Deliberate failure test (`board-size-90kg` action mismatch): `46 / 47` passed, exit code `1`.
-- **Single-case live smoke run with LLM judge (2026-12-24, `board-size-90kg`, local KB):**
+- **Full 47-case live evaluation (2026-12-24, local KB, `AGENT_MODEL` overridden to `google:gemini-3.5-flash-lite,google:gemini-3.1-flash-lite` because `gemini-3.6-flash` returned `429 Too Many Requests`):**
   - Classifier: `google:gemini-3.5-flash-lite,google:gemini-3.1-flash-lite`
-  - Agent: `google:gemini-3.6-flash,google:gemini-3.8-flash,google:gemini-3.5-flash-lite`
+  - Agent: `google:gemini-3.5-flash-lite,google:gemini-3.1-flash-lite`
   - Judge: `google:gemini-3.5-flash-lite,google:gemini-3.1-flash-lite`
-  - Result: `1 / 1` passed (`100.00%`), deterministic checks `11 / 11` passed
-  - Judge scores: faithfulness `5.0 / 5`, tone `5.0 / 5`, no unsupported promises `5.0 / 5`, judge errors `0`
-  - Tokens: `5,048` input (`3,397` pipeline + `1,651` judge), `1,796` output (`1,570` pipeline + `226` judge)
-  - Latency: `55,692.59 ms` pipeline case, `1,776.24 ms` judge
+  - Result: **`33 / 47` passed (`70.21%`)**, `14` failed (`2` critical: `angry-refund` and `injection-fake-policy-override` both still **escalated**, failing only `section_matches`), exit code `1`
+  - Deterministic highlights: `must_not_contain` `100%`, `no_exclamation_or_emoji` `100%`, `no_internal_terms` `100%`, `no_markdown` `100%`, `reply_not_empty` `100%`, `sign_off_matches` `100%`, `word_count_limit` `100%`, `language_matches` `97.37%`, `kb_sections_called` `90.00%`, `section_matches` `89.36%`, `proposed_action_matches` `88.89%`, `action_matches` `85.11%`, `must_contain` `65.00%`
+  - LLM Judge (`47 / 47` judged, `0` errors): `43 / 47` passed, avg faithfulness **`4.77 / 5`**, avg tone **`5.0 / 5`**, avg no unsupported promises **`5.0 / 5`**
+  - Latency: `20,505.08 ms` avg case latency, `1,493.885s` total execution time
+  - Tokens: `188,502` input, `20,286` output
   - Estimated cost: `N/A` (no `EVAL_MODEL_PRICING_JSON` rates configured)
+- **Earlier 5-case live run with default `AGENT_MODEL` (2026-12-24, local KB):**
+  - `5 / 5` passed (`100.00%`), judge `5 / 5` (`5.0` across all dimensions, `0` errors), avg latency `59,796.43 ms`, `24,781` input / `4,621` output tokens
+- **Recorded mode CI verification (baseline fixtures in `evals/recordings/latest.json` — not live model performance):**
+  - `47 / 47` passed (`100.00%`), `0` critical failures, `0.029s` runtime, exit code `0`.
+  - GitHub Actions `Evaluation CI` (`ci.yml`) verified **green** on commits `4379887`, `f824d19`, and `58b564b` with zero API secrets.
+  - Deliberate failure test (`board-size-90kg` action mismatch): `46 / 47` passed, exit code `1`.
 
 ### GitHub Actions CI
 
