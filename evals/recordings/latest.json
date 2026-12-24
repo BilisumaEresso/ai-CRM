@@ -450,11 +450,11 @@
       }
     },
     {
-      "name": "board-size-85kg-boundary",
+      "name": "board-size-85kg",
       "decision": {
         "action": "reply",
         "section": "paddle-boards",
-        "reply": "Hello,\n\nHere is the relevant information: 85 11'.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
+        "reply": "Hello,\n\nThe 10'6\" All-round board is a great fit for 85 kg total weight, as its maximum load capacity is 150 kg.\n\nPlease reply if you need anything else.\n\nBitify - Online Store",
         "reason": "Baseline recorded fixture for deterministic CI verification.",
         "proposed_action": null
       },
