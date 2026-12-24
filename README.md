@@ -62,3 +62,4 @@ Both modes write `evals/reports/latest.json` and `evals/reports/latest.md` (giti
 
 - [`.github/workflows/ci.yml`](.github/workflows/ci.yml): runs recorded mode on pull requests and pushes to `main` with no API, Gmail, or DB credentials; fails on non-zero exit code and uploads `evals/reports/` artifacts.
 - [`.github/workflows/live-evals.yml`](.github/workflows/live-evals.yml): runs live mode (with optional LLM judge) manually via `workflow_dispatch` or on a weekly schedule using the `GEMINI_API_KEY` secret.
+- [`.github/workflows/deploy-backend.yml`](.github/workflows/deploy-backend.yml): triggers a Render backend deploy on pushes to `main` affecting backend files (or manually via `workflow_dispatch`) and records a `backend-production` deployment in the GitHub repo's **Deployments** tab. Requires the `RENDER_DEPLOY_HOOK_URL` secret (and optional `RENDER_SERVICE_URL` variable for the deployment link and `/health` check).
